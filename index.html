@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Caio Gomes</title>
+<meta name="claude:search" content="Site pessoal e portfólio de Caio Gomes, desenvolvedor full stack e líder de equipe técnica no Rio de Janeiro. Mostra projetos de controle de acesso, experiência, formação e certificados. No topo, um leitor facial ilustrado abre uma cancela sobre um céu azul.">
+<meta name="description" content="Caio Gomes, desenvolvedor full stack e líder de equipe técnica no Rio de Janeiro. Software, controle de ponto e controle de acesso.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#4c8be0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800;900&display=swap">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+<header id="topo" class="cena aberta">
+  <nav aria-label="Principal">
+    <a href="#projetos">Projetos</a>
+    <a href="#experiencia">Experiência</a>
+    <a href="#formacao">Formação</a>
+    <a href="#contato">Contato</a>
+  </nav>
+
+  <svg class="morros" viewBox="0 0 1440 260" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <path fill="#6ba2ea" d="M0 170C120 150 170 90 260 96s120 74 220 70 130-60 190-58 80 40 150 44 60-120 130-126 80 110 140 122 130-34 200-30 100 34 150 34v138H0z"/>
+    <path fill="#2f6cc4" d="M0 214c140-34 250-26 380-6s230-30 360-22 210 40 340 22 240-28 360-4v56H0z"/>
+  </svg>
+  <div class="rua" aria-hidden="true"></div>
+
+  <div class="apresenta">
+    <h1>Caio Gomes</h1>
+    <p class="cargo">Desenvolvedor full stack e líder de equipe técnica no Rio de Janeiro</p>
+    <p class="resumo">Construo o back-end, o front-end, o banco de dados e o servidor. Em campo, instalo e dou suporte a equipamentos e sistemas de ponto e acesso.</p>
+    <a class="botao" href="#projetos">Ver projetos</a>
+  </div>
+
+  <div class="poste">
+    <button id="leitor" type="button" aria-pressed="true" aria-label="Leitor facial: abrir ou fechar a cancela">
+      <span class="lente" aria-hidden="true"></span>
+      <span class="rosto"><img src="img/caio.jpg" width="286" height="286" alt="Retrato de Caio Gomes"></span>
+      <span class="estado" id="estado" aria-live="polite">Acesso liberado</span>
+    </button>
+  </div>
+
+  <div class="cancela" aria-hidden="true">
+    <div class="haste"><i></i></div>
+    <svg viewBox="0 0 120 250">
+      <path fill="#0d1218" d="M8 238h104v12H8z"/>
+      <path fill="#1d2630" d="M16 34h88v206H16z"/>
+      <path fill="#121920" d="M78 34h26v206H78z"/>
+      <path fill="#e9edf0" d="M12 14Q12 6 20 6h80q8 0 8 8v14H12z"/>
+      <path class="luz" d="M12 28h96v7H12z"/>
+      <path fill="none" stroke="#3a4754" stroke-width="2" d="M28 112h40v104H28z"/>
+      <circle cx="60" cy="152" r="3" fill="#5b6a78"/>
+      <circle cx="60" cy="66" r="17" fill="#0d1218"/><circle cx="60" cy="66" r="7" fill="#93a0ab"/>
+    </svg>
+  </div>
+</header>
+
+<main id="conteudo">
+
+<section class="faz">
+  <div>
+    <h2>No código</h2>
+    <p>Lidero a área de desenvolvimento da Inumerável Soluções e evoluo o produto SaaS próprio da empresa, em todas as camadas da aplicação.</p>
+    <dl>
+      <dt>Back-end</dt><dd>Java, PHP</dd>
+      <dt>Front-end</dt><dd>TypeScript, JavaScript, Vue.js, HTML, CSS, UX e UI</dd>
+      <dt>Base</dt><dd>Bancos de dados relacionais, servidores, Git</dd>
+      <dt>Automação</dt><dd>Inteligência artificial para automatizar tarefas</dd>
+    </dl>
+  </div>
+  <div>
+    <h2>Em campo</h2>
+    <p>Planejo e coordeno projetos de controle de acesso e CFTV, do levantamento de infraestrutura até a entrega final.</p>
+    <dl>
+      <dt>Acesso</dt><dd>Leitores faciais, eletroímãs, cancelas, automatizadores de portão</dd>
+      <dt>Ponto</dt><dd>Instalação, manutenção e suporte de equipamentos e sistemas</dd>
+      <dt>Infra</dt><dd>Redes de computadores, cabeamento, CFTV</dd>
+      <dt>Equipe</dt><dd>Gestão de técnicos e terceirizados, agenda de manutenções preventivas</dd>
+    </dl>
+  </div>
+</section>
+
+<section id="projetos" class="projetos">
+  <h2>Projetos em campo</h2>
+  <p class="nota">Feitos pela Inumerável Soluções.</p>
+
+  <article>
+    <div class="fotos tres">
+      <img src="img/technip-caixa.jpg" alt="Caixa hermética e fonte instaladas na parede, ao lado de uma porta gradeada" loading="lazy">
+      <img src="img/technip-leitor.jpg" alt="Leitor facial e botoeira verde ligados por eletroduto metálico" loading="lazy">
+      <img src="img/technip-acesso.jpg" alt="Ponto de acesso completo, com portão, leitor e botoeira" loading="lazy">
+    </div>
+    <div class="texto">
+      <h3>TechnipFMC</h3>
+      <p class="tipo">Controle de acesso</p>
+      <h4>Em cada ponto de acesso</h4>
+      <p>IDFace, IDProx (interno), eletroímã Intelbras FE-2050, sensor de porta aberta PA110, botoeira de emergência e mola aérea.</p>
+      <h4>Infraestrutura</h4>
+      <p>Ponto de rede estruturada (UTP Cat5e ou superior) próximo ao IDFace, caixa de passagem hermética para conexões e fonte, e eletrodutos metálicos, canaletas ou conduítes conforme o ambiente.</p>
+    </div>
+    <div class="checar">
+      <h4>Conferido em cada instalação</h4>
+      <ul>
+        <li>IDFace fixado na posição externa e conectado à rede e à energia</li>
+        <li>IDProx fixado na posição interna e comunicando com o IDFace</li>
+        <li>Sensor PA110 instalado e comunicando com a caixa hermética</li>
+        <li>Botoeira de emergência instalada e acessível</li>
+        <li>Passagens de cabo organizadas nos eletrodutos e canaletas</li>
+        <li>Porta trava com o eletroímã quando o IDFace está em standby</li>
+        <li>IDFace reconhece o usuário e abre a porta</li>
+        <li>PA110 alerta se a porta ficar aberta</li>
+        <li>Botoeira libera a porta imediatamente ao acionar</li>
+        <li>Proteção contra chuva onde necessário</li>
+      </ul>
+    </div>
+  </article>
+
+  <article>
+    <div class="fotos">
+      <img src="img/vibra-cancela.jpg" alt="Cancela CAME com a haste erguida e o LED verde aceso" loading="lazy">
+      <img src="img/vibra-portao.jpg" alt="Automatizador de portão CAME e quadro de comando instalados em uma grade verde" loading="lazy">
+    </div>
+    <div class="texto">
+      <h3>Vibra Energia</h3>
+      <p class="tipo">Cancelas GT8 e automatizador de portão CAME</p>
+      <h4>Equipamentos instalados</h4>
+      <p>Cancela automática CAME GT8, fotocélula de segurança, automatizador de portão AX5024 (motores M1 e M2), quadro de comando ZLX24SA 230V ou ZLX24SR 120V, antena e botoeiras.</p>
+      <h4>Infraestrutura</h4>
+      <p>Cabo de sinal de 4 vias (0,5&nbsp;mm²) para as fotocélulas, alimentação AC (3G × 1,5&nbsp;mm² ou 3G × 2,5&nbsp;mm²) com aterramento obrigatório, caixas de passagem e derivação, e eletrodutos, canaletas ou organizadores de fios.</p>
+    </div>
+    <div class="checar">
+      <h4>Conferido em cada instalação</h4>
+      <ul>
+        <li>Suportes do pilar e do portão nivelados, soldados ou parafusados na cota e no alinhamento corretos</li>
+        <li>Motores M1 e M2 acoplados com pino e casquilho lubrificados</li>
+        <li>Haste e LED da GT8 instalados e conectados à placa de comando</li>
+      </ul>
+    </div>
+  </article>
+
+  <article class="semfoto">
+    <div class="texto">
+      <h3>Obramax</h3>
+      <p class="tipo">Instalação de cancelas GT4 (CAME)</p>
+      <h4>Equipamentos instalados</h4>
+      <p>Cancelas GT4, botoeiras, totem e controle remoto.</p>
+    </div>
+    <div class="checar">
+      <h4>Conferido em cada instalação</h4>
+      <ul>
+        <li>Mola instalada e ajustada conforme o manual</li>
+        <li>Acrílicos laterais encaixados e borracha de vedação cortada rente</li>
+        <li>Placa AF do controle remoto instalada e controles cadastrados</li>
+        <li>Detector de laço indutivo (DTM / Matrix) conectado conforme o diagrama dos bornes de comando</li>
+        <li>Delay de fechamento configurado conforme o alinhamento com o cliente</li>
+        <li>Botoeiras, controles remotos e laços indutivos testados com a presença do cliente</li>
+      </ul>
+    </div>
+  </article>
+</section>
+
+<section class="empresas">
+  <h2>Empresas onde já trabalhei em campo</h2>
+  <ul>
+    <li>TechnipFMC</li><li>Tupperware</li><li>Vibra Energia</li><li>Norsk Hydro</li><li>Princesa Supermercados</li><li>Terminal Rodoviário de Cargas (Duque de Caxias)</li>
+  </ul>
+</section>
+
+<section id="experiencia" class="experiencia">
+  <h2>Experiência</h2>
+  <article>
+    <header><h3>Assistente de Manutenção</h3><p>Inumerável Soluções</p><p>mar. de 2026 até hoje</p></header>
+    <ul>
+      <li>Lidero a área de desenvolvimento e atuo como dev full stack</li>
+      <li>Lidero a área técnica, como referência nas decisões de infraestrutura, software e execução em campo</li>
+      <li>Desenvolvo e evoluo o produto SaaS próprio da empresa</li>
+      <li>Planejo e coordeno projetos de controle de acesso e CFTV</li>
+      <li>Gerencio equipe técnica e terceirizados</li>
+      <li>Estruturei o controle de estoque, com solicitação e rastreabilidade de peças e materiais</li>
+    </ul>
+  </article>
+  <article>
+    <header><h3>Auxiliar Técnico</h3><p>Inumerável Soluções</p><p>ago. de 2025 a fev. de 2026</p></header>
+    <ul>
+      <li>Principal responsável pela área de software e desenvolvimento</li>
+      <li>Treinamentos, apresentações comerciais e implantações de sistemas</li>
+      <li>Visitas técnicas e manutenções preventivas e corretivas nos clientes</li>
+      <li>Treinamento de estagiários</li>
+      <li>Apoio na criação e administração de ordens de serviço</li>
+    </ul>
+  </article>
+  <article>
+    <header><h3>Estagiário de TI</h3><p>Inumerável Soluções</p><p>mar. a jul. de 2025</p></header>
+    <ul>
+      <li>Desenvolvimento web com HTML, CSS, JavaScript e Vue.js no front-end e PHP no back-end</li>
+      <li>Manipulação e consulta de bancos de dados relacionais</li>
+      <li>Atendimento ao cliente e suporte remoto</li>
+      <li>Inteligência artificial para automatizar tarefas</li>
+      <li>Relatórios, planilhas e fechamento de folha de clientes</li>
+    </ul>
+  </article>
+  <article>
+    <header><h3>Suporte Técnico</h3><p>ETESC / FAETEC, estágio</p><p>abr. a out. de 2024</p></header>
+    <ul>
+      <li>Página em HTML, CSS e JavaScript, com servidor web, para facilitar o acesso aos diários escolares digitalizados</li>
+      <li>Manutenção preventiva e corretiva de computadores</li>
+      <li>Formatação e configuração de sistemas operacionais, softwares e periféricos</li>
+      <li>Produção de vídeos institucionais e apresentações</li>
+      <li>Atualização do inventário de equipamentos</li>
+    </ul>
+  </article>
+</section>
+
+<section id="formacao" class="formacao">
+  <div>
+    <h2>Formação</h2>
+    <ul>
+      <li><h3>Ciência da Computação</h3><p>Bacharelado na Anhanguera, 4º período</p><p>2025 a 2029</p></li>
+      <li><h3>Técnico em Informática</h3><p>Curso técnico integrado na FAETEC Santa Cruz</p><p>2022 a 2024</p></li>
+    </ul>
+  </div>
+  <div>
+    <h2>Certificados</h2>
+    <ul>
+      <li><h3>NR 10, Eletricidade básico</h3><p>Edune Cursos, 2026</p></li>
+      <li><h3>NR 35, Trabalho em altura</h3><p>Edune Cursos, 2026</p></li>
+      <li><h3>Instalação e manutenção de cancelas</h3><p>CAME, abril de 2026</p></li>
+    </ul>
+  </div>
+</section>
+</main>
+
+<footer id="contato">
+  <div class="rodape">
+    <div>
+      <h2>Contato</h2>
+      <p>Rio de Janeiro, Brasil</p>
+      <a class="botao" href="https://github.com/caiolhdd" rel="me">github.com/caiolhdd</a>
+    </div>
+    <div lang="en">
+      <h3>In English</h3>
+      <p>Responsible for the technical team. I lead project planning and technical execution.</p>
+      <p>I build the company’s back-end, front-end, database, and server infrastructure.</p>
+      <p>Field experience in installation, maintenance, and support for time-and-attendance and access control equipment at large companies.</p>
+    </div>
+  </div>
+  <div class="rua" aria-hidden="true"></div>
+</footer>
+<script src="cancela.js"></script>
+</body>
+</html>
