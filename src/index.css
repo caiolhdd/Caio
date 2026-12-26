@@ -3,29 +3,29 @@
 
 :root {
   color-scheme: light;
-  --radius: 0.25rem;
+  --radius: 0.5rem;
   --background: #ffffff;
-  --foreground: #10161d;
+  --foreground: #121614;
   --card: #ffffff;
-  --card-foreground: #10161d;
+  --card-foreground: #121614;
   --popover: #ffffff;
-  --popover-foreground: #10161d;
-  --primary: #10161d;
+  --popover-foreground: #121614;
+  --primary: #121614;
   --primary-foreground: #ffffff;
-  --secondary: #e6eaee;
-  --secondary-foreground: #10161d;
-  --muted: #e6eaee;
-  --muted-foreground: #4a5560;
-  --accent: #ff5426;
-  --accent-foreground: #10161d;
+  --secondary: #f2f5f3;
+  --secondary-foreground: #121614;
+  --muted: #f2f5f3;
+  --muted-foreground: #59625d;
+  --accent: #e3f4ea;
+  --accent-foreground: #121614;
   --destructive: #c8321a;
-  --border: #cfd5db;
-  --input: #cfd5db;
-  --ring: #ff5426;
+  --border: #d8dedb;
+  --input: #d8dedb;
+  --ring: #0b7a4b;
 }
 
 @theme inline {
-  --font-sans: "Overpass Variable", "Segoe UI", sans-serif;
+  --font-sans: "Schibsted Grotesk Variable", "Segoe UI", sans-serif;
   --radius-sm: calc(var(--radius) - 1px);
   --radius-md: var(--radius);
   --radius-lg: calc(var(--radius) + 2px);
@@ -49,13 +49,8 @@
   --color-input: var(--input);
   --color-ring: var(--ring);
 
-  /* Cores do lugar: céu da foto, asfalto, refletivo da haste e LED da cancela */
-  --color-ceu: #4c8be0;
-  --color-ceu-claro: #6ba2ea;
-  --color-ceu-fundo: #2f6cc4;
-  --color-asfalto: #232b34;
-  --color-refletivo: #ff5426;
-  --color-led: #3df08a;
+  /* O caminho aceso do fluxograma */
+  --color-verde: #0b7a4b;
 }
 
 @layer base {
@@ -64,43 +59,32 @@
   }
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: 72px;
+    scroll-padding-top: 88px;
   }
   body {
     @apply bg-background text-foreground font-sans text-[17px] leading-relaxed;
     overflow-x: clip;
   }
   :focus-visible {
-    outline: 3px solid var(--color-refletivo);
+    outline: 3px solid var(--color-verde);
     outline-offset: 3px;
   }
   ::selection {
-    background: var(--color-refletivo);
-    color: var(--foreground);
+    background: var(--color-verde);
+    color: #fff;
   }
 }
 
 @utility faixa {
-  padding-inline: max(1rem, 5vw, calc((100vw - 1240px) / 2));
+  padding-inline: max(1.25rem, 5vw, calc((100vw - 1160px) / 2));
 }
 
 @utility titulo {
-  font-size: clamp(2.25rem, 5vw, 4rem);
-  line-height: 1;
-  font-weight: 900;
-  letter-spacing: -0.025em;
+  font-size: clamp(1.9rem, 3.6vw, 2.75rem);
+  line-height: 1.08;
+  font-weight: 700;
+  letter-spacing: -0.03em;
   text-wrap: balance;
-}
-
-/* Haste da cancela: faixas refletivas, sombra embaixo e linha de LED */
-@utility haste {
-  background:
-    linear-gradient(transparent 76%, #0003 76%),
-    repeating-linear-gradient(90deg, #fff 0 5.5em, var(--color-refletivo) 5.5em 8.25em);
-}
-
-@utility pontilhado {
-  background: repeating-linear-gradient(90deg, #fff 0 64px, transparent 64px 120px);
 }
 
 @media (prefers-reduced-motion: reduce) {
