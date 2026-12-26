@@ -1,0 +1,110 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+:root {
+  color-scheme: light;
+  --radius: 0.25rem;
+  --background: #ffffff;
+  --foreground: #10161d;
+  --card: #ffffff;
+  --card-foreground: #10161d;
+  --popover: #ffffff;
+  --popover-foreground: #10161d;
+  --primary: #10161d;
+  --primary-foreground: #ffffff;
+  --secondary: #e6eaee;
+  --secondary-foreground: #10161d;
+  --muted: #e6eaee;
+  --muted-foreground: #4a5560;
+  --accent: #ff5426;
+  --accent-foreground: #10161d;
+  --destructive: #c8321a;
+  --border: #cfd5db;
+  --input: #cfd5db;
+  --ring: #ff5426;
+}
+
+@theme inline {
+  --font-sans: "Overpass Variable", "Segoe UI", sans-serif;
+  --radius-sm: calc(var(--radius) - 1px);
+  --radius-md: var(--radius);
+  --radius-lg: calc(var(--radius) + 2px);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  /* Cores do lugar: céu da foto, asfalto, refletivo da haste e LED da cancela */
+  --color-ceu: #4c8be0;
+  --color-ceu-claro: #6ba2ea;
+  --color-ceu-fundo: #2f6cc4;
+  --color-asfalto: #232b34;
+  --color-refletivo: #ff5426;
+  --color-led: #3df08a;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 72px;
+  }
+  body {
+    @apply bg-background text-foreground font-sans text-[17px] leading-relaxed;
+    overflow-x: clip;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-refletivo);
+    outline-offset: 3px;
+  }
+  ::selection {
+    background: var(--color-refletivo);
+    color: var(--foreground);
+  }
+}
+
+@utility faixa {
+  padding-inline: max(1rem, 5vw, calc((100vw - 1240px) / 2));
+}
+
+@utility titulo {
+  font-size: clamp(2.25rem, 5vw, 4rem);
+  line-height: 1;
+  font-weight: 900;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+/* Haste da cancela: faixas refletivas, sombra embaixo e linha de LED */
+@utility haste {
+  background:
+    linear-gradient(transparent 76%, #0003 76%),
+    repeating-linear-gradient(90deg, #fff 0 5.5em, var(--color-refletivo) 5.5em 8.25em);
+}
+
+@utility pontilhado {
+  background: repeating-linear-gradient(90deg, #fff 0 64px, transparent 64px 120px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
