@@ -10,6 +10,7 @@ import { Formacao } from "@/components/formacao";
 import { Habilidades } from "@/components/habilidades";
 import { Menu } from "@/components/menu";
 import { Projetos } from "@/components/projetos";
+import { Sobre } from "@/components/sobre";
 import { Topo } from "@/components/topo";
 import { Toaster } from "@/components/ui/sonner";
 
@@ -20,6 +21,7 @@ createRoot(document.getElementById("raiz")!).render(
       <Topo />
       <main>
         <Habilidades />
+        <Sobre />
         <Projetos />
         <Empresas />
         <Experiencia />
