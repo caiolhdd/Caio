@@ -3,29 +3,29 @@
 
 :root {
   color-scheme: light;
-  --radius: 0.5rem;
-  --background: #ffffff;
-  --foreground: #121614;
-  --card: #ffffff;
-  --card-foreground: #121614;
-  --popover: #ffffff;
-  --popover-foreground: #121614;
-  --primary: #121614;
+  --radius: 0.375rem;
+  --background: #d8dadd;
+  --foreground: #1d2126;
+  --card: #eceef0;
+  --card-foreground: #1d2126;
+  --popover: #eceef0;
+  --popover-foreground: #1d2126;
+  --primary: #1d4b73;
   --primary-foreground: #ffffff;
-  --secondary: #f2f5f3;
-  --secondary-foreground: #121614;
-  --muted: #f2f5f3;
-  --muted-foreground: #59625d;
-  --accent: #e3f4ea;
-  --accent-foreground: #121614;
-  --destructive: #c8321a;
-  --border: #d8dedb;
-  --input: #d8dedb;
-  --ring: #0b7a4b;
+  --secondary: #eceef0;
+  --secondary-foreground: #1d2126;
+  --muted: #c9ccd0;
+  --muted-foreground: #474d55;
+  --accent: #cfdde9;
+  --accent-foreground: #1d2126;
+  --destructive: #a52a1a;
+  --border: #b4b8be;
+  --input: #b4b8be;
+  --ring: #1d4b73;
 }
 
 @theme inline {
-  --font-sans: "Schibsted Grotesk Variable", "Segoe UI", sans-serif;
+  --font-sans: "Hanken Grotesk Variable", "Segoe UI", sans-serif;
   --radius-sm: calc(var(--radius) - 1px);
   --radius-md: var(--radius);
   --radius-lg: calc(var(--radius) + 2px);
@@ -49,8 +49,11 @@
   --color-input: var(--input);
   --color-ring: var(--ring);
 
-  /* O caminho aceso do fluxograma */
-  --color-verde: #0b7a4b;
+  /* Azul: ação e caminho aceso. Trilho: fundo dos seletores. */
+  --color-azul: #1d4b73;
+  --color-trilho: #c9ccd0;
+  --color-fio: #9ba1a9;
+  --color-seta: #868d96;
 }
 
 @layer base {
@@ -59,24 +62,36 @@
   }
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: 88px;
+    scroll-padding-top: 84px;
   }
   body {
     @apply bg-background text-foreground font-sans text-[17px] leading-relaxed;
     overflow-x: clip;
   }
   :focus-visible {
-    outline: 3px solid var(--color-verde);
+    outline: 3px solid var(--color-azul);
     outline-offset: 3px;
   }
+  .react-flow {
+    --xy-attribution-background-color: transparent;
+  }
+  /* O dedo rola a página por cima do fluxograma */
+  .react-flow,
+  .react-flow * {
+    touch-action: pan-y pinch-zoom !important;
+  }
   ::selection {
-    background: var(--color-verde);
+    background: var(--color-azul);
     color: #fff;
   }
 }
 
 @utility faixa {
   padding-inline: max(1.25rem, 5vw, calc((100vw - 1160px) / 2));
+}
+
+@utility secao {
+  padding-top: clamp(52px, 6vw, 80px);
 }
 
 @utility titulo {

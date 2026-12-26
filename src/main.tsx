@@ -1,4 +1,4 @@
-import "@fontsource-variable/schibsted-grotesk/wght.css";
+import "@fontsource-variable/hanken-grotesk/wght.css";
 import "./index.css";
 import { MotionConfig } from "motion/react";
 import { StrictMode } from "react";
@@ -15,8 +15,8 @@ createRoot(document.getElementById("raiz")!).render(
       <Cabecalho />
       <main>
         <Inicio />
-        <Trabalho />
         <Projetos />
+        <Trabalho />
         <Skills />
         <Experiencia />
       </main>

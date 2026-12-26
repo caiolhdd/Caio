@@ -2,16 +2,14 @@ import type { ReactNode } from "react";
 import { ELO } from "@/components/elo";
 import { Fluxo } from "@/components/fluxo";
 import { Surgir } from "@/components/surgir";
-import { CERTIFICADOS, EMPRESAS, EVENTO, EXPERIENCIAS, FORMACAO, MARCAS, PROJETOS, SKILLS, TRABALHO, TRAJETORIA } from "@/content/site";
-
-const ESPACO = "py-[clamp(56px,8vw,104px)]";
+import { CERTIFICADOS, EVENTO, EXPERIENCIAS, FORMACAO, MARCAS, PROJETOS, SKILLS, TRABALHO, TRAJETORIA } from "@/content/site";
 
 export function Trabalho() {
   return (
-    <section id="trabalho" className="faixa">
+    <section id="trabalho" className="faixa secao">
       <h2 className="titulo">Do problema ao sistema em uso</h2>
-      <p className="mt-3 mb-7 max-w-[640px] text-lg leading-snug">É assim que eu ajudo uma empresa. Escolha uma situação para ver o caminho.</p>
-      <Surgir>
+      <p className="mt-3 mb-7 max-w-[640px] text-lg leading-snug text-muted-foreground">É assim que eu ajudo uma empresa. Escolha uma situação para ver o caminho.</p>
+      <Surgir className="rounded-xl bg-card p-5 md:p-9">
         <Fluxo id="trabalho-fluxo" desenho={TRABALHO} titulo="como eu trabalho" />
       </Surgir>
     </section>
@@ -20,25 +18,26 @@ export function Trabalho() {
 
 export function Skills() {
   return (
-    <section id="skills" className={`faixa ${ESPACO}`}>
+    <section id="skills" className="faixa secao">
       <h2 className="titulo">Skills e onde eu usei</h2>
-      <ul className="mt-8 border-b">
+      <ul className="mt-7 grid gap-x-14 lg:grid-cols-2">
         {SKILLS.map((s) => (
           <li key={s.nome} className="border-t">
-            <Surgir className="grid gap-x-10 gap-y-2 py-5 md:grid-cols-[3fr_5fr_4fr]">
-              <h3 className="text-xl leading-tight font-bold tracking-tight">{s.nome}</h3>
+            <Surgir className="grid gap-x-6 gap-y-1 py-5 sm:grid-cols-[170px_1fr]">
+              <h3 className="text-lg leading-snug font-bold">{s.nome}</h3>
               <div className="leading-snug">
                 <p className="font-semibold">{s.itens.join(", ")}</p>
                 <p className="mt-1 text-muted-foreground">{s.faco}</p>
+                {s.onde.length > 0 && (
+                  <p className="flex flex-wrap gap-x-4">
+                    {s.onde.map((id) => (
+                      <a key={id} href={`#${id}`} className={`inline-flex min-h-11 items-center ${ELO}`}>
+                        {PROJETOS.find((p) => p.id === id)!.nome}
+                      </a>
+                    ))}
+                  </p>
+                )}
               </div>
-              <p className="flex flex-wrap items-start gap-x-4 leading-snug max-md:-mt-1 md:justify-end">
-                {s.onde.length === 0 && "Inumerável Soluções"}
-                {s.onde.map((id) => (
-                  <a key={id} href={`#${id}`} className={`inline-flex min-h-11 items-center md:-mt-2.5 ${ELO}`}>
-                    {PROJETOS.find((p) => p.id === id)!.nome}
-                  </a>
-                ))}
-              </p>
             </Surgir>
           </li>
         ))}
@@ -60,7 +59,7 @@ function Linha({ quando, children }: { quando: string; children: ReactNode }) {
 
 export function Experiencia() {
   return (
-    <section id="experiencia" className="faixa">
+    <section id="experiencia" className="faixa secao">
       <h2 className="titulo">Experiência</h2>
       <p className="mt-3 max-w-[640px] text-lg leading-snug">{TRAJETORIA}</p>
       <ul className="mt-8 border-b">
@@ -75,15 +74,12 @@ export function Experiencia() {
             </ul>
           </Linha>
         ))}
-        <Linha quando="Empresas que atendi como técnico">
-          <p className="text-xl leading-snug font-semibold text-pretty">{EMPRESAS}</p>
-        </Linha>
         <Linha quando="Marcas que eu conheço">
           <p className="text-xl leading-snug font-semibold text-pretty">{MARCAS}</p>
         </Linha>
       </ul>
 
-      <h2 className="titulo mt-[clamp(56px,8vw,104px)]">Formação e certificados</h2>
+      <h2 className="titulo mt-[clamp(52px,6vw,76px)]">Formação e certificados</h2>
       <ul className="mt-8 border-b">
         {FORMACAO.map((f) => (
           <Linha key={f.curso} quando={f.periodo}>

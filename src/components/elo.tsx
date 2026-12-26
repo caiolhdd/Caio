@@ -3,7 +3,7 @@ import { useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { useMouseFino } from "@/hooks/use-mouse-fino";
 
-export const ELO = "font-semibold underline decoration-verde decoration-2 underline-offset-[5px] transition-colors hover:text-verde";
+export const ELO = "font-semibold underline decoration-azul decoration-2 underline-offset-[5px] transition-colors hover:text-azul";
 
 /** Link no meio do texto: com o mouse, a foto do projeto aparece e acompanha o cursor. */
 export function Elo({ href, foto, children }: { href: string; foto?: string; children: ReactNode }) {

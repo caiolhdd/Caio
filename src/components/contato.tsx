@@ -15,7 +15,7 @@ async function copiarEmail() {
 
 export function Contato() {
   return (
-    <footer id="contato" className="faixa mt-[clamp(56px,8vw,104px)] grid gap-x-16 gap-y-12 bg-secondary py-[clamp(56px,8vw,104px)] lg:grid-cols-[7fr_5fr]">
+    <footer id="contato" className="faixa mt-[clamp(56px,8vw,104px)] grid gap-x-16 gap-y-12 bg-card py-[clamp(56px,8vw,104px)] lg:grid-cols-[7fr_5fr]">
       <div>
         <h2 className="titulo">Sua empresa precisa de um desenvolvedor?</h2>
         <p className="mt-3 text-lg leading-snug">Me conte o que precisa ser resolvido.</p>

@@ -10,8 +10,8 @@ export const CONTATO = {
 } as const;
 
 export const SECOES = [
-  { id: "trabalho", nome: "Como trabalho" },
   { id: "projetos", nome: "Projetos" },
+  { id: "trabalho", nome: "Como trabalho" },
   { id: "skills", nome: "Skills" },
   { id: "experiencia", nome: "Experiência" },
   { id: "contato", nome: "Contato" },
@@ -99,17 +99,17 @@ export const SOFTWARE: Projeto[] = [
     link: { href: "https://inugg.com.br", texto: "Abrir o site do INUGG" },
     fluxo: {
       largo: { colunas: 4, linhas: 3 },
-      alto: { colunas: 2, linhas: 6 },
+      alto: { colunas: 2, linhas: 5 },
       nos: [
         { id: "secullum", tipo: "inicio", texto: "Secullum", nota: "Equipe e batidas", largo: [0, 0], alto: [0, 0] },
         { id: "ponto", texto: "Ponto", nota: "Faltas, atrasos e extras", largo: [1, 0], alto: [0, 1] },
-        { id: "cartao", tipo: "inicio", texto: "Cartão de ponto", nota: "Com assinatura digital", largo: [2, 0], alto: [0, 2] },
+        { id: "cartao", tipo: "inicio", texto: "Cartão de ponto", nota: "Assinatura digital", largo: [2, 0], alto: [0, 2] },
         { id: "nr1", tipo: "inicio", texto: "NR-1", nota: "Questionário por setor", largo: [0, 1], alto: [1, 0] },
-        { id: "bi", texto: "BI", nota: "Cruza jornada e risco", largo: [2, 1], alto: [1, 2] },
-        { id: "pdf", tipo: "inicio", texto: "Resumo em PDF", nota: "Todo mês por e-mail", largo: [3, 1], alto: [1, 3] },
-        { id: "denuncia", tipo: "inicio", texto: "Denúncia anônima", largo: [0, 2], alto: [0, 4] },
-        { id: "protocolo", texto: "Protocolo e senha", nota: "Para acompanhar", largo: [1, 2], alto: [1, 4] },
-        { id: "conversa", tipo: "inicio", texto: "Conversa protegida", nota: "Com o responsável", largo: [2, 2], alto: [1, 5] },
+        { id: "bi", texto: "BI", nota: "Cruza jornada e risco", largo: [2, 1], alto: [1, 1] },
+        { id: "pdf", tipo: "inicio", texto: "Resumo em PDF", nota: "Todo mês por e-mail", largo: [3, 1], alto: [1, 2] },
+        { id: "denuncia", tipo: "inicio", texto: "Denúncia anônima", largo: [0, 2], alto: [0, 3] },
+        { id: "protocolo", texto: "Protocolo e senha", nota: "Para acompanhar", largo: [1, 2], alto: [1, 3] },
+        { id: "conversa", tipo: "inicio", texto: "Conversa protegida", nota: "Com o responsável", largo: [2, 2], alto: [1, 4] },
       ],
       setas: [
         ["secullum", "ponto"],
@@ -134,7 +134,7 @@ export const SOFTWARE: Projeto[] = [
     utilidade: "Quem não vai mais a um evento anuncia o ingresso. Quem quer ir encontra por evento, local e data, e compra.",
     fiz: "Desenvolvi em trio, como projeto final do curso técnico em Informática, em 2024.",
     tecnologias: ["Java", "PostgreSQL"],
-    link: { href: "https://github.com/caiogomes0/IngressoSwap", texto: "Ver o IngressoSwap no GitHub" },
+    link: { href: "https://github.com/caiogomes0/IngressoSwap", texto: "Ver a documentação no GitHub" },
     fluxo: {
       largo: { colunas: 4, linhas: 2 },
       alto: { colunas: 2, linhas: 4 },
@@ -226,24 +226,24 @@ export const CAMPO: Projeto[] = [
     blocos: [
       {
         titulo: "Em cada ponto de acesso",
-        texto: "IDFace, IDProx (interno), eletroímã Intelbras FE-2050, sensor de porta aberta PA110, botoeira de emergência e mola aérea.",
+        texto: "iDFace (externo), iDProx (interno), fechadura eletroímã Intelbras, sensor de porta aberta PA-110, botoeira de emergência e mola aérea.",
       },
       {
         titulo: "Infraestrutura",
-        texto: "Ponto de rede estruturada (UTP Cat5e ou superior) próximo ao IDFace, caixa de passagem hermética para conexões e fonte, e eletrodutos metálicos, canaletas ou conduítes conforme o ambiente.",
+        texto: "Ponto de rede estruturada (UTP Cat5e ou superior) próximo ao iDFace, caixa de passagem hermética para conexões e fonte, e eletrodutos metálicos, canaletas ou conduítes conforme o ambiente.",
       },
     ],
     lista: {
       titulo: CONFERIDO,
       itens: [
-        "IDFace fixado na posição externa e conectado à rede e à energia",
-        "IDProx fixado na posição interna e comunicando com o IDFace",
-        "Sensor PA110 instalado e comunicando com a caixa hermética",
+        "iDFace fixado na posição externa e conectado à rede e à energia",
+        "iDProx fixado na posição interna e comunicando com o iDFace",
+        "Sensor PA-110 instalado e comunicando com a caixa hermética",
         "Botoeira de emergência instalada e acessível",
         "Passagens de cabo organizadas nos eletrodutos e canaletas",
-        "Porta trava com o eletroímã quando o IDFace está em standby",
-        "IDFace reconhece o usuário e abre a porta",
-        "PA110 alerta se a porta ficar aberta",
+        "Porta trava com o eletroímã enquanto o iDFace aguarda leitura",
+        "iDFace reconhece o usuário e abre a porta",
+        "PA-110 alerta se a porta ficar aberta",
         "Botoeira libera a porta imediatamente ao acionar",
         "Proteção contra chuva onde necessário",
       ],
@@ -264,7 +264,7 @@ export const CAMPO: Projeto[] = [
   {
     id: "vibra",
     nome: "Vibra Energia",
-    tipo: "Cancelas GT8 e automatizador de portão CAME",
+    tipo: "Cancela GARD GT8 e automatizador de portão CAME",
     utilidade: "Controla a entrada e a saída de veículos sem ninguém abrir o portão com a mão.",
     fiz: "Instalei a cancela, o automatizador do portão, as fotocélulas de segurança e as botoeiras.",
     fotos: [
@@ -275,11 +275,11 @@ export const CAMPO: Projeto[] = [
     blocos: [
       {
         titulo: "Equipamentos instalados",
-        texto: "Cancela automática CAME GT8, fotocélula de segurança, automatizador de portão AX5024 (motores M1 e M2), quadro de comando ZLX24SA 230V ou ZLX24SR 120V, antena e botoeiras.",
+        texto: "Cancela automática CAME GARD GT8, fotocélula de segurança, automatizador de portão AX5024 (motores M1 e M2), quadro de comando da linha ZLX24, antena e botoeiras.",
       },
       {
         titulo: "Infraestrutura",
-        texto: "Cabo de sinal de 4 vias (0,5 mm²) para as fotocélulas, alimentação AC (3G × 1,5 mm² ou 3G × 2,5 mm²) com aterramento obrigatório, caixas de passagem e derivação, e eletrodutos, canaletas ou organizadores de fios.",
+        texto: "Cabo de sinal de 4 vias (0,5 mm²) para as fotocélulas, alimentação AC com aterramento, caixas de passagem e derivação, e eletrodutos, canaletas ou organizadores de fios.",
       },
     ],
     lista: {
@@ -294,11 +294,11 @@ export const CAMPO: Projeto[] = [
   {
     id: "obramax",
     nome: "Obramax",
-    tipo: "Cancelas GT4 da CAME",
+    tipo: "Cancelas GARD GT4 da CAME",
     utilidade: "Libera a passagem por botoeira ou controle remoto e detecta o veículo que está na cancela.",
     fiz: "Instalei as cancelas, configurei o tempo de fechamento e testei tudo com o cliente.",
     fluxo: cancela("Botoeira ou controle remoto", "Veículo no laço?", "No tempo combinado"),
-    blocos: [{ titulo: "Equipamentos instalados", texto: "Cancelas GT4, botoeiras, totem e controle remoto." }],
+    blocos: [{ titulo: "Equipamentos instalados", texto: "Cancelas GARD GT4, botoeiras, totem e controle remoto." }],
     lista: {
       titulo: CONFERIDO,
       itens: [
@@ -306,7 +306,7 @@ export const CAMPO: Projeto[] = [
         "Acrílicos laterais encaixados e borracha de vedação cortada rente",
         "Placa AF do controle remoto instalada e controles cadastrados",
         "Detector de laço indutivo (DTM / Matrix) conectado conforme o diagrama dos bornes de comando",
-        "Delay de fechamento configurado conforme o alinhamento com o cliente",
+        "Tempo de fechamento configurado como combinado com o cliente",
         "Botoeiras, controles remotos e laços indutivos testados com a presença do cliente",
       ],
     },
@@ -365,17 +365,17 @@ export const TELAS = {
 
 /** Skills por assunto. `onde` aponta para o projeto em que foram usadas. */
 export const SKILLS: { nome: string; itens: string[]; faco: string; onde: string[] }[] = [
-  { nome: "Front-end", itens: ["JavaScript", "TypeScript", "Vue.js", "HTML", "CSS", "UX e UI"], faco: "Crio as telas que as pessoas usam todo dia.", onde: ["inugg"] },
-  { nome: "Back-end", itens: ["Java", "PHP"], faco: "Escrevo as regras e as integrações do sistema.", onde: ["inugg", "ingressoswap"] },
-  { nome: "Banco de dados", itens: ["MySQL", "PostgreSQL"], faco: "Organizo os dados para que tudo seja encontrado.", onde: ["inugg", "ingressoswap"] },
-  { nome: "Servidores", itens: ["Linux", "Servidores", "Git"], faco: "Coloco o sistema no ar e cuido dele lá.", onde: ["inugg"] },
-  { nome: "Automação", itens: ["n8n", "Inteligência artificial"], faco: "Passo para o computador as tarefas que se repetem.", onde: [] },
-  { nome: "Controle de acesso", itens: ["Leitor facial", "Eletroímã", "Controle de ponto"], faco: "Instalo o que decide quem entra e quem não entra.", onde: ["technipfmc"] },
-  { nome: "Cancelas e CFTV", itens: ["Cancelas", "Automatizador de portão", "CFTV", "Redes", "Cabeamento"], faco: "Automatizo entradas e instalo câmeras e a rede que liga tudo.", onde: ["vibra", "obramax", "cftv"] },
+  { nome: "Front-end", itens: ["HTML", "CSS", "JavaScript", "TypeScript", "Vue.js", "UI e UX"], faco: "Crio as telas que as pessoas usam todo dia.", onde: ["inugg"] },
+  { nome: "Back-end", itens: ["Java", "PHP"], faco: "Escrevo as regras de negócio e as integrações com APIs.", onde: ["inugg", "ingressoswap"] },
+  { nome: "Banco de dados", itens: ["MySQL", "PostgreSQL"], faco: "Modelo as tabelas e escrevo as consultas.", onde: ["inugg", "ingressoswap"] },
+  { nome: "Infraestrutura e versionamento", itens: ["Linux", "Administração de servidores", "Git"], faco: "Publico o sistema, cuido do servidor e controlo as versões do código.", onde: ["inugg"] },
+  { nome: "Automação", itens: ["n8n", "Ferramentas de IA"], faco: "Passo para o computador as tarefas que se repetem.", onde: [] },
+  { nome: "Controle de acesso e ponto", itens: ["Leitor facial", "Fechadura eletroímã", "Relógio de ponto"], faco: "Instalo o que decide quem entra e quem não entra.", onde: ["technipfmc"] },
+  { nome: "Cancelas, CFTV e redes", itens: ["Cancelas", "Automatizador de portão", "Câmeras", "Cabeamento estruturado"], faco: "Automatizo entradas e instalo câmeras e a rede que liga tudo.", onde: ["vibra", "obramax", "cftv"] },
   { nome: "Liderança técnica", itens: ["Gestão de equipe", "Manutenção preventiva"], faco: "Organizo a equipe, as visitas e as manutenções.", onde: [] },
 ];
 
-export const EMPRESAS = "TechnipFMC, Vibra Energia, Tramontina, Obramax, Tupperware, Norsk Hydro, Terminal Rodoviário de Cargas (Duque de Caxias) e Princesa Supermercados";
+export const EMPRESAS = ["TechnipFMC", "Vibra Energia", "Obramax", "Tramontina", "Tupperware", "Norsk Hydro", "Terminal Rodoviário de Cargas (Duque de Caxias)", "Princesa Supermercados"] as const;
 
 export const MARCAS = "Control iD, Telemática Sistemas Inteligentes, Topdata, ZKTeco e CAME";
 
@@ -434,15 +434,15 @@ export const FORMACAO = [
 ] as const;
 
 export const CERTIFICADOS = [
-  { sigla: "NR 10", nome: "Eletricidade básico", onde: "Edune Cursos", quando: "2026" },
+  { sigla: "NR-10", nome: "Segurança em eletricidade, curso básico", onde: "Edune Cursos", quando: "2026" },
   { sigla: "CAME", nome: "Instalação e manutenção de cancelas", onde: "São Paulo", quando: "Abril de 2026" },
-  { sigla: "NR 35", nome: "Trabalho em altura", onde: "Edune Cursos", quando: "2026" },
+  { sigla: "NR-35", nome: "Trabalho em altura", onde: "Edune Cursos", quando: "2026" },
 ] as const;
 
 export const EVENTO = { nome: "Exposec", onde: "São Paulo", sobre: "Feira Internacional de Segurança", quando: "Junho de 2026" } as const;
 
 export const EM_INGLES = [
-  "I am the main developer of INUGG, a people management system with time tracking, compliance, and analytics modules.",
-  "I build the back-end, front-end, database, and server infrastructure.",
+  "I am the main developer of INUGG, a people management system with modules for time tracking, NR-1 psychosocial risk, anonymous reporting and analytics.",
+  "I build the back-end, front-end, database and server infrastructure.",
   "Before that, I worked in the field with time-and-attendance and access control equipment at large companies.",
 ] as const;

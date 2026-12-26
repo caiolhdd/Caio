@@ -2,9 +2,10 @@ import { MessageCircle } from "lucide-react";
 import { motion, useScroll, useSpring } from "motion/react";
 import { useEffect, useState } from "react";
 import { Busca } from "@/components/busca";
-import { ELO, Elo } from "@/components/elo";
+import { Elo } from "@/components/elo";
+import { CONTORNO } from "@/components/segmentos";
 import { Button } from "@/components/ui/button";
-import { CONTATO, SECOES } from "@/content/site";
+import { CONTATO, EMPRESAS, SECOES } from "@/content/site";
 
 function useSecaoVisivel() {
   const [atual, setAtual] = useState("");
@@ -32,7 +33,7 @@ export function Cabecalho() {
   const { scrollYProgress } = useScroll();
   const leitura = useSpring(scrollYProgress, { stiffness: 200, damping: 34 });
   return (
-    <header className="sticky top-0 z-40 bg-white">
+    <header className="sticky top-0 z-40 bg-background">
       <div className="faixa flex h-16 items-center justify-between gap-4">
         <a href="#inicio" className="flex min-h-11 items-center text-lg font-bold tracking-tight">
           Caio Gomes
@@ -41,13 +42,13 @@ export function Cabecalho() {
           {SECOES.map(({ id, nome }) => (
             <a key={id} href={`#${id}`} aria-current={atual === id ? "true" : undefined} className="relative flex h-11 items-center px-3 text-[15px] font-semibold max-lg:hidden">
               {nome}
-              {atual === id && <motion.span layoutId="secao" className="absolute inset-x-3 bottom-1.5 h-0.5 bg-verde" transition={{ type: "spring", stiffness: 380, damping: 34 }} />}
+              {atual === id && <motion.span layoutId="secao" className="absolute inset-x-3 bottom-1.5 h-0.5 bg-azul" transition={{ type: "spring", stiffness: 380, damping: 34 }} />}
             </a>
           ))}
           <Busca />
         </nav>
       </div>
-      <motion.div aria-hidden="true" style={{ scaleX: leitura }} className="absolute inset-x-0 bottom-0 h-0.5 origin-left bg-verde" />
+      <motion.div aria-hidden="true" style={{ scaleX: leitura }} className="absolute inset-x-0 bottom-0 h-0.5 origin-left bg-azul" />
       <div className="border-b" aria-hidden="true" />
     </header>
   );
@@ -55,51 +56,68 @@ export function Cabecalho() {
 
 export function Inicio() {
   return (
-    <section id="inicio" className="faixa grid items-center gap-x-16 gap-y-8 pt-[clamp(40px,8vw,104px)] pb-[clamp(56px,8vw,104px)] md:grid-cols-[1fr_300px]">
-      <motion.div initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.55, ease: [0.2, 0.7, 0.2, 1] }}>
-        <img src="/img/caio.jpg" width={286} height={286} alt="Retrato de Caio Gomes" className="mb-6 size-20 rounded-full md:hidden" />
-        <h1 className="text-[clamp(2.2rem,5.4vw,4.1rem)] leading-[1.03] font-bold tracking-[-0.04em] text-balance">Caio Gomes desenvolve sistemas que as empresas usam todo dia.</h1>
-        <p className="mt-6 max-w-[660px] text-[clamp(1.1rem,1.7vw,1.3rem)] leading-[1.55] text-pretty">
-          Sou desenvolvedor full stack no Rio de Janeiro e o principal desenvolvedor do{" "}
-          <Elo href="#inugg" foto="/img/inugg-indicadores.webp">
-            INUGG
-          </Elo>
-          , sistema de ponto, NR-1 e denúncias. Também conheço o outro lado: já instalei controle de acesso na{" "}
-          <Elo href="#technipfmc" foto="/img/technip-leitor.jpg">
-            TechnipFMC
-          </Elo>{" "}
-          e cancelas na{" "}
-          <Elo href="#vibra" foto="/img/vibra-cancela.jpg">
-            Vibra Energia
-          </Elo>
-          .
-        </p>
-        <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2">
-          <Button asChild className="h-12 px-5 text-base font-semibold max-sm:w-full">
-            <a href={CONTATO.whatsapp} target="_blank" rel="noopener">
-              <MessageCircle className="size-5" /> Chamar no WhatsApp
-            </a>
-          </Button>
-          {[
-            ["LinkedIn", CONTATO.linkedin],
-            ["GitHub", CONTATO.github],
-          ].map(([nome, href]) => (
-            <a key={nome} href={href} target="_blank" rel="me noopener" className={`inline-flex min-h-11 items-center ${ELO}`}>
-              {nome}
-            </a>
-          ))}
+    <>
+      <section id="inicio" className="faixa grid items-center gap-x-14 gap-y-9 pt-8 pb-10 lg:grid-cols-[1.05fr_1fr] md:py-[clamp(48px,6vw,76px)]">
+        <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, ease: [0.2, 0.7, 0.2, 1] }}>
+          <div className="mb-6 flex items-center gap-3.5">
+            <img src="/img/caio-rosto.jpg" width={240} height={240} alt="Retrato de Caio Gomes" className="size-16 rounded-full" />
+            <p className="leading-snug">
+              <strong className="block text-lg">Caio Gomes</strong>
+              <span className="text-muted-foreground">Rio de Janeiro</span>
+            </p>
+          </div>
+          <h1 className="text-[clamp(2.4rem,4.6vw,3.6rem)] leading-[1.04] font-bold tracking-[-0.032em] text-balance">Desenvolvedor full stack para sistemas de empresa</h1>
+          <p className="mt-5 max-w-[640px] text-[clamp(1.1rem,1.6vw,1.3rem)] leading-normal text-pretty text-muted-foreground">
+            Sou o principal desenvolvedor do{" "}
+            <Elo href="#inugg" foto="/img/inugg-indicadores.webp">
+              INUGG
+            </Elo>
+            , sistema de ponto, NR-1 e denúncias. Também atuei em campo com controle de acesso na{" "}
+            <Elo href="#technipfmc" foto="/img/technip-leitor.jpg">
+              TechnipFMC
+            </Elo>
+            , cancelas na{" "}
+            <Elo href="#vibra" foto="/img/vibra-cancela.jpg">
+              Vibra Energia
+            </Elo>{" "}
+            e CFTV.
+          </p>
+          <div className="mt-7 flex gap-3 max-sm:flex-col">
+            <Button asChild className="h-12 px-5 text-base font-semibold">
+              <a href={CONTATO.whatsapp} target="_blank" rel="noopener">
+                <MessageCircle className="size-5" /> Chamar no WhatsApp
+              </a>
+            </Button>
+            <Button asChild variant="outline" className={CONTORNO}>
+              <a href="#projetos">Ver projetos</a>
+            </Button>
+          </div>
+        </motion.div>
+        <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, delay: 0.1, ease: [0.2, 0.7, 0.2, 1] }}>
+          <a href="#inugg" className="group block overflow-hidden rounded-xl bg-trilho pt-5 pl-5 md:pt-8 md:pl-8">
+            <img
+              src="/img/inugg-bi.webp"
+              width={1180}
+              height={600}
+              alt="Tela de BI do INUGG, que compara horas extras e risco psicossocial por setor"
+              className="h-[230px] w-full rounded-tl-lg object-cover object-left-top transition-transform duration-500 ease-out group-hover:-translate-x-1 group-hover:-translate-y-1 md:h-[360px]"
+            />
+          </a>
+          <p className="mt-3 text-[15px] text-muted-foreground">BI do INUGG: jornada e risco de cada setor</p>
+        </motion.div>
+      </section>
+      <section aria-labelledby="empresas" className="border-y">
+        <div className="faixa grid items-baseline gap-x-8 gap-y-1.5 py-6 md:grid-cols-[180px_1fr]">
+          <h2 id="empresas" className="text-muted-foreground">
+            Empresas que atendi
+          </h2>
+          <ul className="flex flex-wrap gap-x-7 gap-y-1 text-lg font-semibold md:text-xl">
+            {EMPRESAS.map((e) => (
+              <li key={e}>{e}</li>
+            ))}
+          </ul>
         </div>
-      </motion.div>
-      <motion.img
-        src="/img/caio-campo.jpg"
-        width={900}
-        height={1125}
-        alt="Caio com o capacete da Inumerável Soluções em uma área industrial"
-        initial={{ opacity: 0, scale: 0.97 }}
-        animate={{ opacity: 1, scale: 1 }}
-        transition={{ duration: 0.6, delay: 0.12 }}
-        className="aspect-[4/5] w-full max-w-[300px] rounded-lg object-cover max-md:hidden"
-      />
-    </section>
+      </section>
+    </>
   );
 }

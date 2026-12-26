@@ -52,8 +52,9 @@ export function Busca() {
             e.preventDefault();
             const id = destino.current;
             destino.current = "";
-            document.getElementById(id)?.scrollIntoView();
-            history.pushState(null, "", `#${id}`);
+            // Mudar o endereço rola até a seção e abre o projeto; repetir o mesmo só rola
+            if (location.hash === `#${id}`) document.getElementById(id)?.scrollIntoView();
+            else location.hash = id;
           }}
           className="top-4 translate-y-0 gap-0 overflow-hidden rounded-lg p-0 sm:top-[12vh] sm:max-w-xl"
         >
