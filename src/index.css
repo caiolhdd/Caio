@@ -108,3 +108,8 @@
     scroll-behavior: auto;
   }
 }
+
+@page {
+  size: A4;
+  margin: 11mm 14mm;
+}

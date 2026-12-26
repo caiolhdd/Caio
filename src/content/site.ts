@@ -1,12 +1,13 @@
-// Todo o texto do site. Fontes: LinkedIn, README do GitHub (caiogomes0) e documentação do IngressoSwap.
+// Todo o texto do site. Fontes: o que o Caio contou, o LinkedIn dele, inugg.com.br e a documentação do IngressoSwap.
 
 export const CONTATO = {
   email: "caio.gomes10x@gmail.com",
-  telefone: "(21) 99017-5667",
-  whatsapp: "https://wa.me/5521990175667",
+  telefone: "(21) 99107-5667",
+  whatsapp: "https://wa.me/5521991075667",
   linkedin: "https://www.linkedin.com/in/caiogomes0",
   github: "https://github.com/caiogomes0",
 } as const;
+
 
 export const SECOES = [
   { id: "projetos", nome: "Projetos" },
@@ -19,15 +20,13 @@ export const AREAS = [
   {
     id: "codigo",
     nome: "No código",
-    resumo:
-      "Lidero a área de desenvolvimento da Inumerável Soluções e evoluo o produto SaaS próprio da empresa, em todas as camadas da aplicação.",
+    resumo: "Construo o back-end, o front-end, o banco de dados e o servidor. É o que faço todo dia no INUGG.",
     itens: ["Java", "PHP", "TypeScript", "JavaScript", "Vue.js", "HTML", "CSS", "UX e UI", "MySQL", "PostgreSQL", "Linux", "Servidores", "Git", "n8n", "Inteligência artificial"],
   },
   {
     id: "campo",
     nome: "Em campo",
-    resumo:
-      "Planejo e coordeno projetos de controle de acesso e CFTV, do levantamento de infraestrutura até a entrega final.",
+    resumo: "Liderei a instalação de CFTV e cancelas e atendi grandes empresas. Conheço de perto quem usa o sistema que eu programo.",
     itens: ["Controle de acesso", "Controle de ponto", "Leitor facial", "Eletroímã", "Cancelas", "Automatizador de portão", "CFTV", "Redes", "Cabeamento", "Gestão de equipe", "Manutenção preventiva"],
   },
 ] as const;
@@ -37,54 +36,87 @@ export const SOBRE =
 
 export type Foto = { src: string; alt: string };
 
+/** Instalação feita em um cliente. */
 export type Projeto = {
   id: string;
   cliente: string;
   tipo: string;
-  origem: string;
   fotos: Foto[];
   /** Ilustração animada de quem não tem foto. */
-  arte?: "cancela" | "ingressos";
+  arte?: "cancela";
   blocos: { titulo: string; texto: string }[];
   lista: { titulo: string; itens: string[] };
 };
 
-const INUMERAVEL = "Pela Inumerável Soluções";
 const CONFERIDO = "Conferido em cada instalação";
 
-export const PROJETOS: Projeto[] = [
-  {
-    id: "ingressoswap",
-    cliente: "IngressoSwap",
-    tipo: "Sistema de compra e venda de ingressos",
-    origem: "TCC do curso técnico em Informática, em trio, 2024",
-    fotos: [],
-    arte: "ingressos",
-    blocos: [
-      {
-        titulo: "O que é",
-        texto: "Um intermediador entre quem anuncia e quem compra ingressos de shows, concertos, jogos, exposições e teatro.",
-      },
-      {
-        titulo: "Como foi feito",
-        texto: "Aplicação em Java com banco de dados PostgreSQL. Acesso a dados, modelos, regras de negócio e telas ficam em pacotes separados.",
-      },
-    ],
-    lista: {
-      titulo: "O que dá para fazer",
-      itens: [
-        "Criar conta e entrar no sistema",
-        "Anunciar um ingresso com evento, data e preço",
-        "Buscar ingressos por evento, local e data",
-        "Ver os detalhes e comprar um ingresso anunciado",
-      ],
+export const INUGG = {
+  papel: "Sou o principal desenvolvedor do INUGG, o sistema de gestão de pessoas da Inumerável Soluções.",
+  site: "https://inugg.com.br",
+  modulos: [
+    {
+      id: "indicadores",
+      nome: "Indicadores",
+      texto: "Transforma as marcações do ponto em respostas para quem decide.",
+      itens: ["Jornada cumprida, pontualidade, ausências e horas extras", "Banco de horas com projeção", "Metas da própria empresa e comparação com o período anterior"],
+      alt: "Painel de indicadores do INUGG com gráficos de jornada, horas extras, banco de horas e ausência",
     },
-  },
+    {
+      id: "bi",
+      nome: "BI",
+      texto: "Cruza a jornada do ponto com os riscos medidos pelo módulo de NR-1.",
+      itens: ["Horas extras, faltas e jornada comparadas ao risco de cada setor", "Pontos de atenção do período", "Resumo em PDF e envio mensal por e-mail"],
+      alt: "Tela do BI do INUGG que compara horas extras e risco psicossocial por setor",
+    },
+    {
+      id: "secullum",
+      nome: "Integração",
+      texto: "Traz os dados da Secullum pela API, sem recadastrar nada.",
+      itens: ["Funcionários, horários, batidas e afastamentos", "Prévia antes de gravar", "Atualização automática a cada 30 minutos"],
+      alt: "Tela do INUGG para escolher o que importar da Secullum",
+    },
+    {
+      id: "ponto",
+      nome: "Ponto",
+      texto: "Da batida no relógio ao espelho pronto para a folha.",
+      itens: ["Apuração de faltas, atrasos, horas extras e DSR", "Portal do funcionário e do gestor", "Assinatura digital do cartão de ponto"],
+      alt: "Página do módulo de ponto eletrônico do INUGG",
+    },
+    {
+      id: "nr1",
+      nome: "NR-1",
+      texto: "Organiza a gestão dos riscos psicossociais do começo ao fim.",
+      itens: ["Questionário por setor e função", "Planos de ação com responsável e prazo", "Relatórios prontos para auditoria"],
+      alt: "Página do módulo de NR-1 do INUGG",
+    },
+    {
+      id: "denuncias",
+      nome: "Denúncias",
+      texto: "Um canal para relatar sem se identificar.",
+      itens: ["Protocolo e senha para acompanhar", "Conversa com quem denunciou, sem quebrar o anonimato", "Acesso restrito aos responsáveis por cada caso"],
+      alt: "Página do canal de denúncias do INUGG",
+    },
+  ],
+} as const;
+
+export const ESTOQUE = {
+  nome: "Controle de estoque",
+  resumo: "Estruturei o controle de estoque da Inumerável Soluções, com solicitação e rastreabilidade de peças e materiais.",
+} as const;
+
+export const INGRESSOSWAP = {
+  nome: "IngressoSwap",
+  resumo: "Compra e venda de ingressos entre pessoas: anunciar, buscar por evento, local e data, e comprar.",
+  origem: "Projeto final do curso técnico em Informática, em trio, 2024",
+  repositorio: "https://github.com/caiogomes0/IngressoSwap",
+  tecnologias: ["Java", "PostgreSQL"],
+} as const;
+
+export const PROJETOS: Projeto[] = [
   {
     id: "technipfmc",
     cliente: "TechnipFMC",
     tipo: "Controle de acesso",
-    origem: INUMERAVEL,
     fotos: [
       { src: "/img/technip-caixa.jpg", alt: "Caixa hermética e fonte instaladas na parede, ao lado de uma porta gradeada" },
       { src: "/img/technip-leitor.jpg", alt: "Leitor facial e botoeira verde ligados por eletroduto metálico" },
@@ -120,7 +152,6 @@ export const PROJETOS: Projeto[] = [
     id: "vibra",
     cliente: "Vibra Energia",
     tipo: "Cancelas GT8 e automatizador de portão CAME",
-    origem: INUMERAVEL,
     fotos: [
       { src: "/img/vibra-cancela.jpg", alt: "Cancela CAME com a haste erguida e o LED verde aceso" },
       { src: "/img/vibra-portao.jpg", alt: "Automatizador de portão CAME e quadro de comando instalados em uma grade verde" },
@@ -148,7 +179,6 @@ export const PROJETOS: Projeto[] = [
     id: "obramax",
     cliente: "Obramax",
     tipo: "Instalação de cancelas GT4 (CAME)",
-    origem: INUMERAVEL,
     fotos: [],
     arte: "cancela",
     blocos: [{ titulo: "Equipamentos instalados", texto: "Cancelas GT4, botoeiras, totem e controle remoto." }],
@@ -168,61 +198,69 @@ export const PROJETOS: Projeto[] = [
 
 export const EMPRESAS = [
   "TechnipFMC",
-  "Tupperware",
   "Vibra Energia",
+  "Tramontina",
+  "Obramax",
+  "Tupperware",
   "Norsk Hydro",
-  "Princesa Supermercados",
   "Terminal Rodoviário de Cargas (Duque de Caxias)",
+  "Princesa Supermercados",
 ] as const;
+
+export const MARCAS = [
+  { nome: "Control iD" },
+  { nome: "Telemática Sistemas Inteligentes" },
+  { nome: "Topdata" },
+  { nome: "ZKTeco" },
+  { nome: "CAME", detalhe: "Fiz o curso de instalação e manutenção de cancelas em São Paulo" },
+] as const satisfies readonly { nome: string; detalhe?: string }[];
+
+export const TRAJETORIA =
+  "Entrei na Inumerável Soluções como estagiário, em 2025. Hoje sou o principal desenvolvedor do sistema da empresa.";
 
 export const EXPERIENCIAS = [
   {
-    cargo: "Assistente de Manutenção",
-    empresa: "Inumerável Soluções",
+    funcao: "Desenvolvedor principal do INUGG",
+    cargo: "Assistente de Manutenção, Inumerável Soluções",
     periodo: "mar. de 2026 até hoje",
     itens: [
-      "Lidero a área de desenvolvimento e atuo como dev full stack",
-      "Lidero a área técnica, como referência nas decisões de infraestrutura, software e execução em campo",
-      "Desenvolvo e evoluo o produto SaaS próprio da empresa",
-      "Planejo e coordeno projetos de controle de acesso e CFTV",
-      "Gerencio equipe técnica e terceirizados",
-      "Estruturei o controle de estoque, com solicitação e rastreabilidade de peças e materiais",
+      "Desenvolvo e evoluo o INUGG, do banco de dados à tela",
+      "Liderei a instalação de CFTV e cancelas",
+      "Coordenei a área técnica, com equipe própria e terceirizados",
+      "Estruturei o controle de estoque, com rastreabilidade de peças e materiais",
     ],
   },
   {
-    cargo: "Auxiliar Técnico",
-    empresa: "Inumerável Soluções",
+    funcao: "Responsável pelo software e técnico de campo",
+    cargo: "Auxiliar Técnico, Inumerável Soluções",
     periodo: "ago. de 2025 a fev. de 2026",
     itens: [
-      "Principal responsável pela área de software e desenvolvimento",
-      "Treinamentos, apresentações comerciais e implantações de sistemas",
-      "Visitas técnicas e manutenções preventivas e corretivas nos clientes",
-      "Treinamento de estagiários",
-      "Apoio na criação e administração de ordens de serviço",
+      "Fui o principal responsável pela área de software e desenvolvimento",
+      "Atendi grandes indústrias, com visitas técnicas e manutenções",
+      "Conduzi implantações de sistemas, treinamentos e apresentações comerciais",
+      "Treinei estagiários",
     ],
   },
   {
-    cargo: "Estagiário de TI",
-    empresa: "Inumerável Soluções",
+    funcao: "Desenvolvimento web e suporte",
+    cargo: "Estagiário de TI, Inumerável Soluções",
     periodo: "mar. a jul. de 2025",
     itens: [
-      "Desenvolvimento web com HTML, CSS, JavaScript e Vue.js no front-end e PHP no back-end",
-      "Manipulação e consulta de bancos de dados relacionais",
-      "Atendimento ao cliente e suporte remoto",
-      "Inteligência artificial para automatizar tarefas",
-      "Relatórios, planilhas e fechamento de folha de clientes",
+      "Desenvolvi com HTML, CSS, JavaScript e Vue.js no front-end e PHP no back-end",
+      "Fiz o fechamento da folha de ponto de clientes",
+      "Dei suporte técnico remoto",
+      "Usei inteligência artificial para automatizar tarefas",
     ],
   },
   {
-    cargo: "Suporte Técnico",
-    empresa: "ETESC / FAETEC, estágio",
+    funcao: "Suporte técnico",
+    cargo: "Estágio na ETESC / FAETEC",
     periodo: "abr. a out. de 2024",
     itens: [
-      "Página em HTML, CSS e JavaScript, com servidor web, para facilitar o acesso aos diários escolares digitalizados",
-      "Manutenção preventiva e corretiva de computadores",
-      "Formatação e configuração de sistemas operacionais, softwares e periféricos",
-      "Produção de vídeos institucionais e apresentações",
-      "Atualização do inventário de equipamentos",
+      "Criei uma página com servidor web para facilitar o acesso aos diários escolares digitalizados",
+      "Fiz manutenção de computadores e formatação de sistemas",
+      "Produzi vídeos institucionais e apresentações",
+      "Atualizei o inventário de equipamentos",
     ],
   },
 ] as const;
@@ -232,14 +270,16 @@ export const FORMACAO = [
   { curso: "Técnico em Informática", onde: "Curso técnico integrado na FAETEC Santa Cruz", periodo: "2022 a 2024" },
 ] as const;
 
+export const EVENTO = { nome: "Evento de segurança", onde: "São Paulo", quando: "Abril de 2026" } as const;
+
 export const CERTIFICADOS = [
   { sigla: "NR 10", nome: "Eletricidade básico", onde: "Edune Cursos", quando: "2026" },
-  { sigla: "CAME", nome: "Instalação e manutenção de cancelas", onde: "CAME", quando: "Abril de 2026" },
+  { sigla: "CAME", nome: "Instalação e manutenção de cancelas", onde: "São Paulo", quando: "Abril de 2026" },
   { sigla: "NR 35", nome: "Trabalho em altura", onde: "Edune Cursos", quando: "2026" },
 ] as const;
 
 export const EM_INGLES = [
-  "Responsible for the technical team. I lead project planning and technical execution.",
-  "I build the company’s back-end, front-end, database, and server infrastructure.",
-  "Field experience in installation, maintenance, and support for time-and-attendance and access control equipment at large companies.",
+  "I am the main developer of INUGG, a people management system with time tracking, compliance, and analytics modules.",
+  "I build the back-end, front-end, database, and server infrastructure.",
+  "Before that, I worked in the field with time-and-attendance and access control equipment at large companies.",
 ] as const;

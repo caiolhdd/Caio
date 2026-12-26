@@ -2,8 +2,8 @@ import { motion, useAnimationFrame, useInView, useMotionValue, useReducedMotion,
 import { useRef } from "react";
 import { EMPRESAS } from "@/content/site";
 
-const PRIMEIRAS = EMPRESAS.slice(0, 3);
-const ULTIMAS = EMPRESAS.slice(3);
+const PRIMEIRAS = EMPRESAS.slice(0, 4);
+const ULTIMAS = EMPRESAS.slice(4);
 
 /** Esteira que acelera com a rolagem e pode ser puxada com o dedo ou o mouse. */
 function Esteira({ nomes, sentido }: { nomes: readonly string[]; sentido: 1 | -1 }) {
@@ -65,7 +65,7 @@ function Esteira({ nomes, sentido }: { nomes: readonly string[]; sentido: 1 | -1
 export function Empresas() {
   return (
     <section className="overflow-hidden bg-refletivo py-[clamp(40px,5vw,72px)]">
-      <h2 className="faixa mb-4 text-xl font-extrabold">Empresas onde já trabalhei em campo</h2>
+      <h2 className="faixa mb-4 text-xl font-extrabold">Grandes empresas que atendi como técnico, pela Inumerável Soluções</h2>
       <Esteira nomes={PRIMEIRAS} sentido={-1} />
       <Esteira nomes={ULTIMAS} sentido={1} />
     </section>

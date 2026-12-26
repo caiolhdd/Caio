@@ -9,7 +9,7 @@ npm run build   # confere os tipos e gera dist/
 ```
 
 - `src/content/site.ts`: todo o texto e os contatos
-- `src/components/`: uma seção por arquivo (`topo`, `habilidades`, `projetos`…)
+- `src/components/`: uma seção por arquivo (`topo`, `inugg`, `experiencia`…)
 - `src/components/ui/`: componentes do shadcn
 - `public/img/`: fotos
 

@@ -1,7 +1,8 @@
 import { ArrowUpRight } from "lucide-react";
-import { motion, useInView, useMotionValue, useReducedMotion } from "motion/react";
+import { motion, useInView, useMotionValue } from "motion/react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Cancela, moverHaste } from "@/components/cancela";
+import { Marcas } from "@/components/marcas";
 import { Surgir, Titulo } from "@/components/surgir";
 import { Button } from "@/components/ui/button";
 import { Card, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
@@ -36,39 +37,8 @@ function CancelaEmCena() {
   );
 }
 
-const INGRESSO = "M0 10Q0 0 10 0h200a14 14 0 0 0 28 0h52q10 0 10 10v110q0 10-10 10h-52a14 14 0 0 0-28 0H10q-10 0-10-10z";
-
-/** IngressoSwap: dois ingressos trocam de lugar sem parar. */
-function IngressosEmCena() {
-  const reduzido = useReducedMotion();
-  const troca = { duration: 4.4, repeat: Infinity, ease: "easeInOut" as const, times: [0, 0.18, 0.5, 0.68, 1] };
-  return (
-    <svg viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice" className="size-full bg-ceu" aria-hidden="true">
-      {[
-        { cor: "#ff5426", tinta: "#10161d", x: 170, y: 90, dx: 160, dy: 140 },
-        { cor: "#ffffff", tinta: "#10161d", x: 330, y: 230, dx: -160, dy: -140 },
-      ].map(({ cor, tinta, x, y, dx, dy }) => (
-        <g key={cor} transform={`translate(${x} ${y})`}>
-          <motion.g
-            style={{ transformBox: "fill-box", transformOrigin: "center" }}
-            animate={reduzido ? undefined : { x: [0, 0, dx, dx, 0], y: [0, 0, dy, dy, 0], rotate: [-7, -7, 7, 7, -7] }}
-            transition={troca}
-          >
-            <path d={INGRESSO} fill="#0002" transform="translate(7 9)" />
-            <path d={INGRESSO} fill={cor} />
-            <path d="M224 20v90" stroke={tinta} strokeWidth="3" strokeDasharray="7 8" />
-            <path d="M24 34h120M24 58h160M24 96h70" stroke={tinta} strokeWidth="10" />
-            <path d="M246 24v82M256 24v82M263 24v82M275 24v82M282 24v82" stroke={tinta} strokeWidth="4" />
-          </motion.g>
-        </g>
-      ))}
-    </svg>
-  );
-}
-
 function Fotos({ projeto }: { projeto: Projeto }) {
   if (projeto.arte === "cancela") return <CancelaEmCena />;
-  if (projeto.arte === "ingressos") return <IngressosEmCena />;
   const tres = projeto.fotos.length === 3;
   return (
     <div className="grid size-full grid-cols-2 grid-rows-2 gap-1.5 bg-asfalto">
@@ -88,7 +58,6 @@ function Detalhes({ projeto }: { projeto: Projeto }) {
       <DialogHeader className="text-left">
         <DialogTitle className="text-4xl font-black tracking-tight">{projeto.cliente}</DialogTitle>
         <DialogDescription className="text-lg font-semibold">{projeto.tipo}</DialogDescription>
-        <p className="text-muted-foreground">{projeto.origem}</p>
       </DialogHeader>
       {projeto.blocos.map((b) => (
         <div key={b.titulo}>
@@ -127,7 +96,7 @@ function Detalhes({ projeto }: { projeto: Projeto }) {
   );
 }
 
-export function Projetos() {
+export function Campo() {
   const [api, setApi] = useState<CarouselApi>();
   const [atual, setAtual] = useState(0);
 
@@ -152,12 +121,12 @@ export function Projetos() {
   }, [api, deslizarFotos]);
 
   return (
-    <section id="projetos" className="overflow-x-clip bg-asfalto py-[clamp(64px,8vw,120px)] text-white">
-      <Carousel setApi={setApi} opts={{ align: "center", containScroll: false }} aria-label="Projetos">
+    <section id="campo" className="overflow-x-clip bg-asfalto py-[clamp(64px,8vw,120px)] text-white">
+      <Carousel setApi={setApi} opts={{ align: "center", containScroll: false }} aria-label="Projetos em campo">
         <div className="faixa flex flex-wrap items-end justify-between gap-6">
           <div>
-            <Titulo>Projetos</Titulo>
-            <p className="mt-3 text-[#c5ced6]">Arraste para o lado.</p>
+            <Titulo>Projetos em campo</Titulo>
+            <p className="mt-3 text-lg leading-snug text-[#c5ced6]">Liderei a instalação de CFTV e cancelas pela Inumerável Soluções. Arraste para ver.</p>
           </div>
           <div className="flex gap-2 text-foreground">
             <CarouselPrevious className="static size-12 translate-y-0 rounded-md" />
@@ -176,7 +145,6 @@ export function Projetos() {
                     <CardHeader className="px-5 pt-6 md:px-8">
                       <CardTitle className="text-[clamp(1.9rem,4vw,3rem)] leading-none font-black tracking-tight">{p.cliente}</CardTitle>
                       <CardDescription className="text-lg leading-snug font-semibold">{p.tipo}</CardDescription>
-                      <p className="text-muted-foreground">{p.origem}</p>
                     </CardHeader>
                     <CardFooter className="mt-auto px-5 pt-5 pb-6 md:px-8">
                       <DialogTrigger asChild>
@@ -201,6 +169,7 @@ export function Projetos() {
           ))}
         </div>
       </Carousel>
+      <Marcas />
     </section>
   );
 }

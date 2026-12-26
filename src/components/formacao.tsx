@@ -2,7 +2,7 @@ import { animate, motion, useInView, useMotionValue, useReducedMotion, useTransf
 import { useEffect, useRef } from "react";
 import { Surgir, Titulo } from "@/components/surgir";
 import { Card } from "@/components/ui/card";
-import { CERTIFICADOS, FORMACAO } from "@/content/site";
+import { CERTIFICADOS, EVENTO, FORMACAO } from "@/content/site";
 import { useMouseFino } from "@/hooks/use-mouse-fino";
 
 const CORDAO = 110;
@@ -55,12 +55,8 @@ function Cracha({ ordem, ...c }: (typeof CERTIFICADOS)[number] & { ordem: number
           <h4 className="mt-5 text-[clamp(1.35rem,2.7vw,2.5rem)] leading-none font-black tracking-tight whitespace-nowrap">{c.sigla}</h4>
           <p className="mt-3 text-[13px] leading-tight font-bold sm:text-lg">{c.nome}</p>
           <p className="mt-auto pt-3 text-[13px] leading-tight text-muted-foreground sm:text-base">
-            {c.onde !== c.sigla && (
-              <>
-                {c.onde}
-                <br />
-              </>
-            )}
+            {c.onde}
+            <br />
             {c.quando}
           </p>
         </Card>
@@ -84,6 +80,13 @@ export function Formacao() {
               </Surgir>
             </li>
           ))}
+          <li className="border-t-2 border-foreground py-6">
+            <Surgir de="esquerda" atraso={0.2}>
+              <h3 className="text-[clamp(1.5rem,2.6vw,2rem)] leading-tight font-black tracking-tight">{EVENTO.nome}</h3>
+              <p className="mt-2 font-semibold">Participei em {EVENTO.onde}</p>
+              <p className="text-muted-foreground">{EVENTO.quando}</p>
+            </Surgir>
+          </li>
         </ul>
       </div>
       <div>

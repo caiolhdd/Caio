@@ -21,7 +21,7 @@ export function Sobre() {
   const ref = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start 80%", "end 65%"] });
   return (
-    <section ref={ref} className="faixa pt-4 pb-[clamp(72px,11vw,170px)]">
+    <section ref={ref} className="faixa py-[clamp(72px,10vw,150px)]">
       <p className="max-w-[1080px] text-[clamp(2rem,5.4vw,4.6rem)] leading-[1.05] font-black tracking-[-0.03em]">
         <span className="sr-only">{SOBRE}</span>
         <span aria-hidden>

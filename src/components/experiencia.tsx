@@ -1,7 +1,7 @@
 import { motion, useScroll, useSpring, useTransform } from "motion/react";
 import { useRef } from "react";
 import { Surgir, Titulo } from "@/components/surgir";
-import { EXPERIENCIAS } from "@/content/site";
+import { EXPERIENCIAS, TRAJETORIA } from "@/content/site";
 
 /** Van vista de cima, descendo a rua do tempo. */
 function VanDeCima() {
@@ -26,6 +26,9 @@ export function Experiencia() {
   return (
     <section id="experiencia" className="faixa overflow-x-clip py-[clamp(64px,8vw,120px)]">
       <Titulo>Experiência</Titulo>
+      <Surgir className="mt-5 max-w-[720px] text-xl leading-snug font-semibold md:text-2xl">
+        {TRAJETORIA}
+      </Surgir>
       <div ref={rua} className="relative mt-12 pl-16 md:pl-28">
         <div className="absolute inset-y-0 left-0 w-11 overflow-hidden rounded-md bg-asfalto md:w-16" aria-hidden="true">
           <div className="mx-auto h-full w-1 bg-[repeating-linear-gradient(#fff_0_28px,transparent_28px_54px)]" />
@@ -36,10 +39,10 @@ export function Experiencia() {
         </motion.div>
 
         {EXPERIENCIAS.map((e) => (
-          <article key={e.cargo} className="grid gap-x-12 gap-y-5 border-t-2 border-foreground py-8 last:pb-2 lg:grid-cols-[4fr_7fr]">
+          <article key={e.funcao} className="grid gap-x-12 gap-y-5 border-t-2 border-foreground py-8 last:pb-2 lg:grid-cols-[4fr_7fr]">
             <Surgir de="esquerda">
-              <h3 className="text-[clamp(1.5rem,2.6vw,2rem)] leading-tight font-black tracking-tight">{e.cargo}</h3>
-              <p className="mt-2 font-semibold">{e.empresa}</p>
+              <h3 className="text-[clamp(1.5rem,2.6vw,2rem)] leading-tight font-black tracking-tight">{e.funcao}</h3>
+              <p className="mt-2 font-semibold">{e.cargo}</p>
               <p className="text-muted-foreground">{e.periodo}</p>
             </Surgir>
             <ul className="grid gap-x-10 gap-y-3 md:grid-cols-2">

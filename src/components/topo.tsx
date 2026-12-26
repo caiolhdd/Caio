@@ -156,15 +156,22 @@ export function Topo() {
             transition={{ type: "spring", stiffness: 120, damping: 18, delay: 0.75 }}
             className="mt-5 max-w-[530px]"
           >
-            <p className="text-xl leading-tight font-extrabold text-balance md:text-[26px]">Desenvolvedor full stack e líder de equipe técnica no Rio de Janeiro</p>
+            <p className="text-xl leading-tight font-extrabold text-balance md:text-[26px]">Desenvolvedor full stack no Rio de Janeiro</p>
             <p className="mt-3 leading-snug font-semibold max-[380px]:hidden md:leading-normal">
-              Construo o back-end, o front-end, o banco de dados e o servidor. Em campo, instalo e dou suporte a equipamentos e sistemas de ponto e acesso.
+              Sou o principal desenvolvedor do INUGG, sistema de ponto, NR-1 e denúncias. Também liderei instalações de CFTV e cancelas em grandes empresas.
             </p>
-            <Button asChild size="lg" className="mt-5 h-12 px-6 text-base font-extrabold">
-              <motion.a href="#projetos" whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
-                Ver projetos
-              </motion.a>
-            </Button>
+            <div className="mt-5 flex flex-wrap gap-2.5">
+              <Button asChild size="lg" className="h-12 px-5 text-base font-extrabold">
+                <motion.a href="#projetos" whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
+                  Ver projetos
+                </motion.a>
+              </Button>
+              <Button asChild size="lg" variant="outline" className="h-12 border-0 px-5 text-base font-extrabold">
+                <motion.a href="#contato" whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
+                  Falar comigo
+                </motion.a>
+              </Button>
+            </div>
           </motion.div>
         </motion.div>
 
