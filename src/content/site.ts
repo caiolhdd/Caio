@@ -10,26 +10,103 @@ export const CONTATO = {
 
 
 export const SECOES = [
-  { id: "projetos", nome: "Projetos" },
-  { id: "experiencia", nome: "Experiência" },
-  { id: "formacao", nome: "Formação" },
-  { id: "contato", nome: "Contato" },
+  { id: "utilidade", nome: "O que eu faço", resumo: "Como posso ajudar a sua empresa" },
+  { id: "projetos", nome: "Projetos", resumo: "Os sete, de software e em campo" },
+  { id: "inugg", nome: "INUGG", resumo: "O sistema que eu desenvolvo hoje" },
+  { id: "skills", nome: "Skills", resumo: "O que eu sei e onde já usei" },
+  { id: "experiencia", nome: "Experiência", resumo: "De estagiário a desenvolvedor principal" },
+  { id: "campo", nome: "Em campo", resumo: "Controle de acesso, CFTV e cancelas" },
+  { id: "formacao", nome: "Formação", resumo: "Faculdade, curso técnico e certificados" },
+  { id: "contato", nome: "Contato", resumo: "WhatsApp, e-mail, LinkedIn e GitHub" },
 ] as const;
 
-export const AREAS = [
+/** Grupo de skills: `onde` diz em que trabalho elas foram usadas; `projeto` leva até ele. */
+export type Grupo = { nome: string; serve: string; itens: string[]; onde: { texto: string; projeto?: string }[] };
+
+export const AREAS: { id: "codigo" | "campo"; nome: string; grupos: Grupo[] }[] = [
   {
     id: "codigo",
-    nome: "No código",
-    resumo: "Construo o back-end, o front-end, o banco de dados e o servidor. É o que faço todo dia no INUGG.",
-    itens: ["Java", "PHP", "TypeScript", "JavaScript", "Vue.js", "HTML", "CSS", "UX e UI", "MySQL", "PostgreSQL", "Linux", "Servidores", "Git", "n8n", "Inteligência artificial"],
+    nome: "Programação",
+    grupos: [
+      {
+        nome: "Front-end",
+        serve: "Crio as telas que as pessoas usam todo dia.",
+        itens: ["JavaScript", "TypeScript", "Vue.js", "HTML", "CSS", "UX e UI"],
+        onde: [{ texto: "Telas do INUGG", projeto: "inugg" }, { texto: "HTML, CSS, JavaScript e Vue.js desde o estágio na Inumerável Soluções" }],
+      },
+      {
+        nome: "Back-end",
+        serve: "Escrevo as regras e as integrações que fazem o sistema funcionar.",
+        itens: ["Java", "PHP"],
+        onde: [{ texto: "Back-end do INUGG", projeto: "inugg" }, { texto: "Java no IngressoSwap", projeto: "ingressoswap" }, { texto: "PHP desde o estágio na Inumerável Soluções" }],
+      },
+      {
+        nome: "Banco de dados",
+        serve: "Organizo os dados para que nada se perca e tudo seja encontrado.",
+        itens: ["MySQL", "PostgreSQL"],
+        onde: [{ texto: "Banco de dados do INUGG", projeto: "inugg" }, { texto: "PostgreSQL no IngressoSwap", projeto: "ingressoswap" }],
+      },
+      {
+        nome: "Servidores",
+        serve: "Coloco o sistema no ar e cuido dele lá.",
+        itens: ["Linux", "Servidores", "Git"],
+        onde: [{ texto: "Servidor do INUGG", projeto: "inugg" }, { texto: "Servidor web dos diários escolares digitalizados, na ETESC" }],
+      },
+      {
+        nome: "Automação e IA",
+        serve: "Passo para o computador as tarefas que se repetem.",
+        itens: ["n8n", "Inteligência artificial"],
+        onde: [{ texto: "Automação de tarefas com inteligência artificial na Inumerável Soluções" }],
+      },
+    ],
   },
   {
     id: "campo",
-    nome: "Em campo",
-    resumo: "Liderei a instalação de CFTV e cancelas e atendi grandes empresas. Conheço de perto quem usa o sistema que eu programo.",
-    itens: ["Controle de acesso", "Controle de ponto", "Leitor facial", "Eletroímã", "Cancelas", "Automatizador de portão", "CFTV", "Redes", "Cabeamento", "Gestão de equipe", "Manutenção preventiva"],
+    nome: "Campo",
+    grupos: [
+      {
+        nome: "Controle de acesso",
+        serve: "Instalo o que decide quem entra e quem não entra.",
+        itens: ["Controle de acesso", "Leitor facial", "Eletroímã"],
+        onde: [{ texto: "Pontos de acesso da TechnipFMC", projeto: "technipfmc" }],
+      },
+      {
+        nome: "Cancelas e portões",
+        serve: "Automatizo a entrada e a saída de veículos.",
+        itens: ["Cancelas", "Automatizador de portão"],
+        onde: [{ texto: "Cancelas e portão da Vibra Energia", projeto: "vibra" }, { texto: "Cancelas da Obramax", projeto: "obramax" }, { texto: "Curso da CAME em São Paulo" }],
+      },
+      {
+        nome: "CFTV e redes",
+        serve: "Instalo câmeras e a rede que liga tudo.",
+        itens: ["CFTV", "Redes", "Cabeamento"],
+        onde: [{ texto: "Instalação de câmeras", projeto: "cftv" }, { texto: "Rede estruturada da TechnipFMC", projeto: "technipfmc" }],
+      },
+      {
+        nome: "Controle de ponto",
+        serve: "Conheço o ponto da batida no relógio até a folha.",
+        itens: ["Controle de ponto"],
+        onde: [{ texto: "Módulo de ponto do INUGG", projeto: "inugg" }, { texto: "Fechamento da folha de ponto de clientes" }],
+      },
+      {
+        nome: "Liderança técnica",
+        serve: "Organizo a equipe, as visitas e as manutenções.",
+        itens: ["Gestão de equipe", "Manutenção preventiva"],
+        onde: [{ texto: "Coordenação da área técnica, com equipe própria e terceirizados" }, { texto: "Visitas técnicas e manutenções em grandes indústrias" }],
+      },
+    ],
   },
-] as const;
+];
+
+/** O que uma empresa ganha com ele, com a prova ao lado. */
+export const UTILIDADES: { titulo: string; texto: string; prova: string; projeto?: string }[] = [
+  { titulo: "Crio o sistema da empresa", texto: "Faço da tela ao servidor e continuo evoluindo depois que ele entra no ar.", prova: "INUGG, gestão de pessoas", projeto: "inugg" },
+  { titulo: "Ligo um sistema ao outro", texto: "Os dados passam sozinhos e ninguém precisa cadastrar tudo de novo.", prova: "Integração do INUGG com a Secullum", projeto: "inugg" },
+  { titulo: "Automatizo tarefas repetidas", texto: "Uso n8n e inteligência artificial para a equipe gastar tempo com o que importa.", prova: "Automação na Inumerável Soluções" },
+  { titulo: "Organizo processos", texto: "Transformo pedido solto em registro que dá para consultar.", prova: "Controle de estoque", projeto: "estoque" },
+  { titulo: "Implanto e ensino a usar", texto: "Apresento o sistema, treino as pessoas e dou suporte.", prova: "Implantações e treinamentos na Inumerável Soluções" },
+  { titulo: "Entendo o equipamento", texto: "Já instalei leitor facial, câmera e cancela, então sei como o sistema funciona na prática.", prova: "TechnipFMC, controle de acesso", projeto: "technipfmc" },
+];
 
 export const SOBRE =
   "Gosto de transitar entre áreas diferentes: código, campo e pessoas. É nesse cruzamento que costumo entregar mais valor.";
@@ -41,6 +118,11 @@ export type Projeto = {
   id: string;
   cliente: string;
   tipo: string;
+  /** Para que o cliente usa. */
+  utilidade: string;
+  fiz: string;
+  /** Texto do botão: diz o que se vai ver. */
+  botao: string;
   fotos: Foto[];
   /** Ilustração animada de quem não tem foto. */
   arte?: "cancela";
@@ -51,7 +133,12 @@ export type Projeto = {
 const CONFERIDO = "Conferido em cada instalação";
 
 export const INUGG = {
-  papel: "Sou o principal desenvolvedor do INUGG, o sistema de gestão de pessoas da Inumerável Soluções.",
+  id: "inugg",
+  nome: "INUGG",
+  tipo: "Sistema de gestão de pessoas",
+  utilidade: "Reúne ponto, NR-1, denúncias e indicadores. A empresa acompanha a jornada, cuida dos riscos e decide com dados.",
+  fiz: "Sou o principal desenvolvedor. Faço o back-end, o front-end, o banco de dados e o servidor.",
+  botao: "Ver as telas do INUGG",
   site: "https://inugg.com.br",
   modulos: [
     {
@@ -70,14 +157,14 @@ export const INUGG = {
     },
     {
       id: "secullum",
-      nome: "Integração",
+      nome: "Integração Secullum",
       texto: "Traz os dados da Secullum pela API, sem recadastrar nada.",
       itens: ["Funcionários, horários, batidas e afastamentos", "Prévia antes de gravar", "Atualização automática a cada 30 minutos"],
       alt: "Tela do INUGG para escolher o que importar da Secullum",
     },
     {
       id: "ponto",
-      nome: "Ponto",
+      nome: "Controle de ponto",
       texto: "Da batida no relógio ao espelho pronto para a folha.",
       itens: ["Apuração de faltas, atrasos, horas extras e DSR", "Portal do funcionário e do gestor", "Assinatura digital do cartão de ponto"],
       alt: "Página do módulo de ponto eletrônico do INUGG",
@@ -91,7 +178,7 @@ export const INUGG = {
     },
     {
       id: "denuncias",
-      nome: "Denúncias",
+      nome: "Canal de denúncias",
       texto: "Um canal para relatar sem se identificar.",
       itens: ["Protocolo e senha para acompanhar", "Conversa com quem denunciou, sem quebrar o anonimato", "Acesso restrito aos responsáveis por cada caso"],
       alt: "Página do canal de denúncias do INUGG",
@@ -100,14 +187,21 @@ export const INUGG = {
 } as const;
 
 export const ESTOQUE = {
+  id: "estoque",
   nome: "Controle de estoque",
-  resumo: "Estruturei o controle de estoque da Inumerável Soluções, com solicitação e rastreabilidade de peças e materiais.",
+  tipo: "Peças e materiais da Inumerável Soluções",
+  utilidade: "Mostra quem pediu cada peça e para onde ela foi, da saída do estoque até a devolução.",
+  fiz: "Estruturei o controle, com solicitação e rastreabilidade de peças e materiais.",
+  botao: "Testar o controle de estoque",
 } as const;
 
 export const INGRESSOSWAP = {
+  id: "ingressoswap",
   nome: "IngressoSwap",
-  resumo: "Compra e venda de ingressos entre pessoas: anunciar, buscar por evento, local e data, e comprar.",
-  origem: "Projeto final do curso técnico em Informática, em trio, 2024",
+  tipo: "Compra e venda de ingressos entre pessoas",
+  utilidade: "Quem não vai mais a um evento anuncia o ingresso. Quem quer ir encontra por evento, local e data, e compra.",
+  fiz: "Desenvolvi em trio, como projeto final do curso técnico em Informática, em 2024.",
+  botao: "Conhecer o IngressoSwap",
   repositorio: "https://github.com/caiogomes0/IngressoSwap",
   tecnologias: ["Java", "PostgreSQL"],
 } as const;
@@ -117,6 +211,9 @@ export const PROJETOS: Projeto[] = [
     id: "technipfmc",
     cliente: "TechnipFMC",
     tipo: "Controle de acesso",
+    utilidade: "Só entra quem o leitor facial reconhece. A porta trava sozinha e um alarme avisa se ela ficar aberta.",
+    fiz: "Instalei leitores, eletroímãs, sensores e botoeiras de emergência, e testei cada ponto.",
+    botao: "Ver o controle de acesso",
     fotos: [
       { src: "/img/technip-caixa.jpg", alt: "Caixa hermética e fonte instaladas na parede, ao lado de uma porta gradeada" },
       { src: "/img/technip-leitor.jpg", alt: "Leitor facial e botoeira verde ligados por eletroduto metálico" },
@@ -153,6 +250,9 @@ export const PROJETOS: Projeto[] = [
     id: "cftv",
     cliente: "CFTV",
     tipo: "Instalação de câmeras de segurança",
+    utilidade: "As câmeras mostram o que acontece no local, para a empresa acompanhar e proteger pessoas e patrimônio.",
+    fiz: "Liderei a instalação e coloquei câmeras dome Intelbras.",
+    botao: "Ver as câmeras instaladas",
     fotos: [
       { src: "/img/cftv-intelbras.jpg", alt: "Câmera dome Intelbras branca instalada no teto" },
       { src: "/img/cftv-luz.jpg", alt: "Câmera dome instalada no teto, ao lado de uma luminária redonda" },
@@ -164,6 +264,9 @@ export const PROJETOS: Projeto[] = [
     id: "vibra",
     cliente: "Vibra Energia",
     tipo: "Cancelas GT8 e automatizador de portão CAME",
+    utilidade: "Controla a entrada e a saída de veículos sem ninguém abrir o portão com a mão.",
+    fiz: "Instalei a cancela, o automatizador do portão, as fotocélulas de segurança e as botoeiras.",
+    botao: "Ver as cancelas e o portão",
     fotos: [
       { src: "/img/vibra-cancela.jpg", alt: "Cancela CAME com a haste erguida e o LED verde aceso" },
       { src: "/img/vibra-portao.jpg", alt: "Automatizador de portão CAME e quadro de comando instalados em uma grade verde" },
@@ -191,6 +294,9 @@ export const PROJETOS: Projeto[] = [
     id: "obramax",
     cliente: "Obramax",
     tipo: "Instalação de cancelas GT4 (CAME)",
+    utilidade: "Libera a passagem por botoeira ou controle remoto e detecta o veículo que está na cancela.",
+    fiz: "Instalei as cancelas, configurei o tempo de fechamento e testei tudo com o cliente.",
+    botao: "Ver as cancelas GT4",
     fotos: [],
     arte: "cancela",
     blocos: [{ titulo: "Equipamentos instalados", texto: "Cancelas GT4, botoeiras, totem e controle remoto." }],
@@ -206,6 +312,12 @@ export const PROJETOS: Projeto[] = [
       ],
     },
   },
+];
+
+/** Lista de tudo o que ele fez; cada linha leva até o projeto. */
+export const INDICE: { grupo: string; projetos: { id: string; nome: string; tipo: string; utilidade: string; botao: string }[] }[] = [
+  { grupo: "Software", projetos: [INUGG, INGRESSOSWAP, ESTOQUE] },
+  { grupo: "Em campo", projetos: PROJETOS.map((p) => ({ ...p, nome: p.cliente })) },
 ];
 
 export const EMPRESAS = [

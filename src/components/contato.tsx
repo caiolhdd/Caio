@@ -77,14 +77,14 @@ export function Contato() {
             <Ima>
               <Button asChild variant="outline" className={`${GRANDE} border-0`}>
                 <a href={CONTATO.linkedin} target="_blank" rel="me noopener">
-                  <span className="pt-1">LinkedIn</span>
+                  <span className="pt-1">LinkedIn /caiogomes0</span>
                 </a>
               </Button>
             </Ima>
             <Ima>
               <Button asChild variant="outline" className={`${GRANDE} border-0`}>
                 <a href={CONTATO.github} target="_blank" rel="me noopener">
-                  <span className="pt-1">GitHub</span>
+                  <span className="pt-1">GitHub /caiogomes0</span>
                 </a>
               </Button>
             </Ima>

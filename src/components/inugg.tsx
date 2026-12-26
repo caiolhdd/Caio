@@ -1,6 +1,7 @@
 import { ArrowUpRight } from "lucide-react";
 import { AnimatePresence, motion, useScroll, useSpring, useTransform, type PanInfo } from "motion/react";
 import { useRef, useState } from "react";
+import { Resumo } from "@/components/resumo";
 import { Surgir, Titulo } from "@/components/surgir";
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
@@ -34,25 +35,25 @@ export function Inugg() {
   const modulo = modulos[atual]!;
 
   return (
-    <section id="projetos" className="faixa overflow-x-clip py-[clamp(64px,8vw,120px)]">
+    <section id="inugg" className="faixa overflow-x-clip py-[clamp(64px,8vw,120px)]">
       <Titulo>INUGG</Titulo>
       <Surgir className="mt-5 flex flex-wrap items-end justify-between gap-6">
-        <p className="max-w-[720px] text-[clamp(1.3rem,2.4vw,1.9rem)] leading-tight font-bold text-pretty">{INUGG.papel}</p>
+        <Resumo de={INUGG} className="max-w-[860px] flex-1 basis-[320px] text-lg" />
         <Button asChild size="lg" className="group h-12 px-5 pt-3 text-base font-extrabold">
           <a href={INUGG.site} target="_blank" rel="noopener">
-            Abrir inugg.com.br
+            Abrir o site do INUGG
             <ArrowUpRight className="mb-1 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" />
           </a>
         </Button>
       </Surgir>
 
       <Tabs value={modulo.id} onValueChange={(v) => ir(modulos.findIndex((m) => m.id === v))} className="mt-10 gap-0">
-        <TabsList aria-label="Módulos do INUGG" className="flex h-auto! w-full flex-wrap justify-start gap-1 rounded-b-none bg-foreground p-2">
+        <TabsList aria-label="Módulos do INUGG" className="grid h-auto! w-full min-[360px]:grid-cols-2 justify-start md:flex md:flex-wrap gap-1 rounded-b-none bg-foreground p-2">
           {modulos.map((m) => (
             <TabsTrigger
               key={m.id}
               value={m.id}
-              className="h-11 flex-none px-3 text-base font-extrabold text-white data-[state=active]:bg-transparent data-[state=active]:text-foreground data-[state=active]:shadow-none! md:px-5 md:text-lg"
+              className="h-11 flex-none justify-start px-3 text-[15px] font-extrabold text-white data-[state=active]:bg-transparent data-[state=active]:text-foreground data-[state=active]:shadow-none! md:px-5 md:text-lg"
             >
               {m.id === modulo.id && <motion.span layoutId="modulo" className="absolute inset-0 rounded-sm bg-refletivo" transition={{ type: "spring", stiffness: 320, damping: 28 }} />}
               <span className="relative pt-1">{m.nome}</span>

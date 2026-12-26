@@ -3,11 +3,13 @@ import { motion, useInView, useMotionValue } from "motion/react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Cancela, moverHaste } from "@/components/cancela";
 import { Marcas } from "@/components/marcas";
+import { Resumo } from "@/components/resumo";
 import { Surgir, Titulo } from "@/components/surgir";
 import { Button } from "@/components/ui/button";
 import { Card, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious, type CarouselApi } from "@/components/ui/carousel";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
+import { AO_ABRIR_PROJETO } from "@/lib/projetos";
 import { PROJETOS, type Projeto } from "@/content/site";
 
 /** Projeto sem foto: a cancela desenhada abre e fecha enquanto está à vista. */
@@ -130,6 +132,16 @@ export function Campo() {
     };
   }, [api, deslizarFotos]);
 
+  // Quem vem da lista de projetos ou das skills já encontra o cartão certo
+  useEffect(() => {
+    const mostrar = (e: Event) => {
+      const i = PROJETOS.findIndex((p) => p.id === (e as CustomEvent<string>).detail);
+      if (i >= 0) api?.scrollTo(i);
+    };
+    window.addEventListener(AO_ABRIR_PROJETO, mostrar);
+    return () => window.removeEventListener(AO_ABRIR_PROJETO, mostrar);
+  }, [api]);
+
   return (
     <section id="campo" className="overflow-x-clip bg-asfalto py-[clamp(64px,8vw,120px)] text-white">
       <Carousel setApi={setApi} opts={{ align: "center", containScroll: false }} aria-label="Projetos em campo">
@@ -156,10 +168,11 @@ export function Campo() {
                       <CardTitle className="text-[clamp(1.9rem,4vw,3rem)] leading-none font-black tracking-tight">{p.cliente}</CardTitle>
                       <CardDescription className="text-lg leading-snug font-semibold">{p.tipo}</CardDescription>
                     </CardHeader>
+                    <Resumo de={p} className="px-5 pt-5 md:px-8" />
                     <CardFooter className="mt-auto px-5 pt-5 pb-6 md:px-8">
                       <DialogTrigger asChild>
                         <Button size="lg" className="group h-12 px-5 pt-3 text-base font-extrabold">
-                          Ver o projeto
+                          {p.botao}
                           <ArrowUpRight className="mb-1 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" />
                         </Button>
                       </DialogTrigger>

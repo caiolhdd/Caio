@@ -1,6 +1,7 @@
 import { ArrowUpRight, Wrench } from "lucide-react";
 import { AnimatePresence, motion, useInView, useMotionValue, useReducedMotion } from "motion/react";
 import { useRef, useState, type ReactNode } from "react";
+import { Resumo } from "@/components/resumo";
 import { Surgir, Titulo } from "@/components/surgir";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -51,7 +52,7 @@ function Estoque() {
   };
 
   return (
-    <article className="flex flex-col">
+    <article id="estoque" className="flex flex-col">
       <div className="rounded-md bg-secondary p-5 md:p-7">
         <div className="flex justify-between font-extrabold">
           <span>Estoque</span>
@@ -97,7 +98,7 @@ function Estoque() {
       </div>
       <Surgir className="mt-7">
         <Nome>{ESTOQUE.nome}</Nome>
-        <p className="mt-4 text-lg leading-snug">{ESTOQUE.resumo}</p>
+        <Resumo de={ESTOQUE} className="mt-5" />
       </Surgir>
     </article>
   );
@@ -137,16 +138,15 @@ function IngressosEmCena() {
 
 function IngressoSwap() {
   return (
-    <article className="flex flex-col">
+    <article id="ingressoswap" className="flex flex-col">
       <div className="h-[290px] overflow-hidden rounded-md md:h-[318px]">
         <IngressosEmCena />
       </div>
       <Surgir className="mt-7">
         <Nome>{INGRESSOSWAP.nome}</Nome>
-        <p className="mt-4 text-lg leading-snug">{INGRESSOSWAP.resumo}</p>
-        <p className="mt-2 text-muted-foreground">{INGRESSOSWAP.origem}</p>
+        <Resumo de={INGRESSOSWAP} className="mt-5" />
         <Tecnologias nomes={INGRESSOSWAP.tecnologias} />
-        <Fora href={INGRESSOSWAP.repositorio}>Ver no GitHub</Fora>
+        <Fora href={INGRESSOSWAP.repositorio}>Ver o IngressoSwap no GitHub</Fora>
       </Surgir>
     </article>
   );
@@ -155,10 +155,10 @@ function IngressoSwap() {
 export function Software() {
   return (
     <section className="faixa overflow-x-clip py-[clamp(72px,9vw,140px)]">
-      <Titulo>Outros projetos</Titulo>
+      <Titulo>IngressoSwap e controle de estoque</Titulo>
       <div className="mt-12 grid gap-16 lg:grid-cols-2 lg:gap-14">
-        <Estoque />
         <IngressoSwap />
+        <Estoque />
       </div>
     </section>
   );

@@ -1,12 +1,14 @@
 import { motion, useAnimationFrame, useInView, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform, useVelocity } from "motion/react";
-import { useRef } from "react";
+import { Pause, Play } from "lucide-react";
+import { useRef, useState } from "react";
+import { Button } from "@/components/ui/button";
 import { EMPRESAS } from "@/content/site";
 
 const PRIMEIRAS = EMPRESAS.slice(0, 4);
 const ULTIMAS = EMPRESAS.slice(4);
 
 /** Esteira que acelera com a rolagem e pode ser puxada com o dedo ou o mouse. */
-function Esteira({ nomes, sentido }: { nomes: readonly string[]; sentido: 1 | -1 }) {
+function Esteira({ nomes, sentido, parada }: { nomes: readonly string[]; sentido: 1 | -1; parada: boolean }) {
   const faixa = useRef<HTMLDivElement>(null);
   const grupo = useRef<HTMLUListElement>(null);
   const visivel = useInView(faixa);
@@ -28,7 +30,7 @@ function Esteira({ nomes, sentido }: { nomes: readonly string[]; sentido: 1 | -1
   useAnimationFrame((_, dt) => {
     if (!visivel || puxando.current) return;
     const s = Math.min(dt, 50) / 1000;
-    const base = reduzido ? 0 : sentido * (60 + Math.abs(rolagem.get()) * 0.35);
+    const base = reduzido || parada ? 0 : sentido * (60 + Math.abs(rolagem.get()) * 0.35);
     andar((base + embalo.current) * s);
     embalo.current *= 0.95;
   });
@@ -63,11 +65,17 @@ function Esteira({ nomes, sentido }: { nomes: readonly string[]; sentido: 1 | -1
 }
 
 export function Empresas() {
+  const [parada, setParada] = useState(false);
   return (
     <section className="overflow-hidden bg-refletivo py-[clamp(40px,5vw,72px)]">
-      <h2 className="faixa mb-4 text-xl font-extrabold">Grandes empresas que atendi como técnico, pela Inumerável Soluções</h2>
-      <Esteira nomes={PRIMEIRAS} sentido={-1} />
-      <Esteira nomes={ULTIMAS} sentido={1} />
+      <div className="faixa mb-4 flex items-center justify-between gap-4">
+        <h2 className="text-xl leading-tight font-extrabold">Grandes empresas que atendi como técnico, pela Inumerável Soluções</h2>
+        <Button size="icon" aria-label={parada ? "Continuar a passagem dos nomes" : "Pausar a passagem dos nomes"} onClick={() => setParada(!parada)} className="size-11 shrink-0">
+          {parada ? <Play /> : <Pause />}
+        </Button>
+      </div>
+      <Esteira parada={parada} nomes={PRIMEIRAS} sentido={-1} />
+      <Esteira parada={parada} nomes={ULTIMAS} sentido={1} />
     </section>
   );
 }

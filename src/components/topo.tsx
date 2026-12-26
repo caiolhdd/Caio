@@ -124,7 +124,7 @@ export function Topo() {
           mx.set(0);
           my.set(0);
         }}
-        className="sticky top-0 isolate h-svh min-h-[620px] overflow-hidden bg-ceu [--rua:84px] md:[--rua:128px]"
+        className="sticky top-0 isolate h-svh min-h-[560px] overflow-hidden bg-ceu [--rua:84px] md:[--rua:128px]"
       >
         <motion.svg style={{ x: nuvens }} viewBox="0 0 1440 300" className="absolute top-[12%] -z-10 w-[110%] min-w-[900px]" aria-hidden="true">
           <g fill="#8db9f2">
@@ -157,18 +157,19 @@ export function Topo() {
             className="mt-5 max-w-[530px]"
           >
             <p className="text-xl leading-tight font-extrabold text-balance md:text-[26px]">Desenvolvedor full stack no Rio de Janeiro</p>
-            <p className="mt-3 leading-snug font-semibold max-[380px]:hidden md:leading-normal">
-              Sou o principal desenvolvedor do INUGG, sistema de ponto, NR-1 e denúncias. Também liderei instalações de CFTV e cancelas em grandes empresas.
+            <p className="mt-3 leading-snug font-semibold md:leading-normal">
+              Crio sistemas que organizam o dia a dia das empresas.{" "}
+              <span className="max-md:[@media(max-height:779px)]:hidden">Hoje sou o principal desenvolvedor do INUGG, sistema de ponto, NR-1 e denúncias.</span>
             </p>
             <div className="mt-5 flex flex-wrap gap-2.5">
-              <Button asChild size="lg" className="h-12 px-5 text-base font-extrabold">
+              <Button asChild size="lg" className="h-12 px-3 text-[15px] font-extrabold sm:px-5 sm:text-base">
                 <motion.a href="#projetos" whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
-                  Ver projetos
+                  Ver meus 7 projetos
                 </motion.a>
               </Button>
-              <Button asChild size="lg" variant="outline" className="h-12 border-0 px-5 text-base font-extrabold">
-                <motion.a href="#contato" whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
-                  Falar comigo
+              <Button asChild size="lg" variant="outline" className="h-12 border-0 px-3 text-[15px] font-extrabold sm:px-5 sm:text-base">
+                <motion.a href="#skills" whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
+                  Ver minhas skills
                 </motion.a>
               </Button>
             </div>
@@ -176,7 +177,7 @@ export function Topo() {
         </motion.div>
 
         {/* Leitor facial: acompanha o mouse e abre a cancela */}
-        <div className="absolute bottom-[calc(var(--rua)-10px)] left-4 z-10 grid w-[156px] justify-items-center [perspective:700px] md:right-[calc(max(5vw,(100vw-1240px)/2)+210px)] md:left-auto md:w-[212px]">
+        <div className="absolute bottom-[calc(var(--rua)-10px)] left-4 z-10 grid max-md:[@media(max-height:599px)]:hidden w-[156px] max-md:[@media(max-height:779px)]:w-[120px] justify-items-center [perspective:700px] md:right-[calc(max(5vw,(100vw-1240px)/2)+210px)] md:left-auto md:w-[212px]">
           <motion.button
             type="button"
             aria-pressed={aberta}
@@ -191,7 +192,7 @@ export function Topo() {
               <motion.span style={{ x: olhoX }} className="absolute top-0.5 right-3 size-1.5 rounded-full bg-[#c94a4a]" />
             </span>
             <span className={`relative overflow-hidden rounded-full p-1.5 transition-colors duration-300 ${aberta ? "bg-led" : "bg-refletivo"}`}>
-              <img src="/img/caio.jpg" width={286} height={286} alt="Retrato de Caio Gomes" draggable={false} className="size-[112px] rounded-full md:size-[158px]" />
+              <img src="/img/caio.jpg" width={286} height={286} alt="Retrato de Caio Gomes" draggable={false} className="size-[112px] rounded-full max-md:[@media(max-height:779px)]:size-[80px] md:size-[158px]" />
               {!reconheceu && (
                 <motion.span
                   aria-hidden
@@ -205,7 +206,7 @@ export function Topo() {
               {aberta ? "Acesso liberado" : reconheceu ? "Toque para abrir" : "Reconhecendo"}
             </span>
           </motion.button>
-          <span className="h-10 w-7 bg-[linear-gradient(90deg,#dfe4e8_60%,#a9b3bc_60%)] md:h-[clamp(60px,13svh,130px)]" aria-hidden="true" />
+          <span className="h-10 w-7 max-md:[@media(max-height:779px)]:h-5 bg-[linear-gradient(90deg,#dfe4e8_60%,#a9b3bc_60%)] md:h-[clamp(60px,13svh,130px)]" aria-hidden="true" />
         </div>
 
         <Cancela

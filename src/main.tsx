@@ -8,12 +8,14 @@ import { Contato } from "@/components/contato";
 import { Empresas } from "@/components/empresas";
 import { Experiencia } from "@/components/experiencia";
 import { Formacao } from "@/components/formacao";
+import { Indice } from "@/components/indice";
 import { Habilidades } from "@/components/habilidades";
 import { Inugg } from "@/components/inugg";
 import { Menu } from "@/components/menu";
 import { Sobre } from "@/components/sobre";
 import { Software } from "@/components/software";
 import { Topo } from "@/components/topo";
+import { Utilidade } from "@/components/utilidade";
 import { Toaster } from "@/components/ui/sonner";
 
 createRoot(document.getElementById("raiz")!).render(
@@ -22,6 +24,8 @@ createRoot(document.getElementById("raiz")!).render(
       <Menu />
       <Topo />
       <main>
+        <Utilidade />
+        <Indice />
         <Inugg />
         <Habilidades />
         <Software />
