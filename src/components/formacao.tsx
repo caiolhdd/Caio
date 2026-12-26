@@ -84,7 +84,7 @@ export function Formacao() {
             <Surgir de="esquerda" atraso={0.2}>
               <h3 className="text-[clamp(1.5rem,2.6vw,2rem)] leading-tight font-black tracking-tight">{EVENTO.nome}</h3>
               <p className="mt-2 font-semibold">Participei em {EVENTO.onde}</p>
-              <p className="text-muted-foreground">{EVENTO.quando}</p>
+              <p className="text-muted-foreground">{EVENTO.sobre}</p>
             </Surgir>
           </li>
         </ul>

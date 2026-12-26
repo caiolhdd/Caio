@@ -39,13 +39,14 @@ function CancelaEmCena() {
 
 function Fotos({ projeto }: { projeto: Projeto }) {
   if (projeto.arte === "cancela") return <CancelaEmCena />;
-  const tres = projeto.fotos.length === 3;
+  const capa = projeto.fotos.slice(0, 3);
+  const tres = capa.length === 3;
   return (
     <div className="grid size-full grid-cols-2 grid-rows-2 gap-1.5 bg-asfalto">
-      {projeto.fotos.map((f, i) => (
+      {capa.map((f, i) => (
         <div key={f.src} className={`overflow-hidden ${i === 0 || !tres ? "row-span-2" : ""}`}>
           {/* data-foto: desliza dentro da moldura conforme o carrossel anda */}
-          <img data-foto src={f.src} alt={f.alt} draggable={false} className="h-full w-full scale-[1.18] object-cover will-change-transform" />
+          <img data-foto src={f.src} alt={f.alt} draggable={false} className="h-full w-full scale-[1.18] object-[50%_60%] object-cover will-change-transform" />
         </div>
       ))}
     </div>
@@ -65,33 +66,42 @@ function Detalhes({ projeto }: { projeto: Projeto }) {
           <p className="mt-1">{b.texto}</p>
         </div>
       ))}
-      <div>
-        <h4 className="mb-2 font-extrabold">{projeto.lista.titulo}</h4>
-        <ul>
-          {projeto.lista.itens.map((c, i) => (
-            <motion.li
-              key={c}
-              initial={{ opacity: 0, x: 40 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ type: "spring", stiffness: 180, damping: 21, delay: 0.2 + i * 0.07 }}
-              className="flex gap-3 border-t py-2.5 leading-snug"
-            >
-              <svg viewBox="0 0 24 24" className="size-6 shrink-0 rounded-sm bg-led" aria-hidden="true">
-                <motion.path
-                  d="M5 12.5l4.5 4.5L19 7.5"
-                  fill="none"
-                  stroke="#10161d"
-                  strokeWidth="3.5"
-                  initial={{ pathLength: 0 }}
-                  animate={{ pathLength: 1 }}
-                  transition={{ duration: 0.3, delay: 0.38 + i * 0.07 }}
-                />
-              </svg>
-              {c}
-            </motion.li>
+      {projeto.lista && (
+        <div>
+          <h4 className="mb-2 font-extrabold">{projeto.lista.titulo}</h4>
+          <ul>
+            {projeto.lista.itens.map((c, i) => (
+              <motion.li
+                key={c}
+                initial={{ opacity: 0, x: 40 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ type: "spring", stiffness: 180, damping: 21, delay: 0.2 + i * 0.07 }}
+                className="flex gap-3 border-t py-2.5 leading-snug"
+              >
+                <svg viewBox="0 0 24 24" className="size-6 shrink-0 rounded-sm bg-led" aria-hidden="true">
+                  <motion.path
+                    d="M5 12.5l4.5 4.5L19 7.5"
+                    fill="none"
+                    stroke="#10161d"
+                    strokeWidth="3.5"
+                    initial={{ pathLength: 0 }}
+                    animate={{ pathLength: 1 }}
+                    transition={{ duration: 0.3, delay: 0.38 + i * 0.07 }}
+                  />
+                </svg>
+                {c}
+              </motion.li>
+            ))}
+          </ul>
+        </div>
+      )}
+      {projeto.fotos.length > 0 && (
+        <div className="columns-2 gap-2">
+          {projeto.fotos.map((f) => (
+            <img key={f.src} src={f.src} alt={f.alt} loading="lazy" className="mb-2 w-full rounded-sm" />
           ))}
-        </ul>
-      </div>
+        </div>
+      )}
     </DialogContent>
   );
 }
@@ -139,7 +149,7 @@ export function Campo() {
               <CarouselItem key={p.id} className="basis-[88%] sm:basis-[76%] lg:basis-[min(66%,960px)]">
                 <Dialog>
                   <Card className="h-full gap-0 overflow-hidden rounded-md border-0 py-0 shadow-none [transform:scale(calc(1-max(var(--desvio,0),-1*var(--desvio,0))*0.08))_rotate(calc(var(--desvio,0)*2deg))]">
-                    <div className="aspect-[4/3] md:aspect-[16/9]">
+                    <div className="aspect-[4/3] min-h-0 overflow-hidden md:aspect-[16/9]">
                       <Fotos projeto={p} />
                     </div>
                     <CardHeader className="px-5 pt-6 md:px-8">

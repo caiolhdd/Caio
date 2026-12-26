@@ -45,7 +45,7 @@ export type Projeto = {
   /** Ilustração animada de quem não tem foto. */
   arte?: "cancela";
   blocos: { titulo: string; texto: string }[];
-  lista: { titulo: string; itens: string[] };
+  lista?: { titulo: string; itens: string[] };
 };
 
 const CONFERIDO = "Conferido em cada instalação";
@@ -120,6 +120,7 @@ export const PROJETOS: Projeto[] = [
     fotos: [
       { src: "/img/technip-caixa.jpg", alt: "Caixa hermética e fonte instaladas na parede, ao lado de uma porta gradeada" },
       { src: "/img/technip-leitor.jpg", alt: "Leitor facial e botoeira verde ligados por eletroduto metálico" },
+      { src: "/img/technip-sensor.jpg", alt: "Sensor sonoro instalado em uma coluna, ao lado da placa de saída" },
       { src: "/img/technip-acesso.jpg", alt: "Ponto de acesso completo, com portão, leitor e botoeira" },
     ],
     blocos: [
@@ -147,6 +148,17 @@ export const PROJETOS: Projeto[] = [
         "Proteção contra chuva onde necessário",
       ],
     },
+  },
+  {
+    id: "cftv",
+    cliente: "CFTV",
+    tipo: "Instalação de câmeras de segurança",
+    fotos: [
+      { src: "/img/cftv-intelbras.jpg", alt: "Câmera dome Intelbras branca instalada no teto" },
+      { src: "/img/cftv-luz.jpg", alt: "Câmera dome instalada no teto, ao lado de uma luminária redonda" },
+      { src: "/img/cftv-teto.jpg", alt: "Câmera dome instalada no teto, vista de baixo" },
+    ],
+    blocos: [{ titulo: "Equipamentos instalados", texto: "Câmeras dome Intelbras, fixadas no teto." }],
   },
   {
     id: "vibra",
@@ -270,7 +282,7 @@ export const FORMACAO = [
   { curso: "Técnico em Informática", onde: "Curso técnico integrado na FAETEC Santa Cruz", periodo: "2022 a 2024" },
 ] as const;
 
-export const EVENTO = { nome: "Evento de segurança", onde: "São Paulo", quando: "Abril de 2026" } as const;
+export const EVENTO = { nome: "Exposec", onde: "São Paulo", sobre: "Feira Internacional de Segurança" } as const;
 
 export const CERTIFICADOS = [
   { sigla: "NR 10", nome: "Eletricidade básico", onde: "Edune Cursos", quando: "2026" },

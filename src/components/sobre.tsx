@@ -1,5 +1,6 @@
 import { motion, useScroll, useTransform, type MotionValue } from "motion/react";
 import { useRef } from "react";
+import { Surgir } from "@/components/surgir";
 import { SOBRE } from "@/content/site";
 
 const PALAVRAS = SOBRE.split(" ");
@@ -21,8 +22,8 @@ export function Sobre() {
   const ref = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start 80%", "end 65%"] });
   return (
-    <section ref={ref} className="faixa py-[clamp(72px,10vw,150px)]">
-      <p className="max-w-[1080px] text-[clamp(2rem,5.4vw,4.6rem)] leading-[1.05] font-black tracking-[-0.03em]">
+    <section ref={ref} className="faixa grid items-center gap-12 overflow-x-clip py-[clamp(72px,10vw,150px)] lg:grid-cols-[7fr_4fr] lg:gap-20">
+      <p className="text-[clamp(2rem,4.8vw,4.2rem)] leading-[1.05] font-black tracking-[-0.03em]">
         <span className="sr-only">{SOBRE}</span>
         <span aria-hidden>
           {PALAVRAS.map((p, i) => (
@@ -30,6 +31,16 @@ export function Sobre() {
           ))}
         </span>
       </p>
+      <Surgir de="direita">
+        <img
+          src="/img/caio-campo.jpg"
+          width={900}
+          height={1125}
+          loading="lazy"
+          alt="Caio com o capacete da Inumerável Soluções em uma área industrial"
+          className="w-full max-w-[440px] rounded-md"
+        />
+      </Surgir>
     </section>
   );
 }
