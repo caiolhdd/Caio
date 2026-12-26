@@ -282,7 +282,7 @@ export const FORMACAO = [
   { curso: "Técnico em Informática", onde: "Curso técnico integrado na FAETEC Santa Cruz", periodo: "2022 a 2024" },
 ] as const;
 
-export const EVENTO = { nome: "Exposec", onde: "São Paulo", sobre: "Feira Internacional de Segurança" } as const;
+export const EVENTO = { nome: "Exposec", onde: "São Paulo", sobre: "Feira Internacional de Segurança", quando: "Junho de 2026" } as const;
 
 export const CERTIFICADOS = [
   { sigla: "NR 10", nome: "Eletricidade básico", onde: "Edune Cursos", quando: "2026" },

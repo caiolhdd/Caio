@@ -83,8 +83,8 @@ export function Formacao() {
           <li className="border-t-2 border-foreground py-6">
             <Surgir de="esquerda" atraso={0.2}>
               <h3 className="text-[clamp(1.5rem,2.6vw,2rem)] leading-tight font-black tracking-tight">{EVENTO.nome}</h3>
-              <p className="mt-2 font-semibold">Participei em {EVENTO.onde}</p>
-              <p className="text-muted-foreground">{EVENTO.sobre}</p>
+              <p className="mt-2 font-semibold">{EVENTO.sobre}, em {EVENTO.onde}</p>
+              <p className="text-muted-foreground">{EVENTO.quando}</p>
             </Surgir>
           </li>
         </ul>
