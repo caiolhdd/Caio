@@ -52,8 +52,6 @@
   /* Azul: ação e caminho aceso. Trilho: fundo dos seletores. */
   --color-azul: #1d4b73;
   --color-trilho: #c9ccd0;
-  --color-fio: #9ba1a9;
-  --color-seta: #868d96;
 }
 
 @layer base {
@@ -71,14 +69,6 @@
   :focus-visible {
     outline: 3px solid var(--color-azul);
     outline-offset: 3px;
-  }
-  .react-flow {
-    --xy-attribution-background-color: transparent;
-  }
-  /* O dedo rola a página por cima do fluxograma */
-  .react-flow,
-  .react-flow * {
-    touch-action: pan-y pinch-zoom !important;
   }
   ::selection {
     background: var(--color-azul);

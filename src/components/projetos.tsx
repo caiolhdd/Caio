@@ -1,24 +1,23 @@
 import { ArrowRight, ArrowUpRight, Check } from "lucide-react";
 import { useEffect, useState, type ReactNode } from "react";
-import { Fluxo } from "@/components/fluxo";
 import { CONTORNO, NOME } from "@/components/segmentos";
+import { Resolvido } from "@/components/solucao";
 import { Surgir } from "@/components/surgir";
 import { Telas } from "@/components/telas";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { CAMPO, SOFTWARE, type Projeto } from "@/content/site";
 
-function Descricao({ projeto: p }: { projeto: Projeto }) {
+function Papel({ projeto: p }: { projeto: Projeto }) {
+  if (!p.papel && !p.tecnologias) return null;
   return (
-    <dl className="grid gap-4 leading-normal">
-      <div>
-        <dt className="font-bold">Para que serve</dt>
-        <dd className="text-muted-foreground">{p.utilidade}</dd>
-      </div>
-      <div>
-        <dt className="font-bold">O que eu fiz</dt>
-        <dd className="text-muted-foreground">{p.fiz}</dd>
-      </div>
+    <dl className="mt-5 grid gap-4 leading-normal">
+      {p.papel && (
+        <div>
+          <dt className="font-bold">Meu papel</dt>
+          <dd className="text-muted-foreground">{p.papel}</dd>
+        </div>
+      )}
       {p.tecnologias && (
         <div>
           <dt className="font-bold">Feito com</dt>
@@ -35,8 +34,8 @@ function Painel({ projeto: p, children }: { projeto: Projeto; children: ReactNod
       <div className="grid lg:grid-cols-[minmax(0,390px)_minmax(0,1fr)]">
         <div className="p-5 md:p-9">
           <h3 className={NOME}>{p.nome}</h3>
-          <p className="mt-1 mb-5 leading-snug text-muted-foreground">{p.tipo}</p>
-          <Descricao projeto={p} />
+          <p className="mt-1 leading-snug text-muted-foreground">{p.tipo}</p>
+          <Papel projeto={p} />
           {p.link && (
             <Button asChild variant="outline" className={`${CONTORNO} mt-6 max-sm:w-full`}>
               <a href={p.link.href} target="_blank" rel="noopener">
@@ -52,10 +51,16 @@ function Painel({ projeto: p, children }: { projeto: Projeto; children: ReactNod
         </div>
         {children}
       </div>
-      {p.id === "inugg" && p.fluxo && (
+      {p.id === "inugg" && (
         <div className="border-t p-5 md:p-9">
-          <h4 className="mb-4 text-xl font-bold tracking-tight">Como funciona</h4>
-          <Fluxo id={p.id} desenho={p.fluxo} titulo={p.nome} />
+          <h4 className="mb-5 text-xl font-bold tracking-tight">Problemas que eu resolvi no INUGG</h4>
+          <ul className="grid gap-9 @container md:gap-5">
+            {p.solucoes.map((x) => (
+              <li key={x.problema}>
+                <Resolvido solucao={x} />
+              </li>
+            ))}
+          </ul>
         </div>
       )}
     </article>
@@ -63,7 +68,11 @@ function Painel({ projeto: p, children }: { projeto: Projeto; children: ReactNod
 }
 
 function Lado({ projeto: p }: { projeto: Projeto }) {
-  return <div className="border-t p-5 md:p-9 lg:border-t-0 lg:border-l">{p.fluxo && <Fluxo id={p.id} desenho={p.fluxo} titulo={p.nome} />}</div>;
+  return (
+    <div className="border-t p-5 md:p-9 lg:border-t-0 lg:border-l">
+      <Resolvido solucao={p.solucoes[0]!} />
+    </div>
+  );
 }
 
 function Cartao({ projeto: p }: { projeto: Projeto }) {
@@ -78,10 +87,19 @@ function Cartao({ projeto: p }: { projeto: Projeto }) {
       <div className="flex flex-1 flex-col p-5 lg:p-7">
         <h3 className="text-2xl leading-tight font-bold tracking-tight">{p.nome}</h3>
         <p className="mt-1 leading-snug text-muted-foreground">{p.tipo}</p>
-        <p className="mt-4 mb-4 leading-normal">{p.utilidade}</p>
+        <dl className="mt-4 mb-4 grid gap-3 leading-snug">
+          <div>
+            <dt className="font-bold">Problema</dt>
+            <dd>{p.solucoes[0]!.problema}</dd>
+          </div>
+          <div>
+            <dt className="font-bold">Resultado</dt>
+            <dd>{p.solucoes[0]!.resultado}</dd>
+          </div>
+        </dl>
         {/* O link cobre o cartão inteiro */}
         <a href={`#${p.id}`} className="mt-auto inline-flex min-h-11 items-center gap-2 self-start font-bold text-azul after:absolute after:inset-0">
-          Ver o projeto <span className="sr-only">{p.nome}</span> <ArrowRight className="size-4.5 transition-transform group-hover:translate-x-1" aria-hidden="true" />
+          Ver como resolvi <span className="sr-only">{p.nome}</span> <ArrowRight className="size-4.5 transition-transform group-hover:translate-x-1" aria-hidden="true" />
         </a>
       </div>
     </article>
@@ -95,13 +113,7 @@ function Detalhe({ projeto: p }: { projeto: Projeto }) {
         <DialogTitle className={NOME}>{p.nome}</DialogTitle>
         <DialogDescription className="text-[17px]">{p.tipo}</DialogDescription>
       </DialogHeader>
-      <Descricao projeto={p} />
-      {p.fluxo && (
-        <div>
-          <h4 className="mb-3 text-xl font-bold tracking-tight">Como funciona</h4>
-          <Fluxo id={`${p.id}-fluxo`} desenho={p.fluxo} titulo={p.nome} />
-        </div>
-      )}
+      <Resolvido solucao={p.solucoes[0]!} />
       {p.fotos && (
         <div className={`grid gap-2 md:gap-3 ${p.fotos.length === 3 ? "grid-cols-3" : "grid-cols-2"}`}>
           {p.fotos.map((f) => (
@@ -185,7 +197,7 @@ export function Projetos() {
       <Dialog open={!!aberto} onOpenChange={(a) => !a && fechar()}>
         <DialogContent className="max-h-[92svh] gap-7 overflow-y-auto rounded-xl bg-card p-5 max-sm:max-w-[calc(100%-1rem)] sm:max-w-4xl md:p-9" onCloseAutoFocus={(e) => e.preventDefault()}
           onOpenAutoFocus={(e) => {
-            // O foco vai para a janela, não para o primeiro botão do fluxograma
+            // O foco vai para a janela, não para o primeiro link
             e.preventDefault();
             (e.currentTarget as HTMLElement).focus();
           }}

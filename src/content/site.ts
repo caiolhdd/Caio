@@ -1,6 +1,4 @@
 // Todo o texto do site. Fontes: o que o Caio contou, o LinkedIn dele, inugg.com.br e a documentação do IngressoSwap.
-import type { DesenhoDeFluxo } from "@/components/fluxo";
-
 export const CONTATO = {
   email: "caio.gomes10x@gmail.com",
   telefone: "(21) 99107-5667",
@@ -10,40 +8,23 @@ export const CONTATO = {
 } as const;
 
 export const SECOES = [
+  { id: "trabalho", nome: "Como resolvo" },
   { id: "projetos", nome: "Projetos" },
-  { id: "trabalho", nome: "Como trabalho" },
   { id: "skills", nome: "Skills" },
   { id: "experiencia", nome: "Experiência" },
   { id: "contato", nome: "Contato" },
 ] as const;
 
-/** Do pedido ao sistema em uso: o que uma empresa ganha ao chamar o Caio. */
-export const TRABALHO: DesenhoDeFluxo = {
-  largo: { colunas: 6, linhas: 3 },
-  alto: { colunas: 2, linhas: 6 },
-  nos: [
-    { id: "problema", tipo: "inicio", texto: "A empresa tem um problema", largo: [0, 1], alto: [0.5, 0] },
-    { id: "entendo", texto: "Entendo o processo", nota: "Com quem usa", largo: [1, 1], alto: [0.5, 1] },
-    { id: "existe", tipo: "decisao", texto: "Já existe um sistema?", largo: [2, 1], alto: [0.5, 2] },
-    { id: "integro", texto: "Integro", nota: "Os dados passam sozinhos", largo: [3, 0], alto: [0, 3] },
-    { id: "crio", texto: "Crio do zero", nota: "Tela, regra, banco e servidor", largo: [3, 2], alto: [1, 3] },
-    { id: "noar", texto: "Coloco no ar", nota: "E continuo evoluindo", largo: [4, 1], alto: [0.5, 4] },
-    { id: "treino", tipo: "inicio", texto: "Treino e dou suporte", largo: [5, 1], alto: [0.5, 5] },
-  ],
-  setas: [
-    ["problema", "entendo"],
-    ["entendo", "existe"],
-    ["existe", "integro", "Sim"],
-    ["existe", "crio", "Não"],
-    ["integro", "noar"],
-    ["crio", "noar"],
-    ["noar", "treino"],
-  ],
-  caminhos: [
-    { nome: "Criar do zero", nos: ["problema", "entendo", "existe", "crio", "noar", "treino"] },
-    { nome: "Integrar o que já existe", nos: ["problema", "entendo", "existe", "integro", "noar", "treino"] },
-  ],
-};
+/** Um problema, o que o Caio fez e como ficou. */
+export type Solucao = { problema: string; fiz: string; resultado: string };
+
+/** Como ele resolve um problema, com o exemplo real de cada passo. */
+export const TRABALHO = [
+  { passo: "Entendo o problema", texto: "Converso com quem vive o problema e vejo como o trabalho acontece.", exemplo: "Fiz visitas técnicas em grandes indústrias e o fechamento da folha de ponto de clientes." },
+  { passo: "Aproveito o que já existe", texto: "Se a empresa já tem um sistema bom, eu integro em vez de refazer.", exemplo: "O INUGG busca funcionários e batidas na API da Secullum, sem recadastrar nada." },
+  { passo: "Desenvolvo a solução", texto: "Faço o banco de dados, as regras de negócio, as telas e a publicação no servidor.", exemplo: "No INUGG, cuido do back-end, do front-end, do banco e do servidor." },
+  { passo: "Acompanho o uso", texto: "Implanto, treino as pessoas e melhoro o sistema com o que aparece no dia a dia.", exemplo: "Conduzi implantações e treinamentos, e continuo evoluindo o INUGG." },
+] as const;
 
 export type Foto = { src: string; alt: string };
 
@@ -51,41 +32,15 @@ export type Projeto = {
   id: string;
   nome: string;
   tipo: string;
-  /** Para que quem contrata usa. */
-  utilidade: string;
-  fiz: string;
+  /** Papel do Caio, quando a solução sozinha não diz. */
+  papel?: string;
+  solucoes: Solucao[];
   tecnologias?: string[];
   link?: { href: string; texto: string };
-  fluxo?: DesenhoDeFluxo;
   fotos?: Foto[];
   blocos?: { titulo: string; texto: string }[];
   lista?: { titulo: string; itens: string[] };
 };
-
-/** Entrada de veículos: o mesmo caminho, com o sensor e o comando de cada cliente. */
-const cancela = (comando: string, sensor: string, fecha?: string): DesenhoDeFluxo => ({
-  largo: { colunas: 3, linhas: 3 },
-  alto: { colunas: 2, linhas: 5 },
-  nos: [
-    { id: "veiculo", tipo: "inicio", texto: "Veículo chega", largo: [0, 0], alto: [0.5, 0] },
-    { id: "comando", texto: comando, largo: [1, 0], alto: [0.5, 1] },
-    { id: "abre", texto: "Cancela abre", largo: [2, 0], alto: [0.5, 2] },
-    { id: "sensor", tipo: "decisao", texto: sensor, largo: [2, 1], alto: [0.5, 3] },
-    { id: "espera", texto: "Fica aberta", largo: [1, 1], alto: [0, 4] },
-    { id: "fecha", tipo: "inicio", texto: "Cancela fecha", ...(fecha && { nota: fecha }), largo: [2, 2], alto: [1, 4] },
-  ],
-  setas: [
-    ["veiculo", "comando"],
-    ["comando", "abre"],
-    ["abre", "sensor"],
-    ["sensor", "espera", "Sim"],
-    ["sensor", "fecha", "Não"],
-  ],
-  caminhos: [
-    { nome: "Veículo já passou", nos: ["veiculo", "comando", "abre", "sensor", "fecha"] },
-    { nome: "Veículo ainda está ali", nos: ["veiculo", "comando", "abre", "sensor", "espera"] },
-  ],
-});
 
 const CONFERIDO = "Conferido em cada instalação";
 
@@ -94,91 +49,33 @@ export const SOFTWARE: Projeto[] = [
     id: "inugg",
     nome: "INUGG",
     tipo: "Sistema de gestão de pessoas da Inumerável Soluções",
-    utilidade: "Reúne ponto, NR-1, denúncias e indicadores. A empresa acompanha a jornada, cuida dos riscos e decide com dados.",
-    fiz: "Sou o principal desenvolvedor. Faço o back-end, o front-end, o banco de dados e o servidor.",
+    papel: "Sou o principal desenvolvedor. Faço o back-end, o front-end, o banco de dados e o servidor.",
+    solucoes: [
+      { problema: "Os dados do ponto ficam na Secullum, e recadastrar tudo em outro sistema dá trabalho.", fiz: "Integrei o INUGG à API da Secullum, com prévia antes de gravar.", resultado: "Funcionários, horários e batidas se atualizam sozinhos a cada 30 minutos." },
+      { problema: "Faltas, atrasos e horas extras precisam estar certos antes de fechar a folha.", fiz: "Desenvolvi a apuração da jornada, o espelho de ponto e os portais do funcionário e do gestor.", resultado: "O cartão sai apurado, com assinatura digital, pronto para a folha." },
+      { problema: "A NR-1 exige que a empresa cuide dos riscos psicossociais.", fiz: "Criei o questionário por setor e função e os planos de ação com responsável e prazo.", resultado: "A empresa sabe onde agir e tem relatórios prontos para auditoria." },
+      { problema: "Quem quer denunciar tem medo de se expor.", fiz: "Fiz um canal com protocolo, senha e conversa sem identificação.", resultado: "A pessoa acompanha o caso, e só os responsáveis têm acesso." },
+    ],
     link: { href: "https://inugg.com.br", texto: "Abrir o site do INUGG" },
-    fluxo: {
-      largo: { colunas: 4, linhas: 3 },
-      alto: { colunas: 2, linhas: 5 },
-      nos: [
-        { id: "secullum", tipo: "inicio", texto: "Secullum", nota: "Equipe e batidas", largo: [0, 0], alto: [0, 0] },
-        { id: "ponto", texto: "Ponto", nota: "Faltas, atrasos e extras", largo: [1, 0], alto: [0, 1] },
-        { id: "cartao", tipo: "inicio", texto: "Cartão de ponto", nota: "Assinatura digital", largo: [2, 0], alto: [0, 2] },
-        { id: "nr1", tipo: "inicio", texto: "NR-1", nota: "Questionário por setor", largo: [0, 1], alto: [1, 0] },
-        { id: "bi", texto: "BI", nota: "Cruza jornada e risco", largo: [2, 1], alto: [1, 1] },
-        { id: "pdf", tipo: "inicio", texto: "Resumo em PDF", nota: "Todo mês por e-mail", largo: [3, 1], alto: [1, 2] },
-        { id: "denuncia", tipo: "inicio", texto: "Denúncia anônima", largo: [0, 2], alto: [0, 3] },
-        { id: "protocolo", texto: "Protocolo e senha", nota: "Para acompanhar", largo: [1, 2], alto: [1, 3] },
-        { id: "conversa", tipo: "inicio", texto: "Conversa protegida", nota: "Com o responsável", largo: [2, 2], alto: [1, 4] },
-      ],
-      setas: [
-        ["secullum", "ponto"],
-        ["ponto", "cartao"],
-        ["ponto", "bi"],
-        ["nr1", "bi"],
-        ["bi", "pdf"],
-        ["denuncia", "protocolo"],
-        ["protocolo", "conversa"],
-      ],
-      caminhos: [
-        { nome: "Fechar o ponto", nos: ["secullum", "ponto", "cartao"] },
-        { nome: "Cruzar jornada e risco", nos: ["nr1", "bi", "pdf"] },
-        { nome: "Receber uma denúncia", nos: ["denuncia", "protocolo", "conversa"] },
-      ],
-    },
   },
   {
     id: "ingressoswap",
     nome: "IngressoSwap",
     tipo: "Compra e venda de ingressos entre pessoas",
-    utilidade: "Quem não vai mais a um evento anuncia o ingresso. Quem quer ir encontra por evento, local e data, e compra.",
-    fiz: "Desenvolvi em trio, como projeto final do curso técnico em Informática, em 2024.",
+    papel: "Desenvolvi em trio, como projeto final do curso técnico em Informática, em 2024.",
+    solucoes: [
+      { problema: "Quem desiste de um evento fica com o ingresso parado, e quem quer ir não sabe onde comprar.", fiz: "Criamos um sistema em que um anuncia e o outro busca por evento, local e data.", resultado: "O ingresso chega a quem vai usar." },
+    ],
     tecnologias: ["Java", "PostgreSQL"],
     link: { href: "https://github.com/caiogomes0/IngressoSwap", texto: "Ver a documentação no GitHub" },
-    fluxo: {
-      largo: { colunas: 4, linhas: 2 },
-      alto: { colunas: 2, linhas: 4 },
-      nos: [
-        { id: "vendedor", tipo: "inicio", texto: "Sobrou um ingresso", largo: [0, 0], alto: [0, 0] },
-        { id: "anuncio", texto: "Anuncia", nota: "Evento e preço", largo: [1, 0], alto: [0, 1] },
-        { id: "comprador", tipo: "inicio", texto: "Quer ir ao evento", largo: [0, 1], alto: [1, 0] },
-        { id: "busca", texto: "Busca", nota: "Evento, local e data", largo: [1, 1], alto: [1, 1] },
-        { id: "compra", texto: "Compra", largo: [2, 0.5], alto: [0.5, 2] },
-        { id: "fim", tipo: "inicio", texto: "Ingresso com quem vai usar", largo: [3, 0.5], alto: [0.5, 3] },
-      ],
-      setas: [
-        ["vendedor", "anuncio"],
-        ["comprador", "busca"],
-        ["anuncio", "compra"],
-        ["busca", "compra"],
-        ["compra", "fim"],
-      ],
-      caminhos: [
-        { nome: "Quem vende", nos: ["vendedor", "anuncio", "compra", "fim"] },
-        { nome: "Quem compra", nos: ["comprador", "busca", "compra", "fim"] },
-      ],
-    },
   },
   {
     id: "estoque",
     nome: "Controle de estoque",
     tipo: "Peças e materiais da Inumerável Soluções",
-    utilidade: "Mostra quem pediu cada peça e para onde ela foi.",
-    fiz: "Estruturei o controle, com solicitação e rastreabilidade de peças e materiais.",
-    fluxo: {
-      largo: { colunas: 3, linhas: 1 },
-      alto: { colunas: 1, linhas: 3 },
-      nos: [
-        { id: "pedido", tipo: "inicio", texto: "Técnico pede a peça", largo: [0, 0], alto: [0, 0] },
-        { id: "entrega", texto: "Estoque entrega", largo: [1, 0], alto: [0, 1] },
-        { id: "registro", tipo: "inicio", texto: "Fica registrado", nota: "Quem pediu e para onde foi", largo: [2, 0], alto: [0, 2] },
-      ],
-      setas: [
-        ["pedido", "entrega"],
-        ["entrega", "registro"],
-      ],
-      caminhos: [{ nome: "Seguir um pedido", nos: ["pedido", "entrega", "registro"] }],
-    },
+    solucoes: [
+      { problema: "Era preciso saber quem pediu cada peça e para onde ela foi.", fiz: "Estruturei o controle, com solicitação e registro de cada saída.", resultado: "Peças e materiais têm rastreabilidade, do pedido ao destino." },
+    ],
   },
 ];
 
@@ -187,46 +84,18 @@ export const CAMPO: Projeto[] = [
     id: "technipfmc",
     nome: "TechnipFMC",
     tipo: "Controle de acesso",
-    utilidade: "Só entra quem o leitor facial reconhece. A porta trava sozinha e um alarme avisa se ela ficar aberta.",
-    fiz: "Instalei leitores, eletroímãs, sensores e botoeiras de emergência, e testei cada ponto.",
+    solucoes: [
+      { problema: "Só pessoas autorizadas podem entrar, e a porta não pode ficar aberta.", fiz: "Instalei leitor facial, eletroímã, sensor de porta aberta e botoeira de emergência, e testei cada ponto.", resultado: "A porta abre só para quem é reconhecido, avisa se ficar aberta e libera na emergência." },
+    ],
     fotos: [
       { src: "/img/technip-caixa.jpg", alt: "Caixa hermética e fonte instaladas na parede, ao lado de uma porta gradeada" },
       { src: "/img/technip-leitor.jpg", alt: "Leitor facial e botoeira verde ligados por eletroduto metálico" },
       { src: "/img/technip-sensor.jpg", alt: "Sensor sonoro instalado em uma coluna, ao lado da placa de saída" },
     ],
-    fluxo: {
-      largo: { colunas: 4, linhas: 3 },
-      alto: { colunas: 2, linhas: 6 },
-      nos: [
-        { id: "pessoa", tipo: "inicio", texto: "Pessoa chega à porta", largo: [0, 1], alto: [0.5, 0] },
-        { id: "rosto", tipo: "decisao", texto: "Rosto reconhecido?", largo: [1, 1], alto: [0.5, 1] },
-        { id: "travada", tipo: "inicio", texto: "Porta continua travada", largo: [1, 2], alto: [0, 2] },
-        { id: "solta", texto: "Eletroímã solta", largo: [2, 1], alto: [1, 2] },
-        { id: "abre", texto: "Porta abre", largo: [3, 1], alto: [1, 3] },
-        { id: "botoeira", tipo: "inicio", texto: "Botoeira de emergência", largo: [3, 0], alto: [0, 3] },
-        { id: "aberta", tipo: "decisao", texto: "Ficou aberta?", largo: [3, 2], alto: [1, 4] },
-        { id: "alarme", tipo: "inicio", texto: "Alarme avisa", largo: [2, 2], alto: [1, 5] },
-      ],
-      setas: [
-        ["pessoa", "rosto"],
-        ["rosto", "solta", "Sim"],
-        ["rosto", "travada", "Não"],
-        ["solta", "abre"],
-        ["botoeira", "abre"],
-        ["abre", "aberta"],
-        ["aberta", "alarme", "Sim"],
-      ],
-      caminhos: [
-        { nome: "Rosto reconhecido", nos: ["pessoa", "rosto", "solta", "abre"] },
-        { nome: "Rosto não reconhecido", nos: ["pessoa", "rosto", "travada"] },
-        { nome: "Emergência", nos: ["botoeira", "abre"] },
-        { nome: "Porta esquecida aberta", nos: ["abre", "aberta", "alarme"] },
-      ],
-    },
     blocos: [
       {
         titulo: "Em cada ponto de acesso",
-        texto: "iDFace (externo), iDProx (interno), fechadura eletroímã Intelbras, sensor de porta aberta PA-110, botoeira de emergência e mola aérea.",
+        texto: "iDFace (externo), iDProx (interno), fechadura eletroímã Intelbras FE 20150, sensor de porta aberta PA-110, botoeira de emergência e mola aérea.",
       },
       {
         titulo: "Infraestrutura",
@@ -253,8 +122,9 @@ export const CAMPO: Projeto[] = [
     id: "cftv",
     nome: "CFTV",
     tipo: "Instalação de câmeras de segurança",
-    utilidade: "As câmeras mostram o que acontece no local, para a empresa acompanhar e proteger pessoas e patrimônio.",
-    fiz: "Liderei a instalação e coloquei câmeras dome Intelbras.",
+    solucoes: [
+      { problema: "A empresa precisa ver o que acontece no local.", fiz: "Liderei a instalação e coloquei câmeras dome Intelbras.", resultado: "As imagens ajudam a proteger as pessoas e o patrimônio." },
+    ],
     fotos: [
       { src: "/img/cftv-intelbras.jpg", alt: "Câmera dome Intelbras branca instalada no teto" },
       { src: "/img/cftv-luz.jpg", alt: "Câmera dome instalada no teto, ao lado de uma luminária redonda" },
@@ -265,13 +135,13 @@ export const CAMPO: Projeto[] = [
     id: "vibra",
     nome: "Vibra Energia",
     tipo: "Cancela GARD GT8 e automatizador de portão CAME",
-    utilidade: "Controla a entrada e a saída de veículos sem ninguém abrir o portão com a mão.",
-    fiz: "Instalei a cancela, o automatizador do portão, as fotocélulas de segurança e as botoeiras.",
+    solucoes: [
+      { problema: "Veículos precisam entrar e sair sem ninguém abrir o portão com a mão.", fiz: "Instalei a cancela, o automatizador do portão, as fotocélulas e as botoeiras.", resultado: "A entrada abre pela botoeira, e a fotocélula protege quem está passando." },
+    ],
     fotos: [
       { src: "/img/vibra-cancela.jpg", alt: "Cancela CAME com a haste erguida e o LED verde aceso" },
       { src: "/img/vibra-portao.jpg", alt: "Automatizador de portão CAME e quadro de comando instalados em uma grade verde" },
     ],
-    fluxo: cancela("Botoeira aciona", "Algo na fotocélula?"),
     blocos: [
       {
         titulo: "Equipamentos instalados",
@@ -295,9 +165,9 @@ export const CAMPO: Projeto[] = [
     id: "obramax",
     nome: "Obramax",
     tipo: "Cancelas GARD GT4 da CAME",
-    utilidade: "Libera a passagem por botoeira ou controle remoto e detecta o veículo que está na cancela.",
-    fiz: "Instalei as cancelas, configurei o tempo de fechamento e testei tudo com o cliente.",
-    fluxo: cancela("Botoeira ou controle remoto", "Veículo no laço?", "No tempo combinado"),
+    solucoes: [
+      { problema: "A cancela precisa liberar a passagem e não pode fechar sobre um veículo.", fiz: "Instalei as cancelas, liguei o detector de laço e configurei o tempo de fechamento.", resultado: "Abre por botoeira ou controle remoto e percebe o veículo parado. Testei tudo com o cliente." },
+    ],
     blocos: [{ titulo: "Equipamentos instalados", texto: "Cancelas GARD GT4, botoeiras, totem e controle remoto." }],
     lista: {
       titulo: CONFERIDO,

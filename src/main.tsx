@@ -15,8 +15,8 @@ createRoot(document.getElementById("raiz")!).render(
       <Cabecalho />
       <main>
         <Inicio />
-        <Projetos />
         <Trabalho />
+        <Projetos />
         <Skills />
         <Experiencia />
       </main>

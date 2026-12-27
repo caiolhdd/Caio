@@ -66,22 +66,23 @@ export function Inicio() {
               <span className="text-muted-foreground">Rio de Janeiro</span>
             </p>
           </div>
-          <h1 className="text-[clamp(2.4rem,4.6vw,3.6rem)] leading-[1.04] font-bold tracking-[-0.032em] text-balance">Desenvolvedor full stack para sistemas de empresa</h1>
+          <h1 className="text-[clamp(2.4rem,4.6vw,3.6rem)] leading-[1.04] font-bold tracking-[-0.032em] text-balance">Desenvolvedor full stack que resolve problemas de empresas</h1>
           <p className="mt-5 max-w-[640px] text-[clamp(1.1rem,1.6vw,1.3rem)] leading-normal text-pretty text-muted-foreground">
             Sou o principal desenvolvedor do{" "}
             <Elo href="#inugg" foto="/img/inugg-indicadores.webp">
               INUGG
             </Elo>
-            , sistema de ponto, NR-1 e denúncias. Também atuei em campo com controle de acesso na{" "}
+            , sistema de ponto, NR-1 e denúncias. Em campo, resolvi o controle de acesso da{" "}
             <Elo href="#technipfmc" foto="/img/technip-leitor.jpg">
               TechnipFMC
-            </Elo>
-            , cancelas na{" "}
+            </Elo>{" "}
+            e a entrada de veículos da{" "}
             <Elo href="#vibra" foto="/img/vibra-cancela.jpg">
               Vibra Energia
-            </Elo>{" "}
-            e CFTV.
+            </Elo>
+            .
           </p>
+          <p className="mt-4 font-semibold">PHP, Java, JavaScript, TypeScript, Vue.js, MySQL, PostgreSQL e Linux</p>
           <div className="mt-7 flex gap-3 max-sm:flex-col">
             <Button asChild className="h-12 px-5 text-base font-semibold">
               <a href={CONTATO.whatsapp} target="_blank" rel="noopener">

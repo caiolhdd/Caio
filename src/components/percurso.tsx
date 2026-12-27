@@ -1,17 +1,23 @@
 import type { ReactNode } from "react";
 import { ELO } from "@/components/elo";
-import { Fluxo } from "@/components/fluxo";
 import { Surgir } from "@/components/surgir";
 import { CERTIFICADOS, EVENTO, EXPERIENCIAS, FORMACAO, MARCAS, PROJETOS, SKILLS, TRABALHO, TRAJETORIA } from "@/content/site";
 
 export function Trabalho() {
   return (
     <section id="trabalho" className="faixa secao">
-      <h2 className="titulo">Do problema ao sistema em uso</h2>
-      <p className="mt-3 mb-7 max-w-[640px] text-lg leading-snug text-muted-foreground">É assim que eu ajudo uma empresa. Escolha uma situação para ver o caminho.</p>
-      <Surgir className="rounded-xl bg-card p-5 md:p-9">
-        <Fluxo id="trabalho-fluxo" desenho={TRABALHO} titulo="como eu trabalho" />
-      </Surgir>
+      <h2 className="titulo">Como eu resolvo um problema</h2>
+      <ol className="mt-7 grid gap-x-8 gap-y-7 sm:grid-cols-2 lg:grid-cols-4">
+        {TRABALHO.map((t, i) => (
+          <li key={t.passo} className="h-full">
+            <Surgir atraso={i * 0.12} className="h-full border-t-[3px] border-azul pt-4 leading-snug">
+              <h3 className="text-xl leading-tight font-bold tracking-tight">{t.passo}</h3>
+              <p className="mt-2">{t.texto}</p>
+              <p className="mt-3 text-muted-foreground">{t.exemplo}</p>
+            </Surgir>
+          </li>
+        ))}
+      </ol>
     </section>
   );
 }
