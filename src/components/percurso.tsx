@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { ELO } from "@/components/elo";
+import { Quadro } from "@/components/logo";
 import { Surgir } from "@/components/surgir";
 import { CERTIFICADOS, EVENTO, EXPERIENCIAS, FORMACAO, MARCAS, PROJETOS, SKILLS, TRABALHO, TRAJETORIA } from "@/content/site";
 
@@ -81,7 +82,11 @@ export function Experiencia() {
           </Linha>
         ))}
         <Linha quando="Marcas que eu conheço">
-          <p className="text-xl leading-snug font-semibold text-pretty">{MARCAS}</p>
+          <ul className="grid grid-cols-2 gap-2.5 md:grid-cols-3 md:gap-3">
+            {MARCAS.map((m) => (
+              <Quadro key={m.nome} logo={m} />
+            ))}
+          </ul>
         </Linha>
       </ul>
 

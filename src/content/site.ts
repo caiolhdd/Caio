@@ -1,4 +1,4 @@
-// Todo o texto do site. Fontes: o que o Caio contou, o LinkedIn dele, inugg.com.br e a documentação do IngressoSwap.
+// Todo o texto do site. Fontes: o que o Caio contou, o LinkedIn e o currículo dele, inugg.com.br e a documentação do IngressoSwap.
 export const CONTATO = {
   email: "caio.gomes10x@gmail.com",
   telefone: "(21) 99107-5667",
@@ -26,11 +26,33 @@ export const TRABALHO = [
   { passo: "Acompanho o uso", texto: "Implanto, treino as pessoas e melhoro o sistema com o que aparece no dia a dia.", exemplo: "Conduzi implantações e treinamentos, e continuo evoluindo o INUGG." },
 ] as const;
 
+/** O que mudou na empresa, só com números que o Caio informou ou que estão no site do INUGG. */
+export const IMPACTO = {
+  principal: { antes: "3 a 4 dias", depois: "3 horas", oque: "para fechar o mês no financeiro", como: "Liguei os sistemas da empresa e automatizei boletos, baixas e cobranças.", projeto: "financeiro" },
+  outros: [
+    { numero: "30 minutos", oque: "é o intervalo em que o INUGG atualiza o ponto sozinho, sem recadastrar funcionários.", projeto: "inugg" },
+    { numero: "6 módulos", oque: "no ar no INUGG, do controle de ponto ao canal de denúncias.", projeto: "inugg" },
+    { numero: "8 empresas", oque: "atendidas em campo, entre indústria, energia, varejo e logística.", projeto: "projetos" },
+  ],
+} as const;
+
+export type Logo = {
+  nome: string;
+  src?: string;
+  largura?: number;
+  altura?: number;
+  /** Logo clara, que só se lê sobre fundo escuro. */
+  escuro?: boolean;
+  /** Só o símbolo: o nome vai escrito ao lado. */
+  simbolo?: boolean;
+};
+
 export type Foto = { src: string; alt: string };
 
 export type Projeto = {
   id: string;
   nome: string;
+  logo?: Logo;
   tipo: string;
   /** Papel do Caio, quando a solução sozinha não diz. */
   papel?: string;
@@ -42,12 +64,19 @@ export type Projeto = {
   lista?: { titulo: string; itens: string[] };
 };
 
+const LOGOS = {
+  technipfmc: { nome: "TechnipFMC", src: "/img/logos/technipfmc.svg", largura: 223, altura: 41 },
+  vibra: { nome: "Vibra Energia", src: "/img/logos/vibra.webp", largura: 300, altura: 300 },
+  obramax: { nome: "Obramax", src: "/img/logos/obramax.webp", largura: 400, altura: 112 },
+} satisfies Record<string, Logo>;
+
 const CONFERIDO = "Conferido em cada instalação";
 
 export const SOFTWARE: Projeto[] = [
   {
     id: "inugg",
     nome: "INUGG",
+    logo: { nome: "INUGG", src: "/img/logos/inugg.webp", largura: 160, altura: 160 },
     tipo: "Sistema de gestão de pessoas da Inumerável Soluções",
     papel: "Sou o principal desenvolvedor. Faço o back-end, o front-end, o banco de dados e o servidor.",
     solucoes: [
@@ -56,7 +85,17 @@ export const SOFTWARE: Projeto[] = [
       { problema: "A NR-1 exige que a empresa cuide dos riscos psicossociais.", fiz: "Criei o questionário por setor e função e os planos de ação com responsável e prazo.", resultado: "A empresa sabe onde agir e tem relatórios prontos para auditoria." },
       { problema: "Quem quer denunciar tem medo de se expor.", fiz: "Fiz um canal com protocolo, senha e conversa sem identificação.", resultado: "A pessoa acompanha o caso, e só os responsáveis têm acesso." },
     ],
+    tecnologias: ["PHP", "TypeScript", "React", "PostgreSQL"],
     link: { href: "https://inugg.com.br", texto: "Abrir o site do INUGG" },
+  },
+  {
+    id: "financeiro",
+    nome: "Automação do financeiro",
+    tipo: "Integração entre Bling, GestãoClick e o banco da Inumerável Soluções",
+    solucoes: [
+      { problema: "Fechar o mês levava de 3 a 4 dias, com boletos, baixas e cobranças feitos à mão.", fiz: "Integrei os dois ERPs ao banco e automatizei a emissão, a baixa e a cobrança.", resultado: "O mesmo fechamento passou a levar cerca de 3 horas." },
+    ],
+    tecnologias: ["PHP", "TypeScript", "React", "PostgreSQL"],
   },
   {
     id: "ingressoswap",
@@ -83,6 +122,7 @@ export const CAMPO: Projeto[] = [
   {
     id: "technipfmc",
     nome: "TechnipFMC",
+    logo: LOGOS.technipfmc,
     tipo: "Controle de acesso",
     solucoes: [
       { problema: "Só pessoas autorizadas podem entrar, e a porta não pode ficar aberta.", fiz: "Instalei leitor facial, eletroímã, sensor de porta aberta e botoeira de emergência, e testei cada ponto.", resultado: "A porta abre só para quem é reconhecido, avisa se ficar aberta e libera na emergência." },
@@ -134,6 +174,7 @@ export const CAMPO: Projeto[] = [
   {
     id: "vibra",
     nome: "Vibra Energia",
+    logo: LOGOS.vibra,
     tipo: "Cancela GARD GT8 e automatizador de portão CAME",
     solucoes: [
       { problema: "Veículos precisam entrar e sair sem ninguém abrir o portão com a mão.", fiz: "Instalei a cancela, o automatizador do portão, as fotocélulas e as botoeiras.", resultado: "A entrada abre pela botoeira, e a fotocélula protege quem está passando." },
@@ -164,6 +205,7 @@ export const CAMPO: Projeto[] = [
   {
     id: "obramax",
     nome: "Obramax",
+    logo: LOGOS.obramax,
     tipo: "Cancelas GARD GT4 da CAME",
     solucoes: [
       { problema: "A cancela precisa liberar a passagem e não pode fechar sobre um veículo.", fiz: "Instalei as cancelas, liguei o detector de laço e configurei o tempo de fechamento.", resultado: "Abre por botoeira ou controle remoto e percebe o veículo parado. Testei tudo com o cliente." },
@@ -235,19 +277,34 @@ export const TELAS = {
 
 /** Skills por assunto. `onde` aponta para o projeto em que foram usadas. */
 export const SKILLS: { nome: string; itens: string[]; faco: string; onde: string[] }[] = [
-  { nome: "Front-end", itens: ["HTML", "CSS", "JavaScript", "TypeScript", "Vue.js", "UI e UX"], faco: "Crio as telas que as pessoas usam todo dia.", onde: ["inugg"] },
-  { nome: "Back-end", itens: ["Java", "PHP"], faco: "Escrevo as regras de negócio e as integrações com APIs.", onde: ["inugg", "ingressoswap"] },
+  { nome: "Front-end", itens: ["HTML", "CSS", "JavaScript", "TypeScript", "React", "Vue.js", "UI e UX"], faco: "Crio as telas que as pessoas usam todo dia.", onde: ["inugg", "financeiro"] },
+  { nome: "Back-end", itens: ["Java", "PHP"], faco: "Escrevo as regras de negócio e as integrações com APIs.", onde: ["inugg", "financeiro", "ingressoswap"] },
   { nome: "Banco de dados", itens: ["MySQL", "PostgreSQL"], faco: "Modelo as tabelas e escrevo as consultas.", onde: ["inugg", "ingressoswap"] },
   { nome: "Infraestrutura e versionamento", itens: ["Linux", "Administração de servidores", "Git"], faco: "Publico o sistema, cuido do servidor e controlo as versões do código.", onde: ["inugg"] },
-  { nome: "Automação", itens: ["n8n", "Ferramentas de IA"], faco: "Passo para o computador as tarefas que se repetem.", onde: [] },
+  { nome: "Automação", itens: ["n8n", "Ferramentas de IA"], faco: "Passo para o computador as tarefas que se repetem.", onde: ["financeiro"] },
   { nome: "Controle de acesso e ponto", itens: ["Leitor facial", "Fechadura eletroímã", "Relógio de ponto"], faco: "Instalo o que decide quem entra e quem não entra.", onde: ["technipfmc"] },
   { nome: "Cancelas, CFTV e redes", itens: ["Cancelas", "Automatizador de portão", "Câmeras", "Cabeamento estruturado"], faco: "Automatizo entradas e instalo câmeras e a rede que liga tudo.", onde: ["vibra", "obramax", "cftv"] },
   { nome: "Liderança técnica", itens: ["Gestão de equipe", "Manutenção preventiva"], faco: "Organizo a equipe, as visitas e as manutenções.", onde: [] },
 ];
 
-export const EMPRESAS = ["TechnipFMC", "Vibra Energia", "Obramax", "Tramontina", "Tupperware", "Norsk Hydro", "Terminal Rodoviário de Cargas (Duque de Caxias)", "Princesa Supermercados"] as const;
+export const EMPRESAS: Logo[] = [
+  LOGOS.technipfmc,
+  LOGOS.vibra,
+  LOGOS.obramax,
+  { nome: "Tramontina", src: "/img/logos/tramontina.svg", largura: 160, altura: 24 },
+  { nome: "Tupperware", src: "/img/logos/tupperware.webp", largura: 488, altura: 91 },
+  { nome: "Norsk Hydro", src: "/img/logos/hydro.svg", largura: 160, altura: 160 },
+  { nome: "Princesa Supermercados", src: "/img/logos/princesa.webp", largura: 359, altura: 300 },
+  { nome: "Terminal Rodoviário de Cargas, Duque de Caxias" },
+];
 
-export const MARCAS = "Control iD, Telemática Sistemas Inteligentes, Topdata, ZKTeco e CAME";
+export const MARCAS: Logo[] = [
+  { nome: "Control iD", src: "/img/logos/controlid.webp", largura: 142, altura: 24, escuro: true },
+  { nome: "Telemática Sistemas Inteligentes", src: "/img/logos/telematica.webp", largura: 160, altura: 160, simbolo: true },
+  { nome: "Topdata", src: "/img/logos/topdata.svg", largura: 174, altura: 40 },
+  { nome: "ZKTeco", src: "/img/logos/zkteco.png", largura: 211, altura: 49, escuro: true },
+  { nome: "CAME", src: "/img/logos/came.svg", largura: 138, altura: 36 },
+];
 
 export const TRAJETORIA = "Entrei na Inumerável Soluções como estagiário, em 2025. Hoje sou o principal desenvolvedor do sistema da empresa.";
 

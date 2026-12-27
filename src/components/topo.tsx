@@ -3,6 +3,7 @@ import { motion, useScroll, useSpring } from "motion/react";
 import { useEffect, useState } from "react";
 import { Busca } from "@/components/busca";
 import { Elo } from "@/components/elo";
+import { Quadro } from "@/components/logo";
 import { CONTORNO } from "@/components/segmentos";
 import { Button } from "@/components/ui/button";
 import { CONTATO, EMPRESAS, SECOES } from "@/content/site";
@@ -82,7 +83,7 @@ export function Inicio() {
             </Elo>
             .
           </p>
-          <p className="mt-4 font-semibold">PHP, Java, JavaScript, TypeScript, Vue.js, MySQL, PostgreSQL e Linux</p>
+          <p className="mt-4 font-semibold">PHP, Java, TypeScript, React, Vue.js, MySQL, PostgreSQL e Linux</p>
           <div className="mt-7 flex gap-3 max-sm:flex-col">
             <Button asChild className="h-12 px-5 text-base font-semibold">
               <a href={CONTATO.whatsapp} target="_blank" rel="noopener">
@@ -108,13 +109,13 @@ export function Inicio() {
         </motion.div>
       </section>
       <section aria-labelledby="empresas" className="border-y">
-        <div className="faixa grid items-baseline gap-x-8 gap-y-1.5 py-6 md:grid-cols-[180px_1fr]">
-          <h2 id="empresas" className="text-muted-foreground">
+        <div className="faixa py-8 md:py-10">
+          <h2 id="empresas" className="text-xl font-bold tracking-tight">
             Empresas que atendi
           </h2>
-          <ul className="flex flex-wrap gap-x-7 gap-y-1 text-lg font-semibold md:text-xl">
+          <ul className="mt-5 grid grid-cols-2 gap-2.5 md:grid-cols-4 md:gap-3">
             {EMPRESAS.map((e) => (
-              <li key={e}>{e}</li>
+              <Quadro key={e.nome} logo={e} />
             ))}
           </ul>
         </div>

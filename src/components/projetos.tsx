@@ -1,5 +1,6 @@
 import { ArrowRight, ArrowUpRight, Check } from "lucide-react";
 import { useEffect, useState, type ReactNode } from "react";
+import { Logotipo } from "@/components/logo";
 import { CONTORNO, NOME } from "@/components/segmentos";
 import { Resolvido } from "@/components/solucao";
 import { Surgir } from "@/components/surgir";
@@ -21,7 +22,7 @@ function Papel({ projeto: p }: { projeto: Projeto }) {
       {p.tecnologias && (
         <div>
           <dt className="font-bold">Feito com</dt>
-          <dd className="text-muted-foreground">{p.tecnologias.join(" e ")}</dd>
+          <dd className="text-muted-foreground">{new Intl.ListFormat("pt-BR").format(p.tecnologias)}</dd>
         </div>
       )}
     </dl>
@@ -33,6 +34,7 @@ function Painel({ projeto: p, children }: { projeto: Projeto; children: ReactNod
     <article id={p.id} className="overflow-hidden rounded-xl bg-card">
       <div className="grid lg:grid-cols-[minmax(0,390px)_minmax(0,1fr)]">
         <div className="p-5 md:p-9">
+          {p.logo && <Logotipo logo={p.logo} className="mb-4" />}
           <h3 className={NOME}>{p.nome}</h3>
           <p className="mt-1 leading-snug text-muted-foreground">{p.tipo}</p>
           <Papel projeto={p} />
@@ -85,6 +87,7 @@ function Cartao({ projeto: p }: { projeto: Projeto }) {
         </div>
       )}
       <div className="flex flex-1 flex-col p-5 lg:p-7">
+        {p.logo && <Logotipo logo={p.logo} className="mb-4" />}
         <h3 className="text-2xl leading-tight font-bold tracking-tight">{p.nome}</h3>
         <p className="mt-1 leading-snug text-muted-foreground">{p.tipo}</p>
         <dl className="mt-4 mb-4 grid gap-3 leading-snug">
@@ -110,6 +113,7 @@ function Detalhe({ projeto: p }: { projeto: Projeto }) {
   return (
     <>
       <DialogHeader className="pr-10 text-left">
+        {p.logo && <Logotipo logo={p.logo} className="mb-2 self-start" />}
         <DialogTitle className={NOME}>{p.nome}</DialogTitle>
         <DialogDescription className="text-[17px]">{p.tipo}</DialogDescription>
       </DialogHeader>
