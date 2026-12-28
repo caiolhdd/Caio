@@ -1,11 +1,9 @@
-import { MessageCircle } from "lucide-react";
-import { motion, useScroll, useSpring } from "motion/react";
+import { Menu, MessageCircle } from "lucide-react";
 import { useEffect, useState } from "react";
-import { Busca } from "@/components/busca";
-import { Elo } from "@/components/elo";
-import { Quadro } from "@/components/logo";
-import { CONTORNO } from "@/components/segmentos";
+import { Botoeira, Cancela, useCancela } from "@/components/cancela";
+import { Marcas } from "@/components/logo";
 import { Button } from "@/components/ui/button";
+import { Dialog, DialogContent, DialogDescription, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { CONTATO, EMPRESAS, SECOES } from "@/content/site";
 
 function useSecaoVisivel() {
@@ -29,96 +27,97 @@ function useSecaoVisivel() {
   return atual;
 }
 
-export function Cabecalho() {
-  const atual = useSecaoVisivel();
-  const { scrollYProgress } = useScroll();
-  const leitura = useSpring(scrollYProgress, { stiffness: 200, damping: 34 });
+function MenuDoCelular() {
+  const [aberto, setAberto] = useState(false);
   return (
-    <header className="sticky top-0 z-40 bg-background">
-      <div className="faixa flex h-16 items-center justify-between gap-4">
-        <a href="#inicio" className="flex min-h-11 items-center text-lg font-bold tracking-tight">
-          Caio Gomes
-        </a>
-        <nav aria-label="Principal" className="flex items-center gap-1">
+    <Dialog open={aberto} onOpenChange={setAberto}>
+      <DialogTrigger asChild>
+        <Button variant="ghost" className="-mr-3 h-11 px-3 text-base font-bold hover:bg-black/10 md:hidden">
+          <Menu className="size-5" /> Menu
+        </Button>
+      </DialogTrigger>
+      <DialogContent className="top-0 max-w-full translate-y-0 gap-0 rounded-none border-0 bg-placa px-5 pt-5 pb-8" onCloseAutoFocus={(e) => e.preventDefault()}>
+        <DialogTitle className="text-xl font-extrabold">Caio Gomes</DialogTitle>
+        <DialogDescription className="sr-only">Seções do site</DialogDescription>
+        <nav aria-label="Principal" className="mt-5 grid">
           {SECOES.map(({ id, nome }) => (
-            <a key={id} href={`#${id}`} aria-current={atual === id ? "true" : undefined} className="relative flex h-11 items-center px-3 text-[15px] font-semibold max-lg:hidden">
+            <a key={id} href={`#${id}`} onClick={() => setAberto(false)} className="border-t-2 border-asfalto py-3.5 text-3xl font-extrabold tracking-tight">
               {nome}
-              {atual === id && <motion.span layoutId="secao" className="absolute inset-x-3 bottom-1.5 h-0.5 bg-azul" transition={{ type: "spring", stiffness: 380, damping: 34 }} />}
             </a>
           ))}
-          <Busca />
         </nav>
-      </div>
-      <motion.div aria-hidden="true" style={{ scaleX: leitura }} className="absolute inset-x-0 bottom-0 h-0.5 origin-left bg-azul" />
-      <div className="border-b" aria-hidden="true" />
+      </DialogContent>
+    </Dialog>
+  );
+}
+
+export function Cabecalho() {
+  const atual = useSecaoVisivel();
+  return (
+    <header className="faixa sticky top-0 z-40 flex h-16 items-center justify-between gap-4 bg-placa">
+      <a href="#inicio" className="flex min-h-11 items-center text-xl font-extrabold tracking-tight">
+        Caio Gomes
+      </a>
+      <nav aria-label="Principal" className="-mr-3 flex max-md:hidden">
+        {SECOES.map(({ id, nome }) => (
+          <a
+            key={id}
+            href={`#${id}`}
+            aria-current={atual === id ? "true" : undefined}
+            className="flex h-11 items-center px-3 font-bold decoration-[3px] underline-offset-8 hover:underline aria-[current]:underline"
+          >
+            {nome}
+          </a>
+        ))}
+      </nav>
+      <MenuDoCelular />
     </header>
   );
 }
 
 export function Inicio() {
+  const cancela = useCancela();
   return (
     <>
-      <section id="inicio" className="faixa grid items-center gap-x-14 gap-y-9 pt-8 pb-10 lg:grid-cols-[1.05fr_1fr] md:py-[clamp(48px,6vw,76px)]">
-        <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, ease: [0.2, 0.7, 0.2, 1] }}>
-          <div className="mb-6 flex items-center gap-3.5">
-            <img src="/img/caio-rosto.jpg" width={240} height={240} alt="Retrato de Caio Gomes" className="size-16 rounded-full" />
-            <p className="leading-snug">
-              <strong className="block text-lg">Caio Gomes</strong>
-              <span className="text-muted-foreground">Rio de Janeiro</span>
+      <section id="inicio" className="overflow-clip bg-placa">
+        <div className="faixa relative grid md:min-h-[min(calc(100svh-176px),780px)] md:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]">
+          <div className="relative z-20 pt-7 md:pt-[clamp(24px,3.4vw,52px)] md:pb-[156px]">
+            <h1 className="text-[clamp(3.1rem,6.8vw,6.3rem)] leading-[0.92] font-extrabold tracking-[-0.045em] text-balance">Do cabo na parede à tela do sistema</h1>
+            <p className="mt-6 max-w-[34rem] text-[clamp(1.15rem,1.6vw,1.35rem)] leading-snug font-medium text-pretty">
+              Sou desenvolvedor full stack no Rio de Janeiro. Faço o INUGG, sistema de ponto, NR-1 e denúncias, e já instalei cancela, câmera e controle de acesso em grandes empresas.
             </p>
-          </div>
-          <h1 className="text-[clamp(2.4rem,4.6vw,3.6rem)] leading-[1.04] font-bold tracking-[-0.032em] text-balance">Desenvolvedor full stack que resolve problemas de empresas</h1>
-          <p className="mt-5 max-w-[640px] text-[clamp(1.1rem,1.6vw,1.3rem)] leading-normal text-pretty text-muted-foreground">
-            Sou o principal desenvolvedor do{" "}
-            <Elo href="#inugg" foto="/img/inugg-indicadores.webp">
-              INUGG
-            </Elo>
-            , sistema de ponto, NR-1 e denúncias. Em campo, resolvi o controle de acesso da{" "}
-            <Elo href="#technipfmc" foto="/img/technip-leitor.jpg">
-              TechnipFMC
-            </Elo>{" "}
-            e a entrada de veículos da{" "}
-            <Elo href="#vibra" foto="/img/vibra-cancela.jpg">
-              Vibra Energia
-            </Elo>
-            .
-          </p>
-          <p className="mt-4 font-semibold">PHP, Java, TypeScript, React, Vue.js, MySQL, PostgreSQL e Linux</p>
-          <div className="mt-7 flex gap-3 max-sm:flex-col">
-            <Button asChild className="h-12 px-5 text-base font-semibold">
-              <a href={CONTATO.whatsapp} target="_blank" rel="noopener">
-                <MessageCircle className="size-5" /> Chamar no WhatsApp
+            <div className="mt-7 flex flex-wrap items-center gap-x-7 gap-y-2">
+              <Button asChild className="h-14 px-6 text-lg font-bold has-[>svg]:px-6">
+                <a href={`${CONTATO.whatsapp}?text=${encodeURIComponent(CONTATO.mensagem)}`} target="_blank" rel="noopener">
+                  <MessageCircle className="size-5" /> Chamar no WhatsApp
+                </a>
+              </Button>
+              <a href="#sistemas" className="elo inline-flex min-h-11 items-center">
+                Ver o que eu fiz
               </a>
-            </Button>
-            <Button asChild variant="outline" className={CONTORNO}>
-              <a href="#projetos">Ver projetos</a>
-            </Button>
+            </div>
           </div>
-        </motion.div>
-        <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, delay: 0.1, ease: [0.2, 0.7, 0.2, 1] }}>
-          <a href="#inugg" className="group block overflow-hidden rounded-xl bg-trilho pt-5 pl-5 md:pt-8 md:pl-8">
+          <div className="relative max-md:mt-6 max-md:h-[400px]">
             <img
-              src="/img/inugg-bi.webp"
-              width={1180}
-              height={600}
-              alt="Tela de BI do INUGG, que compara horas extras e risco psicossocial por setor"
-              className="h-[230px] w-full rounded-tl-lg object-cover object-left-top transition-transform duration-500 ease-out group-hover:-translate-x-1 group-hover:-translate-y-1 md:h-[360px]"
+              src="/img/retrato.png"
+              width={820}
+              height={1263}
+              fetchPriority="high"
+              alt="Retrato de Caio Gomes em retícula preta"
+              className="absolute bottom-0 left-1/2 h-full w-auto max-w-none -translate-x-1/2 object-contain object-bottom max-md:left-[42%] md:h-[96%] md:max-w-full md:-translate-x-[54%]"
             />
-          </a>
-          <p className="mt-3 text-[15px] text-muted-foreground">BI do INUGG: jornada e risco de cada setor</p>
-        </motion.div>
-      </section>
-      <section aria-labelledby="empresas" className="border-y">
-        <div className="faixa py-8 md:py-10">
-          <h2 id="empresas" className="text-xl font-bold tracking-tight">
-            Empresas que atendi
-          </h2>
-          <ul className="mt-5 grid grid-cols-2 gap-2.5 md:grid-cols-4 md:gap-3">
-            {EMPRESAS.map((e) => (
-              <Quadro key={e.nome} logo={e} />
-            ))}
-          </ul>
+          </div>
+          <Cancela aberta={cancela.aberta} />
         </div>
+        <div className="faixa flex h-28 items-center bg-asfalto">
+          <Botoeira {...cancela} />
+        </div>
+      </section>
+      <section aria-labelledby="empresas" className="faixa pt-14 md:pt-20">
+        <h2 id="empresas" className="subtitulo">
+          Empresas que atendi em campo
+        </h2>
+        <Marcas logos={EMPRESAS} className="surgir mt-8 grid grid-cols-2 gap-x-8 md:grid-cols-4 md:gap-y-12" />
       </section>
     </>
   );

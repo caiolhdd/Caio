@@ -5,44 +5,24 @@ export const CONTATO = {
   whatsapp: "https://wa.me/5521991075667",
   linkedin: "https://www.linkedin.com/in/caiogomes0",
   github: "https://github.com/caiogomes0",
+  mensagem: "Olá, Caio! Vi seu site.",
 } as const;
 
 export const SECOES = [
-  { id: "trabalho", nome: "Como resolvo" },
-  { id: "projetos", nome: "Projetos" },
-  { id: "skills", nome: "Skills" },
-  { id: "experiencia", nome: "Experiência" },
+  { id: "sistemas", nome: "Sistemas" },
+  { id: "campo", nome: "Em campo" },
+  { id: "trajetoria", nome: "Trajetória" },
   { id: "contato", nome: "Contato" },
 ] as const;
 
 /** Um problema, o que o Caio fez e como ficou. */
 export type Solucao = { problema: string; fiz: string; resultado: string };
 
-/** Como ele resolve um problema, com o exemplo real de cada passo. */
-export const TRABALHO = [
-  { passo: "Entendo o problema", texto: "Converso com quem vive o problema e vejo como o trabalho acontece.", exemplo: "Fiz visitas técnicas em grandes indústrias e o fechamento da folha de ponto de clientes." },
-  { passo: "Aproveito o que já existe", texto: "Se a empresa já tem um sistema bom, eu integro em vez de refazer.", exemplo: "O INUGG busca funcionários e batidas na API da Secullum, sem recadastrar nada." },
-  { passo: "Desenvolvo a solução", texto: "Faço o banco de dados, as regras de negócio, as telas e a publicação no servidor.", exemplo: "No INUGG, cuido do back-end, do front-end, do banco e do servidor." },
-  { passo: "Acompanho o uso", texto: "Implanto, treino as pessoas e melhoro o sistema com o que aparece no dia a dia.", exemplo: "Conduzi implantações e treinamentos, e continuo evoluindo o INUGG." },
-] as const;
-
-/** O que mudou na empresa, só com números que o Caio informou ou que estão no site do INUGG. */
-export const IMPACTO = {
-  principal: { antes: "3 a 4 dias", depois: "3 horas", oque: "para fechar o mês no financeiro", como: "Liguei os sistemas da empresa e automatizei boletos, baixas e cobranças.", projeto: "financeiro" },
-  outros: [
-    { numero: "30 minutos", oque: "é o intervalo em que o INUGG atualiza o ponto sozinho, sem recadastrar funcionários.", projeto: "inugg" },
-    { numero: "6 módulos", oque: "no ar no INUGG, do controle de ponto ao canal de denúncias.", projeto: "inugg" },
-    { numero: "8 empresas", oque: "atendidas em campo, entre indústria, energia, varejo e logística.", projeto: "projetos" },
-  ],
-} as const;
-
 export type Logo = {
   nome: string;
   src?: string;
   largura?: number;
   altura?: number;
-  /** Logo clara, que só se lê sobre fundo escuro. */
-  escuro?: boolean;
   /** Só o símbolo: o nome vai escrito ao lado. */
   simbolo?: boolean;
 };
@@ -66,8 +46,8 @@ export type Projeto = {
 
 const LOGOS = {
   technipfmc: { nome: "TechnipFMC", src: "/img/logos/technipfmc.svg", largura: 223, altura: 41 },
-  vibra: { nome: "Vibra Energia", src: "/img/logos/vibra.webp", largura: 300, altura: 300 },
-  obramax: { nome: "Obramax", src: "/img/logos/obramax.webp", largura: 400, altura: 112 },
+  vibra: { nome: "Vibra Energia", src: "/img/logos/vibra.png", largura: 300, altura: 300 },
+  obramax: { nome: "Obramax", src: "/img/logos/obramax.png", largura: 384, altura: 94 },
 } satisfies Record<string, Logo>;
 
 const CONFERIDO = "Conferido em cada instalação";
@@ -76,9 +56,9 @@ export const SOFTWARE: Projeto[] = [
   {
     id: "inugg",
     nome: "INUGG",
-    logo: { nome: "INUGG", src: "/img/logos/inugg.webp", largura: 160, altura: 160 },
+    logo: { nome: "INUGG", src: "/img/logos/inugg.png", largura: 160, altura: 160 },
     tipo: "Sistema de gestão de pessoas da Inumerável Soluções",
-    papel: "Sou o principal desenvolvedor. Faço o back-end, o front-end, o banco de dados e o servidor.",
+    papel: "Sou o principal desenvolvedor: faço as telas, as regras, o banco de dados e cuido do servidor.",
     solucoes: [
       { problema: "Os dados do ponto ficam na Secullum, e recadastrar tudo em outro sistema dá trabalho.", fiz: "Integrei o INUGG à API da Secullum, com prévia antes de gravar.", resultado: "Funcionários, horários e batidas se atualizam sozinhos a cada 30 minutos." },
       { problema: "Faltas, atrasos e horas extras precisam estar certos antes de fechar a folha.", fiz: "Desenvolvi a apuração da jornada, o espelho de ponto e os portais do funcionário e do gestor.", resultado: "O cartão sai apurado, com assinatura digital, pronto para a folha." },
@@ -227,82 +207,36 @@ export const CAMPO: Projeto[] = [
 
 export const PROJETOS = [...SOFTWARE, ...CAMPO];
 
-/** Telas públicas do INUGG, uma por módulo. */
-export const TELAS = {
-  modulos: [
-    {
-      id: "indicadores",
-      nome: "Indicadores",
-      texto: "Transforma as marcações do ponto em respostas para quem decide.",
-      itens: ["Jornada cumprida, pontualidade, ausências e horas extras", "Banco de horas com projeção", "Metas da própria empresa e comparação com o período anterior"],
-      alt: "Painel de indicadores do INUGG com gráficos de jornada, horas extras, banco de horas e ausência",
-    },
-    {
-      id: "bi",
-      nome: "BI",
-      texto: "Cruza a jornada do ponto com os riscos medidos pelo módulo de NR-1.",
-      itens: ["Horas extras, faltas e jornada comparadas ao risco de cada setor", "Pontos de atenção do período", "Resumo em PDF e envio mensal por e-mail"],
-      alt: "Tela do BI do INUGG que compara horas extras e risco psicossocial por setor",
-    },
-    {
-      id: "secullum",
-      nome: "Integração Secullum",
-      texto: "Traz os dados da Secullum pela API, sem recadastrar nada.",
-      itens: ["Funcionários, horários, batidas e afastamentos", "Prévia antes de gravar", "Atualização automática a cada 30 minutos"],
-      alt: "Tela do INUGG para escolher o que importar da Secullum",
-    },
-    {
-      id: "ponto",
-      nome: "Controle de ponto",
-      texto: "Da batida no relógio ao espelho pronto para a folha.",
-      itens: ["Apuração de faltas, atrasos, horas extras e DSR", "Portal do funcionário e do gestor", "Assinatura digital do cartão de ponto"],
-      alt: "Página do módulo de ponto eletrônico do INUGG",
-    },
-    {
-      id: "nr1",
-      nome: "NR-1",
-      texto: "Organiza a gestão dos riscos psicossociais do começo ao fim.",
-      itens: ["Questionário por setor e função", "Planos de ação com responsável e prazo", "Relatórios prontos para auditoria"],
-      alt: "Página do módulo de NR-1 do INUGG",
-    },
-    {
-      id: "denuncias",
-      nome: "Canal de denúncias",
-      texto: "Um canal para relatar sem se identificar.",
-      itens: ["Protocolo e senha para acompanhar", "Conversa com quem denunciou, sem quebrar o anonimato", "Acesso restrito aos responsáveis por cada caso"],
-      alt: "Página do canal de denúncias do INUGG",
-    },
-  ],
-} as const;
+/** Telas reais do INUGG, publicadas em inugg.com.br. PNG sem fundo: o papel da página aparece por trás. */
+export const TELAS = [
+  { id: "indicadores", nome: "Indicadores", texto: "Jornada, pontualidade, horas extras e banco de horas, comparados com o período anterior.", src: "/img/inugg-indicadores.png", largura: 1172, altura: 432, alt: "Painel de indicadores do INUGG com gráficos de jornada, horas extras, banco de horas e ausência" },
+  { id: "bi", nome: "Ponto e NR-1", texto: "Horas extras e faltas de cada setor ao lado do risco psicossocial medido na NR-1.", src: "/img/inugg-bi.png", largura: 1180, altura: 600, alt: "Tela do BI do INUGG que compara horas extras e risco psicossocial por setor" },
+  { id: "secullum", nome: "Integração Secullum", texto: "A empresa escolhe o que trazer e vê a prévia antes de gravar.", src: "/img/inugg-secullum.png", largura: 830, altura: 545, alt: "Tela do INUGG para escolher o que importar da Secullum" },
+] as const;
 
-/** Skills por assunto. `onde` aponta para o projeto em que foram usadas. */
-export const SKILLS: { nome: string; itens: string[]; faco: string; onde: string[] }[] = [
-  { nome: "Front-end", itens: ["HTML", "CSS", "JavaScript", "TypeScript", "React", "Vue.js", "UI e UX"], faco: "Crio as telas que as pessoas usam todo dia.", onde: ["inugg", "financeiro"] },
-  { nome: "Back-end", itens: ["Java", "PHP"], faco: "Escrevo as regras de negócio e as integrações com APIs.", onde: ["inugg", "financeiro", "ingressoswap"] },
-  { nome: "Banco de dados", itens: ["MySQL", "PostgreSQL"], faco: "Modelo as tabelas e escrevo as consultas.", onde: ["inugg", "ingressoswap"] },
-  { nome: "Infraestrutura e versionamento", itens: ["Linux", "Administração de servidores", "Git"], faco: "Publico o sistema, cuido do servidor e controlo as versões do código.", onde: ["inugg"] },
-  { nome: "Automação", itens: ["n8n", "Ferramentas de IA"], faco: "Passo para o computador as tarefas que se repetem.", onde: ["financeiro"] },
-  { nome: "Controle de acesso e ponto", itens: ["Leitor facial", "Fechadura eletroímã", "Relógio de ponto"], faco: "Instalo o que decide quem entra e quem não entra.", onde: ["technipfmc"] },
-  { nome: "Cancelas, CFTV e redes", itens: ["Cancelas", "Automatizador de portão", "Câmeras", "Cabeamento estruturado"], faco: "Automatizo entradas e instalo câmeras e a rede que liga tudo.", onde: ["vibra", "obramax", "cftv"] },
-  { nome: "Liderança técnica", itens: ["Gestão de equipe", "Manutenção preventiva"], faco: "Organizo a equipe, as visitas e as manutenções.", onde: [] },
-];
+export const SKILLS = [
+  { nome: "Telas", itens: ["TypeScript", "JavaScript", "React", "Vue.js", "HTML", "CSS", "UI e UX"] },
+  { nome: "Regras e integrações", itens: ["PHP", "Java", "APIs", "n8n", "Ferramentas de IA"] },
+  { nome: "Dados e servidor", itens: ["PostgreSQL", "MySQL", "Linux", "Administração de servidores", "Git"] },
+  { nome: "Equipamento", itens: ["Leitor facial", "Relógio de ponto", "Fechadura eletroímã", "Cancelas", "Câmeras", "Cabeamento estruturado"] },
+] as const;
 
 export const EMPRESAS: Logo[] = [
   LOGOS.technipfmc,
   LOGOS.vibra,
   LOGOS.obramax,
   { nome: "Tramontina", src: "/img/logos/tramontina.svg", largura: 160, altura: 24 },
-  { nome: "Tupperware", src: "/img/logos/tupperware.webp", largura: 488, altura: 91 },
+  { nome: "Tupperware", src: "/img/logos/tupperware.png", largura: 488, altura: 91 },
   { nome: "Norsk Hydro", src: "/img/logos/hydro.svg", largura: 160, altura: 160 },
-  { nome: "Princesa Supermercados", src: "/img/logos/princesa.webp", largura: 359, altura: 300 },
+  { nome: "Princesa Supermercados", src: "/img/logos/princesa.png", largura: 359, altura: 300 },
   { nome: "Terminal Rodoviário de Cargas, Duque de Caxias" },
 ];
 
 export const MARCAS: Logo[] = [
-  { nome: "Control iD", src: "/img/logos/controlid.webp", largura: 142, altura: 24, escuro: true },
-  { nome: "Telemática Sistemas Inteligentes", src: "/img/logos/telematica.webp", largura: 160, altura: 160, simbolo: true },
+  { nome: "Control iD", src: "/img/logos/controlid.png", largura: 142, altura: 24 },
+  { nome: "Telemática Sistemas Inteligentes", src: "/img/logos/telematica.png", largura: 160, altura: 160, simbolo: true },
   { nome: "Topdata", src: "/img/logos/topdata.svg", largura: 174, altura: 40 },
-  { nome: "ZKTeco", src: "/img/logos/zkteco.png", largura: 211, altura: 49, escuro: true },
+  { nome: "ZKTeco", src: "/img/logos/zkteco.png", largura: 211, altura: 49 },
   { nome: "CAME", src: "/img/logos/came.svg", largura: 138, altura: 36 },
 ];
 

@@ -8,30 +8,21 @@ function medidas(logo: Logo, area: number) {
   return { width: Math.round(altura * proporcao), height: Math.round(altura) };
 }
 
-/** Uma empresa ou marca. Sem logo oficial, vai o nome escrito. */
-export function Quadro({ logo }: { logo: Logo }) {
-  const comNome = !logo.src || logo.simbolo;
-  return (
-    <li className={cn("flex h-24 items-center justify-center gap-3 rounded-lg px-4 md:h-28", logo.escuro ? "bg-foreground" : "bg-white")}>
-      {logo.src && (
-        <img
-          src={logo.src}
-          {...medidas(logo, logo.simbolo ? 1900 : 4400)}
-          alt={logo.simbolo ? "" : logo.nome}
-          loading="lazy"
-          className={cn("object-contain", logo.simbolo ? "shrink-0" : "h-auto max-h-[80%] max-w-full")}
-        />
-      )}
-      {comNome && <span className={cn("leading-tight font-semibold text-balance max-md:text-[15px]", !logo.src && "text-center")}>{logo.nome}</span>}
-    </li>
-  );
+/** Logo direto na página, sem quadro. O arquivo não tem fundo. */
+export function Marca({ logo, area = 4200, className }: { logo: Logo; area?: number; className?: string }) {
+  return <img src={logo.src} {...medidas(logo, area)} alt={logo.nome} loading="lazy" className={cn("shrink-0 object-contain", className)} />;
 }
 
-/** Logo ao lado do nome do projeto. O nome já está escrito, então ela é só imagem. */
-export function Logotipo({ logo, className }: { logo: Logo; className?: string }) {
+/** Fileira de empresas ou marcas. Sem logo oficial, vai o nome escrito. */
+export function Marcas({ logos, area, className }: { logos: Logo[]; area?: number; className?: string }) {
   return (
-    <span className={cn("flex h-14 w-fit items-center rounded-lg bg-white px-3", className)}>
-      <img src={logo.src} {...medidas(logo, 2100)} alt="" loading="lazy" className="max-h-11 w-auto object-contain" />
-    </span>
+    <ul className={cn("flex flex-wrap items-center gap-x-12 gap-y-8", className)}>
+      {logos.map((logo) => (
+        <li key={logo.nome} className="flex items-center gap-3">
+          {logo.src && <Marca logo={logo.simbolo ? { ...logo, nome: "" } : logo} area={logo.simbolo ? 1900 : area} />}
+          {(!logo.src || logo.simbolo) && <span className="max-w-[13rem] leading-tight font-bold text-balance">{logo.nome}</span>}
+        </li>
+      ))}
+    </ul>
   );
 }
