@@ -1,29 +1,10 @@
-import "@fontsource-variable/hanken-grotesk/wght.css";
+import "@fontsource-variable/host-grotesk/wght.css";
 import "./index.css";
-import { MotionConfig } from "motion/react";
-import { StrictMode } from "react";
-import { createRoot } from "react-dom/client";
-import { Contato } from "@/components/contato";
-import { Impacto } from "@/components/impacto";
-import { Experiencia, Skills, Trabalho } from "@/components/percurso";
-import { Projetos } from "@/components/projetos";
-import { Cabecalho, Inicio } from "@/components/topo";
-import { Toaster } from "@/components/ui/sonner";
+import { createRoot, hydrateRoot } from "react-dom/client";
+import { Pagina } from "@/pagina";
 
-createRoot(document.getElementById("raiz")!).render(
-  <StrictMode>
-    <MotionConfig reducedMotion="user">
-      <Cabecalho />
-      <main>
-        <Inicio />
-        <Impacto />
-        <Trabalho />
-        <Projetos />
-        <Skills />
-        <Experiencia />
-      </main>
-      <Contato />
-      <Toaster position="top-center" />
-    </MotionConfig>
-  </StrictMode>,
-);
+const raiz = document.getElementById("raiz")!;
+
+// O build já entrega a página escrita no HTML; no `npm run dev` ela é montada aqui
+if (raiz.firstElementChild) hydrateRoot(raiz, <Pagina />);
+else createRoot(raiz).render(<Pagina />);

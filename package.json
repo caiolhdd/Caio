@@ -4,14 +4,14 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc --noEmit && vite build",
+    "build": "tsc --noEmit && vite build && vite build --ssr src/entrada-servidor.tsx --outDir dist-servidor && node scripts/pre-renderizar.mjs",
     "preview": "vite preview"
   },
   "dependencies": {
-    "@fontsource-variable/hanken-grotesk": "^6.0.0",
+    "@fontsource-variable/host-grotesk": "^6.0.0",
     "class-variance-authority": "^0.7.1",
-    "cmdk": "^1.1.1",
     "cn": "^0.5.2",
+    "lenis": "^1.3.32",
     "lucide-react": "^1.96.0",
     "motion": "^15.0.3",
     "radix-ui": "^1.10.0",

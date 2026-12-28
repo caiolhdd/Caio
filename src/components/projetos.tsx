@@ -1,214 +1,183 @@
-import { ArrowRight, ArrowUpRight, Check } from "lucide-react";
-import { useEffect, useState, type ReactNode } from "react";
-import { Logotipo } from "@/components/logo";
-import { CONTORNO, NOME } from "@/components/segmentos";
-import { Resolvido } from "@/components/solucao";
-import { Surgir } from "@/components/surgir";
-import { Telas } from "@/components/telas";
+import { cn } from "cn";
+import { ArrowUpRight, Check } from "lucide-react";
+import * as m from "motion/react-m";
+import type { ReactNode } from "react";
+import { Marca } from "@/components/logo";
 import { Button } from "@/components/ui/button";
-import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
-import { CAMPO, SOFTWARE, type Projeto } from "@/content/site";
+import { CAMPO, SOFTWARE, type Foto, type Projeto } from "@/content/site";
 
-function Papel({ projeto: p }: { projeto: Projeto }) {
-  if (!p.papel && !p.tecnologias) return null;
+const sistema = (id: string) => SOFTWARE.find((p) => p.id === id)!;
+const obra = (id: string) => CAMPO.find((p) => p.id === id)!;
+
+/** Sistema não tem foto de obra: entra um desenho do que ele resolve, dito como ilustração. */
+const ILUSTRACAO = {
+  inugg: { src: "/img/cenas/ponto/g21.webp", alt: "Ilustração: no computador, o cartão de ponto da semana aparece preenchido, com as horas prontas para a folha", corte: "object-right" },
+  financeiro: { src: "/img/projetos/financeiro.webp", alt: "Ilustração: no computador, boletos, baixas e cobranças aparecem conferidos, com o mês fechado" },
+  estoque: { src: "/img/projetos/estoque.webp", alt: "Ilustração: ao lado das prateleiras, um funcionário leva uma caixa e a saída fica registrada" },
+  ingressoswap: { src: "/img/projetos/ingresso.webp", alt: "Ilustração: na entrada de um show, uma pessoa entrega o ingresso para outra" },
+  obramax: { src: "/img/cenas/sensores/g21.webp", alt: "Ilustração: um técnico passa o fio do laço indutivo no piso, ao lado da cancela", corte: "object-[80%_50%]" },
+} satisfies Record<string, Foto & { corte?: string }>;
+
+/** Quantos itens da conferência aparecem na página; o resto fica na ficha. */
+const TESTES: Record<string, [de: number, ate: number]> = { technipfmc: [5, 9], obramax: [3, 6], vibra: [0, 3] };
+
+function Fotos({ projeto: p }: { projeto: Projeto }) {
+  const fotos = p.fotos!;
   return (
-    <dl className="mt-5 grid gap-4 leading-normal">
-      {p.papel && (
-        <div>
-          <dt className="font-bold">Meu papel</dt>
-          <dd className="text-muted-foreground">{p.papel}</dd>
-        </div>
-      )}
-      {p.tecnologias && (
-        <div>
-          <dt className="font-bold">Feito com</dt>
-          <dd className="text-muted-foreground">{new Intl.ListFormat("pt-BR").format(p.tecnologias)}</dd>
-        </div>
-      )}
-    </dl>
+    <a href={`#${p.id}`} aria-label={`Abrir a ficha da instalação: ${p.nome}`} className={cn("group grid gap-3 md:gap-4", fotos.length === 3 ? "grid-cols-[1.35fr_1fr]" : "grid-cols-2")}>
+      {fotos.map((f, i) => (
+        <span key={f.src} className={cn("overflow-hidden rounded-2xl", fotos.length === 3 ? (i === 0 ? "row-span-2" : "aspect-[4/5]") : "aspect-[3/4]")}>
+          <img src={f.src} alt={f.alt} loading="lazy" className="size-full object-cover transition-transform duration-500 group-hover:scale-[1.04] motion-reduce:transition-none" />
+        </span>
+      ))}
+    </a>
   );
 }
 
-function Painel({ projeto: p, children }: { projeto: Projeto; children: ReactNode }) {
+function Ilustracao({ foto }: { foto: Foto & { corte?: string } }) {
+  return <img src={foto.src} alt={foto.alt} loading="lazy" className={cn("aspect-[6/5] h-auto w-full rounded-2xl object-cover", foto.corte)} />;
+}
+
+/** Um projeto inteiro na página: o problema, o trabalho e o resultado, ao lado do que foi instalado. */
+function Caso({ ancora, projeto: p, midia, textos, virado, children }: { ancora?: string; projeto: Projeto; midia: ReactNode; textos?: Projeto["solucoes"][number]; virado?: boolean; children?: ReactNode }) {
+  const s = textos ?? p.solucoes[0]!;
   return (
-    <article id={p.id} className="overflow-hidden rounded-xl bg-card">
-      <div className="grid lg:grid-cols-[minmax(0,390px)_minmax(0,1fr)]">
-        <div className="p-5 md:p-9">
-          {p.logo && <Logotipo logo={p.logo} className="mb-4" />}
-          <h3 className={NOME}>{p.nome}</h3>
-          <p className="mt-1 leading-snug text-muted-foreground">{p.tipo}</p>
-          <Papel projeto={p} />
-          {p.link && (
-            <Button asChild variant="outline" className={`${CONTORNO} mt-6 max-sm:w-full`}>
-              <a href={p.link.href} target="_blank" rel="noopener">
-                {p.link.texto} <ArrowUpRight />
-              </a>
-            </Button>
-          )}
-          {p.lista && (
-            <Button asChild variant="outline" className={`${CONTORNO} mt-6 max-sm:w-full`}>
-              <a href={`#${p.id}`}>Ver equipamentos e testes</a>
-            </Button>
-          )}
-        </div>
+    <article id={ancora} className="grid scroll-mt-16 grid-cols-[minmax(0,1fr)] gap-x-16 gap-y-8 border-t border-grafite/20 py-12 md:py-20 lg:grid-cols-2">
+      <div className={cn("surgir self-start lg:sticky lg:top-28", virado && "lg:order-2")}>{midia}</div>
+      <div className="self-center">
+        {p.logo && <Marca logo={{ ...p.logo, nome: "" }} area={5200} className="mb-6" />}
+        <h3 className="text-[clamp(1.9rem,3.4vw,3rem)] leading-[1.02] font-[650] tracking-[-0.04em]">{p.nome}</h3>
+        <p className="mt-2 text-lg leading-snug">{p.tipo}</p>
+        <dl className="mt-7 grid gap-5 text-lg leading-snug">
+          {(
+            [
+              ["O problema", s.problema],
+              ["O que eu fiz", s.fiz],
+              ["Como ficou", s.resultado],
+            ] as const
+          ).map(([titulo, texto]) => (
+            <div key={titulo}>
+              <dt className="font-semibold">{titulo}</dt>
+              <dd className="mt-1 max-w-[38rem] text-pretty">{texto}</dd>
+            </div>
+          ))}
+        </dl>
         {children}
       </div>
-      {p.id === "inugg" && (
-        <div className="border-t p-5 md:p-9">
-          <h4 className="mb-5 text-xl font-bold tracking-tight">Problemas que eu resolvi no INUGG</h4>
-          <ul className="grid gap-9 @container md:gap-5">
-            {p.solucoes.map((x) => (
-              <li key={x.problema}>
-                <Resolvido solucao={x} />
-              </li>
-            ))}
-          </ul>
-        </div>
-      )}
     </article>
   );
 }
 
-function Lado({ projeto: p }: { projeto: Projeto }) {
-  return (
-    <div className="border-t p-5 md:p-9 lg:border-t-0 lg:border-l">
-      <Resolvido solucao={p.solucoes[0]!} />
-    </div>
-  );
-}
-
-function Cartao({ projeto: p }: { projeto: Projeto }) {
-  const capa = p.fotos?.[0];
-  return (
-    <article id={p.id} className="group relative flex h-full flex-col overflow-hidden rounded-xl bg-card transition-shadow duration-300 focus-within:shadow-lg hover:shadow-lg">
-      {capa && (
-        <div className="aspect-[16/10] overflow-hidden">
-          <img src={capa.src} alt={capa.alt} loading="lazy" className="size-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]" />
-        </div>
-      )}
-      <div className="flex flex-1 flex-col p-5 lg:p-7">
-        {p.logo && <Logotipo logo={p.logo} className="mb-4" />}
-        <h3 className="text-2xl leading-tight font-bold tracking-tight">{p.nome}</h3>
-        <p className="mt-1 leading-snug text-muted-foreground">{p.tipo}</p>
-        <dl className="mt-4 mb-4 grid gap-3 leading-snug">
-          <div>
-            <dt className="font-bold">Problema</dt>
-            <dd>{p.solucoes[0]!.problema}</dd>
-          </div>
-          <div>
-            <dt className="font-bold">Resultado</dt>
-            <dd>{p.solucoes[0]!.resultado}</dd>
-          </div>
-        </dl>
-        {/* O link cobre o cartão inteiro */}
-        <a href={`#${p.id}`} className="mt-auto inline-flex min-h-11 items-center gap-2 self-start font-bold text-azul after:absolute after:inset-0">
-          Ver como resolvi <span className="sr-only">{p.nome}</span> <ArrowRight className="size-4.5 transition-transform group-hover:translate-x-1" aria-hidden="true" />
-        </a>
-      </div>
-    </article>
-  );
-}
-
-function Detalhe({ projeto: p }: { projeto: Projeto }) {
+function Conferencia({ projeto: p }: { projeto: Projeto }) {
+  const corte = TESTES[p.id];
   return (
     <>
-      <DialogHeader className="pr-10 text-left">
-        {p.logo && <Logotipo logo={p.logo} className="mb-2 self-start" />}
-        <DialogTitle className={NOME}>{p.nome}</DialogTitle>
-        <DialogDescription className="text-[17px]">{p.tipo}</DialogDescription>
-      </DialogHeader>
-      <Resolvido solucao={p.solucoes[0]!} />
-      {p.fotos && (
-        <div className={`grid gap-2 md:gap-3 ${p.fotos.length === 3 ? "grid-cols-3" : "grid-cols-2"}`}>
-          {p.fotos.map((f) => (
-            <img key={f.src} src={f.src} alt={f.alt} className={`w-full rounded-lg object-cover ${p.fotos!.length === 3 ? "aspect-[3/4]" : "aspect-square"}`} />
-          ))}
-        </div>
-      )}
-      {p.blocos?.map((b) => (
-        <div key={b.titulo}>
-          <h4 className="font-bold">{b.titulo}</h4>
-          <p className="mt-1 text-muted-foreground">{b.texto}</p>
-        </div>
-      ))}
-      {p.lista && (
-        <div>
-          <h4 className="mb-2 font-bold">{p.lista.titulo}</h4>
-          <ul>
-            {p.lista.itens.map((c) => (
-              <li key={c} className="flex gap-3 border-t py-2.5 leading-snug">
-                <Check className="mt-0.5 size-5 shrink-0 text-azul" aria-hidden="true" />
-                {c}
+      {p.lista && corte && (
+        <div className="mt-8">
+          <h4 className="text-lg font-semibold">Conferido antes de entregar</h4>
+          <ul className="mt-3">
+            {p.lista.itens.slice(...corte).map((t) => (
+              <li key={t} className="flex gap-3 border-t border-grafite/20 py-3 leading-snug">
+                <Check className="size-6 shrink-0 text-[#0b8a4c]" strokeWidth={3} aria-hidden="true" />
+                {t}
               </li>
             ))}
           </ul>
         </div>
       )}
+      <Button asChild variant="secondary" className="mt-7 h-12 px-5 text-base">
+        <a href={`#${p.id}`}>Ver a ficha da instalação</a>
+      </Button>
     </>
   );
 }
 
-/** O projeto aberto fica no endereço (#technipfmc): dá para mandar o link, e o voltar fecha. */
-function useProjetoDoEndereco() {
-  const ler = () => CAMPO.find((p) => `#${p.id}` === location.hash);
-  const [projeto, setProjeto] = useState(ler);
-  useEffect(() => {
-    const mudou = () => setProjeto(ler());
-    window.addEventListener("hashchange", mudou);
-    window.addEventListener("popstate", mudou);
-    return () => {
-      window.removeEventListener("hashchange", mudou);
-      window.removeEventListener("popstate", mudou);
-    };
-  }, []);
-  const fechar = () => {
-    history.replaceState(null, "", location.pathname + location.search);
-    setProjeto(undefined);
-  };
-  return [projeto, fechar] as const;
+/** O antes riscado e o depois em destaque. */
+function DiasEmHoras() {
+  return (
+    <p className="mt-8 flex flex-wrap items-baseline gap-x-6 gap-y-1 leading-none font-[650] tracking-[-0.045em]">
+      <span className="relative text-[clamp(1.5rem,2.2vw,2rem)] text-[#5d6b71]">
+        3 a 4 dias
+        <m.span
+          aria-hidden="true"
+          className="absolute inset-x-0 top-[54%] h-[0.08em] origin-left bg-[#d92d20]"
+          initial={{ scaleX: 0 }}
+          whileInView={{ scaleX: 1 }}
+          viewport={{ amount: 1 }}
+          transition={{ duration: 0.5, ease: "easeOut" }}
+        />
+      </span>
+      <m.span
+        className="origin-left text-[clamp(3.4rem,6vw,5.4rem)] text-[#0b8a4c]"
+        initial={{ scale: 0.4 }}
+        whileInView={{ scale: 1 }}
+        viewport={{ amount: 0.6 }}
+        transition={{ type: "spring", stiffness: 130, damping: 15, delay: 0.35 }}
+      >
+        3 horas
+      </m.span>
+    </p>
+  );
 }
 
-export function Projetos() {
-  const [aberto, fechar] = useProjetoDoEndereco();
+function LinkDoProjeto({ href, children }: { href: string; children: string }) {
   return (
-    <section id="projetos" className="faixa secao">
-      <h2 className="titulo">Projetos</h2>
-      <div className="mt-7 grid grid-cols-[minmax(0,1fr)] gap-5">
-        {SOFTWARE.map((p) => (
-          <Surgir key={p.id}>
-            <Painel projeto={p}>
-              {p.id === "inugg" ? <Telas /> : <Lado projeto={p} />}
-            </Painel>
-          </Surgir>
-        ))}
-      </div>
-      <h2 className="titulo mt-[clamp(52px,6vw,76px)]">Projetos em campo</h2>
-      <p className="mt-3 max-w-[660px] text-lg leading-snug text-muted-foreground">Liderei a instalação de CFTV e cancelas pela Inumerável Soluções. Hoje programo sabendo como o equipamento funciona.</p>
-      <div className="mt-7 grid gap-5 md:grid-cols-3">
-        {CAMPO.filter((p) => p.fotos).map((p, i) => (
-          <Surgir key={p.id} atraso={i * 0.08} className="h-full">
-            <Cartao projeto={p} />
-          </Surgir>
-        ))}
-      </div>
-      {CAMPO.filter((p) => !p.fotos).map((p) => (
-        <Surgir key={p.id} className="mt-5">
-          <Painel projeto={p}>
-            <Lado projeto={p} />
-          </Painel>
-        </Surgir>
-      ))}
-      <Dialog open={!!aberto} onOpenChange={(a) => !a && fechar()}>
-        <DialogContent className="max-h-[92svh] gap-7 overflow-y-auto rounded-xl bg-card p-5 max-sm:max-w-[calc(100%-1rem)] sm:max-w-4xl md:p-9" onCloseAutoFocus={(e) => e.preventDefault()}
-          onOpenAutoFocus={(e) => {
-            // O foco vai para a janela, não para o primeiro link
-            e.preventDefault();
-            (e.currentTarget as HTMLElement).focus();
-          }}
-        >
-          {aberto && <Detalhe key={aberto.id} projeto={aberto} />}
-        </DialogContent>
-      </Dialog>
+    <Button asChild variant="secondary" className="mt-7 h-12 px-5 text-base has-[>svg]:px-5">
+      <a href={href} target="_blank" rel="noopener">
+        {children} <ArrowUpRight />
+      </a>
+    </Button>
+  );
+}
+
+const Papel = ({ children }: { children: string }) => <p className="mt-5 max-w-[38rem] text-lg leading-snug text-pretty">{children}</p>;
+
+export function Projetos() {
+  const inugg = sistema("inugg");
+  const ingressoswap = sistema("ingressoswap");
+  return (
+    <section id="projetos" className="faixa pt-[clamp(64px,8vw,120px)]">
+      <h2 className="text-[clamp(2.6rem,7vw,6.4rem)] leading-[0.95] font-[650] tracking-[-0.05em] text-balance">Sistemas que eu entreguei</h2>
+      <p className="mt-5 mb-12 max-w-[38rem] text-xl leading-snug text-pretty md:mb-16">Do problema da empresa até o sistema em uso todo dia.</p>
+      <Caso
+        projeto={inugg}
+        midia={<Ilustracao foto={ILUSTRACAO.inugg} />}
+        textos={{
+          problema: inugg.solucoes[1]!.problema,
+          fiz: "Desenvolvi a apuração da jornada, os portais do funcionário e do gestor, a avaliação da NR-1 e o canal de denúncias. Integrei tudo à API da Secullum, de onde vêm as batidas.",
+          resultado: `${inugg.solucoes[0]!.resultado} ${inugg.solucoes[1]!.resultado}`,
+        }}
+      >
+        <Papel>{inugg.papel!}</Papel>
+        <LinkDoProjeto href={inugg.link!.href}>Conhecer o INUGG</LinkDoProjeto>
+      </Caso>
+      <Caso ancora="financeiro" projeto={sistema("financeiro")} virado midia={<Ilustracao foto={ILUSTRACAO.financeiro} />}>
+        <DiasEmHoras />
+      </Caso>
+      <Caso projeto={sistema("estoque")} midia={<Ilustracao foto={ILUSTRACAO.estoque} />} />
+      <Caso projeto={ingressoswap} virado midia={<Ilustracao foto={ILUSTRACAO.ingressoswap} />}>
+        <Papel>{ingressoswap.papel!}</Papel>
+        <LinkDoProjeto href={ingressoswap.link!.href}>{ingressoswap.link!.texto}</LinkDoProjeto>
+      </Caso>
+    </section>
+  );
+}
+
+/** As instalações feitas, com foto e o que foi conferido. */
+export function Instalacoes() {
+  return (
+    <section aria-labelledby="instalacoes" className="faixa pt-[clamp(64px,8vw,120px)]">
+      <h2 id="instalacoes" className="titulo mb-12 md:mb-16">
+        Instalações que eu entreguei
+      </h2>
+      {["technipfmc", "vibra", "obramax", "cftv"].map((id, i) => {
+        const p = obra(id);
+        return (
+          <Caso key={id} projeto={p} virado={i % 2 === 1} midia={p.fotos ? <Fotos projeto={p} /> : <Ilustracao foto={ILUSTRACAO.obramax} />}>
+            <Conferencia projeto={p} />
+          </Caso>
+        );
+      })}
     </section>
   );
 }
