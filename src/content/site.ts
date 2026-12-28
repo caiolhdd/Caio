@@ -186,11 +186,11 @@ export const CAMPO: Projeto[] = [
     id: "obramax",
     nome: "Obramax",
     logo: LOGOS.obramax,
-    tipo: "Cancelas GARD GT4 da CAME",
+    tipo: "Cancelas GT4 da CAME",
     solucoes: [
       { problema: "A cancela precisa liberar a passagem e não pode fechar sobre um veículo.", fiz: "Instalei as cancelas, liguei o detector de laço e configurei o tempo de fechamento.", resultado: "Abre por botoeira ou controle remoto e percebe o veículo parado. Testei tudo com o cliente." },
     ],
-    blocos: [{ titulo: "Equipamentos instalados", texto: "Cancelas GARD GT4, botoeiras, totem e controle remoto." }],
+    blocos: [{ titulo: "Equipamentos instalados", texto: "Cancelas GT4, botoeiras, totem e controle remoto." }],
     lista: {
       titulo: CONFERIDO,
       itens: [
