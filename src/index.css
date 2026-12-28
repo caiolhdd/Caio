@@ -3,29 +3,29 @@
 
 :root {
   color-scheme: light;
-  --radius: 0.25rem;
-  --background: #f1f2ef;
-  --foreground: #17181a;
-  --card: #f1f2ef;
-  --card-foreground: #17181a;
-  --popover: #f1f2ef;
-  --popover-foreground: #17181a;
-  --primary: #17181a;
+  --radius: 0.625rem;
+  --background: #ffffff;
+  --foreground: #10181b;
+  --card: #ffffff;
+  --card-foreground: #10181b;
+  --popover: #ffffff;
+  --popover-foreground: #10181b;
+  --primary: #10181b;
   --primary-foreground: #ffffff;
-  --secondary: #dfe1dc;
-  --secondary-foreground: #17181a;
-  --muted: #dfe1dc;
-  --muted-foreground: #50545a;
-  --accent: #dfe1dc;
-  --accent-foreground: #17181a;
+  --secondary: #e6ecee;
+  --secondary-foreground: #10181b;
+  --muted: #e6ecee;
+  --muted-foreground: #4c5a60;
+  --accent: #e6ecee;
+  --accent-foreground: #10181b;
   --destructive: #c8201d;
-  --border: #c4c7c1;
-  --input: #c4c7c1;
-  --ring: #17181a;
+  --border: #cfd8db;
+  --input: #cfd8db;
+  --ring: #10181b;
 }
 
 @theme inline {
-  --font-sans: "Overpass Variable", "Segoe UI", sans-serif;
+  --font-sans: "Host Grotesk Variable", "Segoe UI", sans-serif;
   --radius-sm: calc(var(--radius) - 1px);
   --radius-md: var(--radius);
   --radius-lg: calc(var(--radius) + 2px);
@@ -49,12 +49,10 @@
   --color-input: var(--input);
   --color-ring: var(--ring);
 
-  /* As cores da entrada de veículos: placa, asfalto, concreto, faixa e led da cancela. */
-  --color-placa: #ffc914;
-  --color-asfalto: #17181a;
-  --color-concreto: #dfe1dc;
-  --color-faixa: #d8231f;
-  --color-livre: #1fdc7c;
+  /* As cores da portaria: céu, grafite do equipamento e led de liberado. */
+  --color-ceu: #dde5e7;
+  --color-grafite: #10181b;
+  --color-led: #16d67a;
 }
 
 @layer base {
@@ -63,18 +61,18 @@
   }
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: 88px;
+    scroll-padding-top: 64px;
   }
   body {
-    @apply bg-background text-foreground font-sans text-[18px] leading-relaxed;
+    @apply bg-background text-foreground font-sans text-[18px] leading-normal;
   }
   :focus-visible {
     outline: 3px solid currentColor;
     outline-offset: 3px;
   }
   ::selection {
-    background: var(--color-asfalto);
-    color: var(--color-placa);
+    background: var(--color-led);
+    color: var(--color-grafite);
   }
 }
 
@@ -87,39 +85,29 @@
 }
 
 @utility titulo {
-  font-size: clamp(2.3rem, 5vw, 4rem);
-  line-height: 1;
-  font-weight: 800;
-  letter-spacing: -0.035em;
+  font-size: clamp(2.3rem, 4.6vw, 4.1rem);
+  line-height: 1.02;
+  font-weight: 650;
+  letter-spacing: -0.04em;
   text-wrap: balance;
 }
 
 @utility subtitulo {
-  font-size: clamp(1.5rem, 2.2vw, 1.9rem);
-  line-height: 1.12;
-  font-weight: 800;
-  letter-spacing: -0.02em;
+  font-size: clamp(1.35rem, 1.9vw, 1.65rem);
+  line-height: 1.15;
+  font-weight: 650;
+  letter-spacing: -0.022em;
+  text-wrap: balance;
 }
 
 @utility elo {
-  font-weight: 700;
+  font-weight: 600;
   text-decoration: underline;
-  text-decoration-thickness: 2px;
+  text-decoration-thickness: 1px;
   text-underline-offset: 5px;
   &:hover {
-    text-decoration-thickness: 4px;
+    text-decoration-thickness: 2px;
   }
-}
-
-/* Haste da cancela: faixas refletivas e a linha de led no meio. */
-@utility haste {
-  background-image: repeating-linear-gradient(115deg, #fff 0 46px, var(--color-faixa) 46px 92px);
-}
-
-@utility leds {
-  background-image: radial-gradient(circle, currentColor 0 2.5px, transparent 3px);
-  background-size: 18px 100%;
-  background-position: center;
 }
 
 /* Entra ao rolar, só com CSS. Sem suporte ou com "reduzir movimento", já nasce no lugar. */

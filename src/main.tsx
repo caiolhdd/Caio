@@ -1,4 +1,4 @@
-import "@fontsource-variable/overpass/wght.css";
+import "@fontsource-variable/host-grotesk/wght.css";
 import "./index.css";
 import { createRoot, hydrateRoot } from "react-dom/client";
 import { Pagina } from "@/pagina";

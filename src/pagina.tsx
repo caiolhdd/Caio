@@ -1,10 +1,12 @@
 import { domAnimation, LazyMotion, MotionConfig } from "motion/react";
 import { StrictMode } from "react";
-import { Campo } from "@/components/campo";
-import { Contato } from "@/components/contato";
-import { Sistemas } from "@/components/sistemas";
-import { Cabecalho, Inicio } from "@/components/topo";
-import { Trajetoria } from "@/components/trajetoria";
+import { Cabecalho } from "@/components/cabecalho";
+import { Entrega } from "@/components/entrega";
+import { Obras } from "@/components/obras";
+import { Orcamento } from "@/components/orcamento";
+import { Servicos } from "@/components/portaria";
+import { Quem } from "@/components/quem";
+import { Empresas, Sistemas } from "@/components/sistemas";
 import { Toaster } from "@/components/ui/sonner";
 
 export function Pagina() {
@@ -14,12 +16,14 @@ export function Pagina() {
         <MotionConfig reducedMotion="user">
           <Cabecalho />
           <main>
-            <Inicio />
+            <Servicos />
+            <Empresas />
             <Sistemas />
-            <Campo />
-            <Trajetoria />
+            <Entrega />
+            <Quem />
           </main>
-          <Contato />
+          <Orcamento />
+          <Obras />
           <Toaster position="top-center" />
         </MotionConfig>
       </LazyMotion>
