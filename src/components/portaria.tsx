@@ -56,7 +56,7 @@ function Parada({ servico: s, acao, pronta, acionar }: { servico: Servico; acao:
 export function Servicos() {
   const { palco, canvas, pronta, pelaCamera, acionar } = usePortaria(POSTOS);
   return (
-    <div ref={palco} className="relative grid bg-ceu pt-16 *:[grid-area:1/1]">
+    <div ref={palco} className="relative grid grid-cols-[minmax(0,1fr)] bg-ceu pt-16 *:[grid-area:1/1]">
       <div className="sticky top-16 h-[calc(100svh-4rem)] self-start overflow-hidden" aria-hidden="true">
         <picture>
           <source media="(max-width: 899px)" srcSet="/img/portaria-celular.webp" />

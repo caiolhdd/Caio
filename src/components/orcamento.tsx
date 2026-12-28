@@ -22,9 +22,9 @@ export function Orcamento() {
   const [pedido, setPedido] = useState<Pedido>({ servicos: [], cidade: "", detalhe: "" });
   const alternar = (s: string) => setPedido((p) => ({ ...p, servicos: p.servicos.includes(s) ? p.servicos.filter((x) => x !== s) : [...p.servicos, s] }));
   return (
-    <footer id="orcamento" className="faixa secao grid gap-x-16 gap-y-10 bg-grafite text-white lg:grid-cols-[1fr_1.1fr]">
+    <footer id="orcamento" className="faixa secao grid grid-cols-[minmax(0,1fr)] gap-x-16 gap-y-10 bg-grafite text-white lg:grid-cols-[1fr_1.1fr]">
       <div>
-        <h2 className="text-[clamp(2.8rem,6.4vw,6rem)] leading-[0.95] font-[650] tracking-[-0.05em] text-balance">Peça seu orçamento</h2>
+        <h2 className="text-[clamp(2.4rem,6.4vw,6rem)] leading-[0.95] font-[650] tracking-[-0.05em] text-balance">Peça seu orçamento</h2>
         <p className="mt-5 max-w-[30rem] text-xl leading-snug text-pretty">Marque o que você precisa. A mensagem chega pronta no meu WhatsApp, e a conversa começa por ali.</p>
         <div className="mt-8 grid justify-items-start">
           <a href={zap(CONTATO.mensagem)} target="_blank" rel="noopener" className="elo inline-flex min-h-11 items-center">

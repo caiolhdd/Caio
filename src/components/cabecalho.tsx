@@ -13,7 +13,7 @@ const SECOES = [
 export function Cabecalho() {
   const [aberto, setAberto] = useState(false);
   return (
-    <header className="faixa fixed inset-x-0 top-0 z-40 flex h-16 items-center justify-between gap-3 border-b border-grafite/10 bg-white">
+    <header className="faixa fixed inset-x-0 top-0 z-40 flex h-16 items-center justify-between gap-3 border-b max-[374px]:gap-1 border-grafite/10 bg-white">
       <a href="#inicio" className="flex min-h-11 items-center text-xl whitespace-nowrap max-[374px]:text-lg font-bold tracking-[-0.03em]">
         Caio Gomes
       </a>
@@ -25,7 +25,7 @@ export function Cabecalho() {
             </a>
           ))}
         </nav>
-        <Button asChild className="h-11 px-5 text-base max-sm:px-4 max-[374px]:px-3">
+        <Button asChild className="h-11 px-5 text-base max-sm:px-4 max-[374px]:px-2.5 max-[374px]:text-sm">
           <a href="#orcamento">Pedir orçamento</a>
         </Button>
         <Dialog open={aberto} onOpenChange={setAberto}>
