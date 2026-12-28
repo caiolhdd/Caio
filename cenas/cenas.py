@@ -289,4 +289,131 @@ def integracao():
     return instante, {"integracao": (0.1, -0.91, 1.07)}
 
 
-CENAS = {"geral": geral, "ponto": ponto, "integracao": integracao, "acesso": acesso, "camera": camera_do_teto, "pela-camera": pela_camera, "cancela": cancela, "sensores": sensores}
+
+# ---------------------------------------------------------------- ilustrações dos projetos, só com t = 1
+
+
+def visto(onde, k, m):
+    """O sinal de conferido, de frente para -y."""
+    return [caixa(m, (0.022 * k, 0.001, 0.006 * k), (onde[0] - 0.017 * k, onde[1], onde[2] + 0.003 * k), 0, (0, math.radians(45), 0)), caixa(m, (0.046 * k, 0.001, 0.006 * k), (onde[0] + 0.008 * k, onde[1], onde[2] + 0.011 * k), 0, (0, math.radians(-52), 0))]
+
+
+def financeiro():
+    dentro()
+    tampo = mat("tampo", (0.62, 0.42, 0.24), 0.5)
+    caixa(tampo, (2.2, 0.8, 0.045), (0.05, -0.46, 0.74), 0.008)
+    for x in (-0.95, 1.05):
+        caixa(grafite, (0.05, 0.7, 0.72), (x, -0.46, 0.36), 0.004)
+    # O monitor, com a lista do mês já conferida
+    mx, mz = 0.2, 1.2
+    caixa(preto, (0.98, 0.04, 0.62), (mx, -0.3, mz), 0.012)
+    caixa(grafite, (0.09, 0.04, 0.2), (mx, -0.27, 0.85), 0.004)
+    caixa(grafite, (0.34, 0.2, 0.015), (mx, -0.3, 0.77), 0.006)
+    caixa(mat("tela do monitor", (0.9, 0.94, 0.95), 0.4, luz=1.4), (0.94, 0.002, 0.58), (mx, -0.3215, mz), 0)
+    faixa = mat("faixa verde", (0.012, 0.35, 0.14), 0.4, luz=1.6)
+    claro, escuro = mat("letra clara", BRANCO, 0.4, luz=3), mat("letra azul", (0.02, 0.09, 0.36), 0.4, luz=1)
+    caixa(faixa, (0.94, 0.001, 0.13), (mx, -0.3235, mz + 0.225), 0)
+    texto("Mês fechado", (mx - 0.4, -0.3245, mz + 0.225), 0.075, claro).data.align_x = "LEFT"
+    for i, nome in enumerate(("Boletos", "Baixas", "Cobranças")):
+        z = mz + 0.09 - i * 0.135
+        o = texto(nome, (mx - 0.4, -0.3235, z), 0.062, escuro)
+        o.data.align_x, o.data.offset = "LEFT", 0.0015
+        caixa(faixa, (0.1, 0.001, 0.085), (mx + 0.36, -0.3235, z), 0)
+        visto((mx + 0.36, -0.3245, z - 0.004), 1.15, claro)
+        if i:
+            caixa(mat("linha", (0.45, 0.52, 0.54), 0.4, luz=1), (0.84, 0.001, 0.003), (mx, -0.3235, z + 0.067), 0)
+    caixa(cinza, (0.42, 0.14, 0.018), (0.02, -0.6, 0.772), 0.005)
+    caixa(branco, (0.06, 0.1, 0.03), (0.38, -0.62, 0.778), 0.012)
+    cilindro(amarelo, 0.04, 0.095, (0.88, -0.5, 0.81))
+    for i in range(5):  # a pilha de papel que sobrou
+        caixa(branco, (0.21, 0.297, 0.006), (-0.62, -0.42, 0.766 + i * 0.007), 0, (0, 0, 0.05 * math.sin(i * 2)))
+    # Três horas no relógio
+    cilindro(preto, 0.17, 0.03, (-0.78, -0.02, 1.9), (math.pi / 2, 0, 0))
+    cilindro(branco, 0.15, 0.034, (-0.78, -0.022, 1.9), (math.pi / 2, 0, 0))
+    caixa(preto, (0.014, 0.004, 0.115), (-0.78, -0.042, 1.95), 0)
+    caixa(preto, (0.08, 0.004, 0.016), (-0.745, -0.042, 1.9), 0)
+    # Sentada: as pernas ficam atrás da cadeira e da mesa
+    p = Pessoa("business-female-03", (-0.12, -1.02, -0.42), FILA)
+    p.vira("Spine1", (1, 0, 0), 5)
+    p.vira("Head", (1, 0, 0), 4)
+    p.leva("R", (0.3, -0.72, 0.83), (-0.5, -0.3, -1))
+    p.leva("L", (-0.12, -0.72, 0.83), (0.5, -0.3, -1))
+    caixa(grafite, (0.46, 0.05, 0.5), (-0.12, -1.24, 0.8), 0.04)
+    camera((0.95, -2.75, 1.62), (0.08, -0.45, 1.16), 40)
+    return lambda t: None, {}
+
+
+def estoque():
+    dentro()
+    x0, x1, fundo = -1.6, 1.0, -0.28
+    for x in (x0, -0.3, x1):
+        for y in (-0.03, -0.53):
+            caixa(grafite, (0.05, 0.04, 2.5), (x, y, 1.25), 0.003)
+    tabua = mat("prateleira", (0.7, 0.36, 0.03), 0.5)
+    papelao = [mat("papelão", c, 0.7) for c in ((0.52, 0.31, 0.15), (0.6, 0.38, 0.2), (0.44, 0.25, 0.12))]
+    bandejas = [mat("bandeja", c, 0.45) for c in ((0.02, 0.16, 0.5), (0.75, 0.42, 0.02), (0.03, 0.36, 0.22))]
+    for n, z in enumerate((0.25, 0.86, 1.47, 2.08)):
+        caixa(tabua, (x1 - x0 + 0.05, 0.54, 0.06), ((x0 + x1) / 2, fundo, z), 0.004)
+        x, i = x0 + 0.06, 0
+        while x < x1 - 0.2:
+            larg, alt = 0.24 + 0.1 * ((i * 7 + n * 3) % 3) / 2, 0.24 + 0.09 * ((i * 5 + n) % 4) / 3
+            meio = x + larg / 2
+            vaga = n == 2 and -0.9 < meio < -0.4  # de onde a caixa saiu
+            if abs(meio + 0.3) > larg / 2 + 0.03 and meio + larg / 2 < x1 - 0.03 and not vaga:
+                de_bandeja = n in (1, 3) and i % 2 == 0
+                m = bandejas[(i + n) % 3] if de_bandeja else papelao[(i + n) % 3]
+                caixa(m, (larg - 0.02, 0.42, alt * (0.6 if de_bandeja else 1)), (meio, fundo - 0.03, z + 0.03 + alt * (0.3 if de_bandeja else 0.5)), 0.008)
+                caixa(branco, (0.09, 0.002, 0.05), (meio, fundo - 0.242, z + 0.03 + alt * 0.3), 0)
+            x, i = x + larg + 0.015, i + 1
+    saida = Leitor(x1 + 0.34, 0, 1.5, "", "Saída registrada", 1.7)
+    saida.estado(True)
+    p = Pessoa("male-adult-13", (-0.1, -1.0, 0), math.pi / 2 + 0.2)
+    p.vira("Head", (1, 0, 0), 14)
+    # A caixa que sai, segura pelos dois lados
+    frente, lado = p._direcao((0, 1, 0)), p._direcao((1, 0, 0))
+    meio = Vector((-0.1, -1.0, 1.16)) + frente * 0.42
+    caixa(papelao[1], (0.36, 0.28, 0.24), meio, 0.008, (0, 0, p.giro))
+    caixa(amarelo, (0.362, 0.05, 0.242), meio, 0.008, (0, 0, p.giro))
+    for l, k in (("L", 1), ("R", -1)):
+        p.leva(l, meio + lado * k * 0.21 - frente * 0.1 - Vector((0, 0, 0.05)), (k * 0.7, -0.5, -1))
+    camera((0.55, -3.7, 1.5), (0.22, -0.4, 1.3), 40)
+    return lambda t: None, {}
+
+
+def ingresso():
+    ceu("kloofendal_48d_partly_cloudy_puresky", 110, 1)
+    caixa(textura("concrete_floor_worn_001", 2.2), (80, 80, 0.1), (0, 0, -0.05), 0)
+    # O palco ao fundo e o público na frente dele
+    caixa(preto, (9, 4, 1.1), (0.6, 13, 0.55), 0)
+    caixa(mat("fundo do palco", (0.03, 0.10, 0.32), 0.6), (8.4, 0.2, 3.7), (0.6, 14.6, 2.95), 0)
+    for x in (-3.9, 5.1):
+        caixa(grafite, (0.35, 0.35, 5.1), (x, 11.4, 2.55), 0)
+        for i in range(3):
+            caixa(preto, (0.9, 0.7, 0.8), (x, 11, 2.4 + i * 0.85), 0.05)
+    caixa(grafite, (9.4, 0.4, 0.4), (0.6, 11.4, 5.1), 0)
+    for i, c in enumerate(((1, 0.55, 0.02), VERDE, (1, 0.2, 0.1), (1, 0.55, 0.02), VERDE, (1, 0.2, 0.1), (1, 0.55, 0.02))):
+        cilindro(mat("refletor", c, 0.4, luz=6), 0.2, 0.3, (-2.7 + i * 1.1, 11.1, 4.72), (0.5, 0, 0))
+    publico = mat("público", (0.05, 0.075, 0.10), 0.8)
+    for i in range(44):
+        x, y = -5.6 + (i % 22) * 0.56 + 0.13 * math.sin(i * 5), 7.2 + (i // 22) * 0.9 + 0.25 * math.sin(i * 3)
+        z = 1.55 + 0.1 * math.sin(i * 7)
+        esfera(publico, 0.13, (x, y, z))
+        caixa(publico, (0.44, 0.26, 1.2), (x, y, z - 0.78), 0.12)
+    vende, compra = Pessoa("business-male-06", (-0.56, 0, 0), math.pi / 2 + 0.25), Pessoa("business-female-01", (0.56, 0.02, 0), -math.pi / 2 - 0.25)
+    bilhete = (0.02, -0.12, 1.2)
+    for p, k in ((vende, -1), (compra, 1)):
+        p.vira("Head", (1, 0, 0), 8)
+        p.desce("L" if k < 0 else "R", 0.1)
+    vende.leva("R", (-0.19, -0.13, 1.17), (-0.5, -0.2, -1))
+    vende.fecha("R", 16)
+    compra.leva("L", (0.23, -0.11, 1.17), (0.5, -0.2, -1))
+    compra.fecha("L", 16)
+    caixa(mat("ingresso", (1, 0.62, 0.03), 0.4), (0.24, 0.003, 0.1), bilhete, 0.004)
+    caixa(preto, (0.01, 0.0036, 0.1), (bilhete[0] + 0.055, bilhete[1], bilhete[2]), 0)
+    for dz in (0.02, -0.012):
+        caixa(preto, (0.09, 0.0036, 0.014), (bilhete[0] - 0.02, bilhete[1], bilhete[2] + dz), 0)
+    camera((0.25, -2.7, 1.5), (0, 0, 1.4), 45)
+    return lambda t: None, {}
+
+
+CENAS = {"geral": geral, "ponto": ponto, "integracao": integracao, "acesso": acesso, "camera": camera_do_teto, "pela-camera": pela_camera, "cancela": cancela, "sensores": sensores, "financeiro": financeiro, "estoque": estoque, "ingresso": ingresso}

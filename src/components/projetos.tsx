@@ -9,9 +9,12 @@ import { CAMPO, SOFTWARE, type Foto, type Projeto } from "@/content/site";
 const sistema = (id: string) => SOFTWARE.find((p) => p.id === id)!;
 const obra = (id: string) => CAMPO.find((p) => p.id === id)!;
 
-/** Sem foto da obra, entra a cena do próprio site, dita como ilustração. */
+/** Sistema não tem foto de obra: entra um desenho do que ele resolve, dito como ilustração. */
 const ILUSTRACAO = {
   inugg: { src: "/img/cenas/ponto/g21.webp", alt: "Ilustração: na fila do ponto, uma funcionária passa o crachá e a batida é registrada" },
+  financeiro: { src: "/img/projetos/financeiro.webp", alt: "Ilustração: no computador, boletos, baixas e cobranças aparecem conferidos, com o mês fechado" },
+  estoque: { src: "/img/projetos/estoque.webp", alt: "Ilustração: ao lado das prateleiras, um funcionário leva uma caixa e a saída fica registrada" },
+  ingressoswap: { src: "/img/projetos/ingresso.webp", alt: "Ilustração: na entrada de um show, uma pessoa entrega o ingresso para outra" },
   obramax: { src: "/img/cenas/sensores/g21.webp", alt: "Ilustração: um técnico passa o fio do laço indutivo no piso, ao lado da cancela" },
 } satisfies Record<string, Foto>;
 
@@ -32,14 +35,14 @@ function Fotos({ projeto: p }: { projeto: Projeto }) {
 }
 
 function Ilustracao({ foto }: { foto: Foto }) {
-  return <img src={foto.src} width={1920} height={1080} alt={foto.alt} loading="lazy" className="aspect-[6/5] h-auto w-full rounded-2xl object-cover object-[80%_50%]" />;
+  return <img src={foto.src} alt={foto.alt} loading="lazy" className="aspect-[6/5] h-auto w-full rounded-2xl object-cover object-[80%_50%]" />;
 }
 
 /** Um projeto inteiro na página: o problema, o trabalho e o resultado, ao lado do que foi instalado. */
-function Caso({ projeto: p, midia, textos, virado, children }: { projeto: Projeto; midia: ReactNode; textos?: Projeto["solucoes"][number]; virado?: boolean; children?: ReactNode }) {
+function Caso({ ancora, projeto: p, midia, textos, virado, children }: { ancora?: string; projeto: Projeto; midia: ReactNode; textos?: Projeto["solucoes"][number]; virado?: boolean; children?: ReactNode }) {
   const s = textos ?? p.solucoes[0]!;
   return (
-    <article className="grid grid-cols-[minmax(0,1fr)] gap-x-16 gap-y-8 border-t border-grafite/20 py-12 md:py-20 lg:grid-cols-2">
+    <article id={ancora} className="grid scroll-mt-16 grid-cols-[minmax(0,1fr)] gap-x-16 gap-y-8 border-t border-grafite/20 py-12 md:py-20 lg:grid-cols-2">
       <div className={cn("surgir self-start lg:sticky lg:top-28", virado && "lg:order-2")}>{midia}</div>
       <div className="self-center">
         {p.logo && <Marca logo={{ ...p.logo, nome: "" }} area={5200} className="mb-6" />}
@@ -89,56 +92,49 @@ function Conferencia({ projeto: p }: { projeto: Projeto }) {
   );
 }
 
-function Financeiro() {
-  const fin = sistema("financeiro");
+/** O antes riscado e o depois em destaque. */
+function DiasEmHoras() {
   return (
-    <section id="financeiro" className="faixa secao bg-grafite text-white">
-      <h3 className="titulo">Fechamento do financeiro</h3>
-      <p className="mt-3 text-xl leading-snug">{fin.tipo}</p>
-      <p className="mt-10 flex flex-wrap items-baseline gap-x-10 leading-[0.92] font-[650] tracking-[-0.055em]">
-        <span className="relative text-[clamp(2.4rem,6vw,5.4rem)] text-[#8b999f]">
-          3 a 4 dias
-          <m.span
-            aria-hidden="true"
-            className="absolute inset-x-0 top-[52%] h-[0.07em] origin-left bg-[#ff5a4d]"
-            initial={{ scaleX: 0 }}
-            whileInView={{ scaleX: 1 }}
-            viewport={{ amount: 1 }}
-            transition={{ duration: 0.5, ease: "easeOut" }}
-          />
-        </span>
+    <p className="mt-8 flex flex-wrap items-baseline gap-x-6 gap-y-1 leading-none font-[650] tracking-[-0.045em]">
+      <span className="relative text-[clamp(1.5rem,2.2vw,2rem)] text-[#5d6b71]">
+        3 a 4 dias
         <m.span
-          className="origin-left text-[clamp(4.6rem,15vw,13rem)] text-led"
-          initial={{ scale: 0.4 }}
-          whileInView={{ scale: 1 }}
-          viewport={{ amount: 0.6 }}
-          transition={{ type: "spring", stiffness: 130, damping: 15, delay: 0.35 }}
-        >
-          3 horas
-        </m.span>
-      </p>
-      <p className="mt-8 max-w-[44rem] text-xl leading-snug text-pretty">Boletos, baixas e cobranças eram feitos à mão. {fin.solucoes[0]!.fiz}</p>
-      <div className="mt-14 grid gap-x-16 gap-y-10 border-t border-white/25 pt-10 leading-snug md:grid-cols-2">
-        {["estoque", "ingressoswap"].map((id) => {
-          const p = sistema(id);
-          const s = p.solucoes[0]!;
-          return (
-            <article key={id}>
-              <h3 className="subtitulo">{p.nome}</h3>
-              <p className="mt-3">
-                {s.problema} {s.fiz} {s.resultado}
-              </p>
-              {p.papel && <p className="mt-3">{p.papel}</p>}
-            </article>
-          );
-        })}
-      </div>
-    </section>
+          aria-hidden="true"
+          className="absolute inset-x-0 top-[54%] h-[0.08em] origin-left bg-[#d92d20]"
+          initial={{ scaleX: 0 }}
+          whileInView={{ scaleX: 1 }}
+          viewport={{ amount: 1 }}
+          transition={{ duration: 0.5, ease: "easeOut" }}
+        />
+      </span>
+      <m.span
+        className="origin-left text-[clamp(3.4rem,6vw,5.4rem)] text-[#0b8a4c]"
+        initial={{ scale: 0.4 }}
+        whileInView={{ scale: 1 }}
+        viewport={{ amount: 0.6 }}
+        transition={{ type: "spring", stiffness: 130, damping: 15, delay: 0.35 }}
+      >
+        3 horas
+      </m.span>
+    </p>
   );
 }
 
+function LinkDoProjeto({ href, children }: { href: string; children: string }) {
+  return (
+    <Button asChild variant="secondary" className="mt-7 h-12 px-5 text-base has-[>svg]:px-5">
+      <a href={href} target="_blank" rel="noopener">
+        {children} <ArrowUpRight />
+      </a>
+    </Button>
+  );
+}
+
+const Papel = ({ children }: { children: string }) => <p className="mt-5 max-w-[38rem] text-lg leading-snug text-pretty">{children}</p>;
+
 export function Projetos() {
   const inugg = sistema("inugg");
+  const ingressoswap = sistema("ingressoswap");
   return (
     <>
       <section id="projetos" className="faixa pt-[clamp(64px,8vw,120px)]">
@@ -153,20 +149,23 @@ export function Projetos() {
             resultado: `${inugg.solucoes[0]!.resultado} ${inugg.solucoes[1]!.resultado}`,
           }}
         >
-          <p className="mt-5 max-w-[38rem] text-lg leading-snug text-pretty">{inugg.papel}</p>
-          <Button asChild variant="secondary" className="mt-7 h-12 px-5 text-base has-[>svg]:px-5">
-            <a href={inugg.link!.href} target="_blank" rel="noopener">
-              Conhecer o INUGG <ArrowUpRight />
-            </a>
-          </Button>
+          <Papel>{inugg.papel!}</Papel>
+          <LinkDoProjeto href={inugg.link!.href}>Conhecer o INUGG</LinkDoProjeto>
+        </Caso>
+        <Caso ancora="financeiro" projeto={sistema("financeiro")} virado midia={<Ilustracao foto={ILUSTRACAO.financeiro} />}>
+          <DiasEmHoras />
+        </Caso>
+        <Caso projeto={sistema("estoque")} midia={<Ilustracao foto={ILUSTRACAO.estoque} />} />
+        <Caso projeto={ingressoswap} virado midia={<Ilustracao foto={ILUSTRACAO.ingressoswap} />}>
+          <Papel>{ingressoswap.papel!}</Papel>
+          <LinkDoProjeto href={ingressoswap.link!.href}>{ingressoswap.link!.texto}</LinkDoProjeto>
         </Caso>
       </section>
-      <Financeiro />
-      <section aria-label="Instalações" className="faixa pt-4 *:first:border-t-0">
+      <section aria-label="Instalações" className="faixa">
         {["technipfmc", "vibra", "obramax", "cftv"].map((id, i) => {
           const p = obra(id);
           return (
-            <Caso key={id} projeto={p} virado={i % 2 === 0} midia={p.fotos ? <Fotos projeto={p} /> : <Ilustracao foto={ILUSTRACAO.obramax} />}>
+            <Caso key={id} projeto={p} virado={i % 2 === 1} midia={p.fotos ? <Fotos projeto={p} /> : <Ilustracao foto={ILUSTRACAO.obramax} />}>
               <Conferencia projeto={p} />
             </Caso>
           );

@@ -7,7 +7,7 @@ import OpenEXR
 CEU = np.array([0xDD, 0xE5, 0xE7], np.float32)  # o mesmo --color-ceu da página
 SOMBRA = np.array([0.67, 0.76, 0.90], np.float32)
 # Onde a névoa começa e em quantos metros ela toma conta, em cada cena
-NEVOA = {"geral": (14, 40), "ponto": (3.4, 16), "integracao": (30, 30), "acesso": (5, 22), "camera": (6, 24), "pela-camera": (8, 30), "cancela": (7, 24), "sensores": (6, 24)}
+NEVOA = {"geral": (14, 40), "ponto": (3.4, 16), "integracao": (30, 30), "acesso": (5, 22), "camera": (6, 24), "pela-camera": (8, 30), "cancela": (7, 24), "sensores": (6, 24), "financeiro": (6, 30), "estoque": (6, 30), "ingresso": (6, 34)}
 
 # Quanto do detalhe some, em pixels de um quadro de 1920. De longe, quase nada pode sumir
 LISO = {"geral": ((3,), 4), "cancela": ((5,), 7), "sensores": ((5,), 7)}

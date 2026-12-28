@@ -14,7 +14,7 @@ from bpy_extras.object_utils import world_to_camera_view  # só existe depois do
 # Cor chapada no lugar das fotos de material
 CHAPADO = {"concrete_floor": (0.50, 0.53, 0.55), "asphalt": (0.16, 0.20, 0.24), "plastered": (0.80, 0.76, 0.68), "vidro": (0.35, 0.55, 0.62)}
 # Quanto a câmera anda de lado durante a cena, em metros. É o que separa as camadas
-PASSEIO = {"geral": 2.6, "ponto": 0.42, "integracao": 0.34, "acesso": 0.6, "camera": 0.22, "pela-camera": 0, "cancela": 1.9, "sensores": 1.5}
+PASSEIO = {"geral": 2.6, "ponto": 0.42, "integracao": 0.34, "acesso": 0.6, "camera": 0.22, "pela-camera": 0, "cancela": 1.9, "sensores": 1.5, "financeiro": 0, "estoque": 0, "ingresso": 0}
 
 nome, pasta = sys.argv[1:3]
 largura, altura = map(int, sys.argv[3:5])
@@ -37,7 +37,7 @@ for o in CENA.objects:
         o.hide_render = True
 sol = DADOS.lights.new("sol", "SUN")
 sol.energy, sol.angle = 3, 0.01
-de_dentro = nome in ("ponto", "integracao")
+de_dentro = nome in ("ponto", "integracao", "financeiro", "estoque")
 sol_o = DADOS.objects.new("sol", sol)
 sol_o.rotation_euler = Vector((-0.8, 0.75, -0.9) if de_dentro else (0.75, 0.8, -1)).to_track_quat("-Z", "Y").to_euler()
 CENA.collection.objects.link(sol_o)
