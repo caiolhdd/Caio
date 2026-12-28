@@ -11,16 +11,28 @@ export type Servico = {
   acao: string;
   /** Instalações reais (ids de CAMPO). */
   obras: string[];
+  /** Onde a página mostra um caso desse serviço. */
+  prova?: { href: string; texto: string };
 };
 
 export const SERVICOS: Servico[] = [
   {
-    posto: "cancela",
-    nome: "Cancelas e portões automáticos",
-    curto: "Cancela ou portão",
-    texto: "Instalo a cancela, o motor do portão, as fotocélulas e as botoeiras. O sensor percebe o veículo, e a haste não fecha em cima dele.",
-    acao: "Abrir a cancela",
-    obras: ["vibra", "obramax"],
+    posto: "sistema",
+    nome: "Sistemas sob medida",
+    curto: "Sistema sob medida",
+    texto: "Programo o sistema do jeito que a sua empresa trabalha: telas, regras, banco de dados e servidor. O INUGG, na tela, é um que eu desenvolvo.",
+    acao: "Trocar a tela",
+    prova: { href: "#sistemas", texto: "Veja o INUGG por dentro" },
+    obras: [],
+  },
+  {
+    posto: "integracao",
+    nome: "Integrações e automação",
+    curto: "Integração ou automação",
+    texto: "Ligo os programas que a sua empresa já usa. O dado entra uma vez e chega sozinho aonde precisa, sem ninguém digitar de novo.",
+    acao: "Enviar os dados",
+    prova: { href: "#financeiro", texto: "Veja o financeiro que caiu para 3 horas" },
+    obras: [],
   },
   {
     posto: "acesso",
@@ -39,12 +51,12 @@ export const SERVICOS: Servico[] = [
     obras: ["cftv"],
   },
   {
-    posto: "sistema",
-    nome: "Sistemas e integrações",
-    curto: "Sistema ou integração",
-    texto: "Programo o sistema do jeito que a sua empresa trabalha e ligo aos programas que ela já usa. Acaba o trabalho de digitar a mesma coisa duas vezes.",
-    acao: "Trocar a tela",
-    obras: [],
+    posto: "cancela",
+    nome: "Cancelas e portões automáticos",
+    curto: "Cancela ou portão",
+    texto: "Instalo a cancela, o motor do portão, as fotocélulas e as botoeiras. O sensor percebe o veículo, e a haste não fecha em cima dele.",
+    acao: "Abrir a cancela",
+    obras: ["vibra", "obramax"],
   },
 ];
 

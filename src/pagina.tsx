@@ -6,6 +6,7 @@ import { Obras } from "@/components/obras";
 import { Orcamento } from "@/components/orcamento";
 import { Servicos } from "@/components/portaria";
 import { Quem } from "@/components/quem";
+import { RolagemSuave } from "@/components/rolagem";
 import { Empresas, Sistemas } from "@/components/sistemas";
 import { Toaster } from "@/components/ui/sonner";
 
@@ -14,11 +15,12 @@ export function Pagina() {
     <StrictMode>
       <LazyMotion features={domAnimation} strict>
         <MotionConfig reducedMotion="user">
+          <RolagemSuave />
           <Cabecalho />
           <main>
             <Servicos />
-            <Empresas />
             <Sistemas />
+            <Empresas />
             <Entrega />
             <Quem />
           </main>

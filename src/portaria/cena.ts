@@ -1,20 +1,31 @@
 import * as T from "three";
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
 import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
+import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 import { TELAS } from "@/content/site";
 
-export type Posto = "cancela" | "acesso" | "camera" | "sistema";
+export type Posto = "sistema" | "integracao" | "acesso" | "camera" | "cancela";
 
-/** De onde a câmera olha em cada parada. `lado`/`alto`: quanto da tela o texto ocupa, para o assunto sair de baixo dele. */
+/** De onde a câmera olha em cada parada. */
 type Vista = { de: [number, number, number]; para: [number, number, number]; lente: number };
-const VISTAS: Vista[] = [
-  { de: [-5.9, 11, 24], para: [-0.5, 0.9, -1.2], lente: 27 },
-  { de: [0.6, 3.4, 11.4], para: [-6.2, 1.2, 0.2], lente: 30 },
-  { de: [2.6, 2.1, 5.4], para: [0.35, 1.45, 0], lente: 30 },
-  { de: [4.6, 1.15, 5], para: [1.7, 2.45, 0.4], lente: 32 },
-  { de: [4.9, 2.1, 4.6], para: [4.75, 1.55, -3], lente: 32 },
-];
+const GERAL: Vista = { de: [4.4, 10, 24.5], para: [-0.3, 0.9, -1.2], lente: 27 };
+const VISTAS: Record<Posto, Vista> = {
+  cancela: { de: [0.6, 3.4, 11.4], para: [-6.2, 1.2, 0.2], lente: 30 },
+  acesso: { de: [2.6, 2.1, 5.4], para: [0.35, 1.45, 0], lente: 30 },
+  camera: { de: [4.6, 1.15, 5], para: [1.7, 2.45, 0.4], lente: 32 },
+  sistema: { de: [4.9, 2.1, 4.6], para: [4.75, 1.55, -3], lente: 32 },
+  integracao: { de: [3.1, 2.5, 2.2], para: [6.1, 1.1, -3], lente: 34 },
+};
 const OLHO_DA_CAMERA: Vista = { de: [1.9, 2.55, 0.75], para: [-3.4, 0, 3.2], lente: 62 };
+
+/** Onde se clica: a caixa em volta de cada equipamento e o ponto que o marca. */
+const ALVOS: Record<Posto, { centro: [number, number, number]; tamanho: [number, number, number]; ponto: [number, number, number] }> = {
+  sistema: { centro: [4.35, 1.6, -3.6], tamanho: [3.7, 2.6, 1.9], ponto: [4.35, 2.2, -4] },
+  integracao: { centro: [6.72, 1.08, -3.7], tamanho: [0.8, 2, 0.9], ponto: [6.72, 2.15, -3.4] },
+  acesso: { centro: [0.75, 1.3, 0.1], tamanho: [2.5, 2.5, 0.5], ponto: [1.02, 1.83, 0.2] },
+  camera: { centro: [1.9, 3, 0.6], tamanho: [0.7, 0.6, 0.7], ponto: [1.9, 2.85, 0.75] },
+  cancela: { centro: [-6.3, 0.8, 0.2], tamanho: [4, 1.7, 0.9], ponto: [-4.75, 1.15, 0.3] },
+};
 
 const COR = {
   parede: "#eef0ee",
@@ -39,6 +50,19 @@ export class Portaria {
   private readonly alvo = new T.Vector3();
   private readonly medidor: ResizeObserver;
   private readonly descartar: { dispose(): void }[] = [];
+  private readonly leds = new Map<string, T.MeshStandardMaterial>();
+  private readonly sol = new T.DirectionalLight("#fff4e2", 2.7);
+  private readonly caixas: T.Mesh[] = [];
+  private readonly raio = new T.Raycaster();
+  /** Quanto a pessoa girou a portaria com o mouse, e para onde está indo. */
+  private giro = new T.Vector2();
+  private querGiro = new T.Vector2();
+  private sombraDe = "";
+  private nitidez = Math.min(devicePixelRatio, 2);
+  private lentos = 0;
+  private medidos = 0;
+  /** Recebe, a cada quadro, onde cada equipamento está na tela. */
+  aoMarcar?: (posto: Posto, x: number, y: number) => void;
   private readonly mat = {
     parede: mat(COR.parede, 0.85),
     piso: mat(COR.piso, 0.9),
@@ -53,6 +77,8 @@ export class Portaria {
     ledDoLeitor: luz("#ffffff", 0.5),
   };
 
+  private readonly vistas: Vista[];
+  private readonly etapaDaCamera: number;
   private haste!: T.Group;
   private van!: T.Group;
   private porta!: T.Group;
@@ -69,6 +95,8 @@ export class Portaria {
   private pelaCamera = 0;
   private quer = { haste: 0, van: -4.7, porta: 0, pelaCamera: 0 };
   private vanEsperando = false;
+  private envio = 0;
+  private percorrido = 0;
   private telaAtual = 0;
   private relogios = new Set<ReturnType<typeof setTimeout>>();
   private quadro = 0;
@@ -79,7 +107,11 @@ export class Portaria {
   constructor(
     canvas: HTMLCanvasElement,
     private readonly parado: boolean,
+    /** A ordem das paradas é a dos serviços na página. */
+    private readonly postos: Posto[],
   ) {
+    this.vistas = [GERAL, ...postos.map((p) => VISTAS[p])];
+    this.etapaDaCamera = postos.indexOf("camera") + 1;
     this.render = new T.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: "high-performance" });
     this.render.shadowMap.enabled = true;
     this.render.shadowMap.type = T.PCFShadowMap;
@@ -92,12 +124,57 @@ export class Portaria {
     this.vigilancia();
     this.sala();
     this.cabos();
+    for (const grupo of [this.cena, this.haste, this.van, this.porta]) this.fundir(grupo);
+    for (const posto of postos) {
+      const { centro, tamanho } = ALVOS[posto];
+      const caixa = new T.Mesh(new T.BoxGeometry(...tamanho));
+      caixa.position.set(...centro);
+      caixa.visible = false;
+      caixa.name = posto;
+      caixa.updateMatrixWorld();
+      this.caixas.push(caixa);
+    }
     this.medidor = new ResizeObserver(() => this.medir());
     this.medidor.observe(canvas);
     this.medir();
   }
 
   /* ---------- Peças ---------- */
+
+  /** Junta as peças paradas que têm o mesmo material: a placa de vídeo recebe dezenas de desenhos em vez de centenas. */
+  private fundir(grupo: T.Object3D) {
+    const lotes = new Map<string, T.Mesh[]>();
+    const soltas = new Set<T.Object3D>(this.pulsos.map((p) => p.ponto));
+    for (const peca of grupo.children) {
+      if (!(peca instanceof T.Mesh) || soltas.has(peca) || !(peca.material instanceof T.MeshStandardMaterial)) continue;
+      const chave = `${peca.material.uuid}${peca.castShadow}`;
+      lotes.set(chave, [...(lotes.get(chave) ?? []), peca]);
+    }
+    for (const pecas of lotes.values()) {
+      if (pecas.length < 2) continue;
+      const geometrias = pecas.map((p) => {
+        p.updateMatrix();
+        const g: T.BufferGeometry = p.geometry.index ? p.geometry.toNonIndexed() : p.geometry.clone();
+        return g.applyMatrix4(p.matrix);
+      });
+      const [modelo] = pecas;
+      const unica = new T.Mesh(mergeGeometries(geometrias), modelo!.material);
+      unica.castShadow = modelo!.castShadow;
+      unica.receiveShadow = true;
+      for (const g of geometrias) g.dispose();
+      for (const p of pecas) p.geometry.dispose();
+      grupo.remove(...pecas);
+      grupo.add(unica);
+    }
+  }
+
+  /** Um material por cor e força de led. */
+  private led(cor: string, forca: number) {
+    const chave = cor + forca;
+    const m = this.leds.get(chave) ?? luz(cor, forca);
+    this.leds.set(chave, m);
+    return m;
+  }
 
   private caixa(m: T.Material, [l, a, p]: [number, number, number], [x, y, z]: [number, number, number], raio = 0.02, dono: T.Object3D = this.cena) {
     const menor = Math.min(l, a, p);
@@ -128,9 +205,10 @@ export class Portaria {
     pmrem.dispose();
     this.descartar.push(mapa);
 
-    const sol = new T.DirectionalLight("#fff4e2", 2.7);
+    const { sol } = this;
     sol.position.set(-9, 15, 11);
     sol.castShadow = true;
+    sol.shadow.autoUpdate = false;
     sol.shadow.mapSize.set(2048, 2048);
     sol.shadow.radius = 5;
     sol.shadow.normalBias = 0.03;
@@ -185,7 +263,7 @@ export class Portaria {
     this.caixa(grafite, [1.52, 0.16, 3.32], [0, 0.37, 0], 0.06, van);
     this.caixa(grafite, [0.72, 0.12, 0.03], [0, 0.63, 1.645], 0.02, van);
     for (const lado of [-1, 1]) {
-      this.caixa(luz("#fff6dc", 1.2), [0.26, 0.13, 0.04], [lado * 0.55, 0.72, 1.64], 0.03, van);
+      this.caixa(this.led("#fff6dc", 1.2), [0.26, 0.13, 0.04], [lado * 0.55, 0.72, 1.64], 0.03, van);
       this.caixa(grafite, [0.1, 0.18, 0.12], [lado * 0.82, 1.08, 0.8], 0.03, van);
       this.caixa(this.mat.vidro, [0.02, 0.36, 0.5], [lado * 0.745, 1.18, 0.38], 0.01, van);
       for (const eixo of [-1.0, 1.05]) {
@@ -300,7 +378,6 @@ export class Portaria {
     this.domo = new T.Group();
     this.domo.position.set(1.9, 3.03, 0.6);
     const esfera = new T.Mesh(new T.SphereGeometry(0.165, 40, 28), branco);
-    esfera.castShadow = true;
     this.domo.add(esfera);
     this.cilindro(grafite, 0.1, 0.04, [0, 0, 0.145], "z", this.domo);
     this.cilindro(vidro, 0.055, 0.03, [0, 0.01, 0.168], "z", this.domo);
@@ -311,6 +388,8 @@ export class Portaria {
     geo.rotateX(-Math.PI / 2);
     this.cone = new T.Mesh(geo, new T.MeshBasicMaterial({ color: COR.verde, transparent: true, opacity: 0, depthWrite: false, side: T.DoubleSide }));
     this.domo.add(this.cone);
+    // Ela gira o tempo todo: sem sombra própria, a sombra da cena não precisa ser refeita a cada quadro
+    this.domo.traverse((o) => (o.castShadow = false));
     this.domo.rotation.order = "YXZ";
     this.domo.rotation.x = 0.5;
     this.cena.add(this.domo);
@@ -336,7 +415,7 @@ export class Portaria {
     this.caixa(grafite, [0.72, 1.9, 0.75], [6.72, 1.08, -3.7], 0.03);
     for (let i = 0; i < 9; i++) {
       this.caixa(vidro, [0.6, 0.13, 0.02], [6.72, 0.4 + i * 0.17, -3.32], 0.008);
-      for (let j = 0; j < 4; j++) this.caixa(luz(COR.verde, i % 3 ? 1.4 : 0.35), [0.022, 0.022, 0.01], [6.5 + j * 0.06, 0.4 + i * 0.17, -3.305], 0.004).castShadow = false;
+      for (let j = 0; j < 4; j++) this.caixa(this.led(COR.verde, i % 3 ? 1.4 : 0.35), [0.022, 0.022, 0.01], [6.5 + j * 0.06, 0.4 + i * 0.17, -3.305], 0.004).castShadow = false;
     }
   }
 
@@ -351,8 +430,8 @@ export class Portaria {
         const g = c.getContext("2d")!;
         g.fillStyle = "#fff";
         g.fillRect(0, 0, c.width, c.height);
-        const escala = Math.min(1290 / t.largura, 640 / t.altura);
-        g.drawImage(img, (c.width - t.largura * escala) / 2, (c.height - t.altura * escala) / 2, t.largura * escala, t.altura * escala);
+        const escala = Math.min(c.width / t.largura, c.height / t.altura);
+        g.drawImage(img, 0, 0, t.largura * escala, t.altura * escala);
         const tex = new T.CanvasTexture(c);
         tex.colorSpace = T.SRGBColorSpace;
         tex.anisotropy = 8;
@@ -386,7 +465,7 @@ export class Portaria {
         this.caixa(trilho, [Math.abs(d.x) + 0.07, Math.abs(d.y) + 0.07, Math.abs(d.z) + 0.07], a.clone().lerp(b, 0.5).toArray() as [number, number, number], 0.02);
       }
       for (let n = 0; n < 4; n++) {
-        const ponto = this.caixa(luz(COR.verde, 2.4), [0.14, 0.095, 0.14], [0, 0, 0], 0.04);
+        const ponto = this.caixa(this.led(COR.verde, 2.4), [0.14, 0.095, 0.14], [0, 0, 0], 0.04);
         ponto.castShadow = false;
         this.pulsos.push({ ponto, curva, fase: n / 4 + i * 0.12 });
       }
@@ -410,8 +489,10 @@ export class Portaria {
       this.quer.haste = 1;
       this.mat.ledDaHaste.emissive.set(COR.verde);
       this.vanEsperando = true;
+      this.envio = 1;
     } else if (posto === "acesso") {
       if (this.quer.porta) return;
+      this.envio = 1;
       this.visor.map = this.rostos.liberado;
       this.mat.ledDoLeitor.emissive.set(COR.verde);
       this.depois(350, () => (this.quer.porta = 1));
@@ -422,6 +503,8 @@ export class Portaria {
       });
     } else if (posto === "camera") {
       this.quer.pelaCamera = this.quer.pelaCamera ? 0 : 1;
+    } else if (posto === "integracao") {
+      this.envio = 1;
     } else {
       this.telaAtual = (this.telaAtual + 1) % TELAS.length;
       this.mostrarTela();
@@ -431,9 +514,21 @@ export class Portaria {
 
   /** 0 é a vista geral; 1 a 4, as paradas. Aceita o meio do caminho. */
   irPara(etapa: number) {
-    this.etapa = T.MathUtils.clamp(etapa, 0, VISTAS.length - 1);
-    if (Math.abs(this.etapa - 3) > 0.45) this.quer.pelaCamera = 0;
+    this.etapa = T.MathUtils.clamp(etapa, 0, this.vistas.length - 1);
+    if (Math.abs(this.etapa - this.etapaDaCamera) > 0.45) this.quer.pelaCamera = 0;
     return this.quer.pelaCamera === 1;
+  }
+
+  /** O equipamento sob o ponteiro (coordenadas da tela). */
+  em(x: number, y: number): Posto | undefined {
+    const r = this.render.domElement.getBoundingClientRect();
+    this.raio.setFromCamera(new T.Vector2(((x - r.left) / r.width) * 2 - 1, 1 - ((y - r.top) / r.height) * 2), this.olho);
+    return this.raio.intersectObjects(this.caixas, false)[0]?.object.name as Posto | undefined;
+  }
+
+  /** Vira a portaria com o mouse. Os valores são frações de volta, com limite para não passar por trás da parede. */
+  girar(x: number, y: number) {
+    this.querGiro.set(T.MathUtils.clamp(x, -0.62, 0.62), T.MathUtils.clamp(y, -0.22, 0.22));
   }
 
   ligar() {
@@ -441,10 +536,24 @@ export class Portaria {
     this.antes = performance.now();
     const passo = (agora: number) => {
       this.quadro = requestAnimationFrame(passo);
+      this.poupar(agora - this.antes);
       this.desenhar(Math.min(0.05, (agora - this.antes) / 1000));
       this.antes = agora;
     };
     this.quadro = requestAnimationFrame(passo);
+  }
+
+  /** Placa fraca: baixa a nitidez aos poucos até o movimento ficar liso. */
+  private poupar(ms: number) {
+    if (ms > 200) return;
+    this.medidos++;
+    if (ms > 21) this.lentos++;
+    if (this.medidos < 45) return;
+    if (this.lentos > 20 && this.nitidez > 1) {
+      this.nitidez = Math.max(1, this.nitidez - 0.25);
+      this.medir();
+    }
+    this.medidos = this.lentos = 0;
   }
 
   desligar() {
@@ -461,6 +570,7 @@ export class Portaria {
       o.geometry.dispose();
       for (const m of [o.material].flat()) m.dispose();
     });
+    for (const c of this.caixas) c.geometry.dispose();
     for (const d of this.descartar) d.dispose();
     this.render.dispose();
   }
@@ -470,7 +580,7 @@ export class Portaria {
   private medir() {
     const { clientWidth: l, clientHeight: a } = this.render.domElement;
     if (!l || !a) return;
-    this.render.setPixelRatio(Math.min(devicePixelRatio, 2));
+    this.render.setPixelRatio(this.nitidez);
     this.render.setSize(l, a, false);
     this.estreito = l < 900;
     this.desenhar(0);
@@ -478,9 +588,9 @@ export class Portaria {
 
   private enquadrar() {
     const { clientWidth: l, clientHeight: a } = this.render.domElement;
-    const i = Math.min(VISTAS.length - 2, Math.floor(this.etapaSuave));
+    const i = Math.min(this.vistas.length - 2, Math.floor(this.etapaSuave));
     const t = suave(this.etapaSuave - i);
-    const [v, w] = [VISTAS[i]!, VISTAS[i + 1]!];
+    const [v, w] = [this.vistas[i]!, this.vistas[i + 1]!];
     const p = suave(this.pelaCamera);
     const de = new T.Vector3(...v.de).lerp(new T.Vector3(...w.de), t).lerp(new T.Vector3(...OLHO_DA_CAMERA.de), p);
     this.alvo.set(...v.para).lerp(new T.Vector3(...w.para), t).lerp(new T.Vector3(...OLHO_DA_CAMERA.para), p);
@@ -489,7 +599,12 @@ export class Portaria {
     const geral = Math.max(0, 1 - this.etapaSuave);
     const proporcao = l / a;
     const folga = Math.max(1, (T.MathUtils.lerp(0.95, 1.75, geral) / proporcao) ** 0.85);
-    this.olho.position.copy(de.sub(this.alvo).multiplyScalar(T.MathUtils.lerp(folga, 1, p)).add(this.alvo));
+    const braco = new T.Spherical().setFromVector3(de.sub(this.alvo).multiplyScalar(T.MathUtils.lerp(folga, 1, p)));
+    // Na vista geral gira mais; perto do equipamento, só um pouco
+    const liberdade = T.MathUtils.lerp(0.3, 1, geral) * (1 - p);
+    braco.theta -= this.giro.x * liberdade;
+    braco.phi = T.MathUtils.clamp(braco.phi - this.giro.y * liberdade, 0.5, 1.75);
+    this.olho.position.setFromSpherical(braco).add(this.alvo);
     this.olho.fov = lente;
     this.olho.aspect = proporcao;
     this.olho.lookAt(this.alvo);
@@ -514,13 +629,31 @@ export class Portaria {
       this.mat.ledDaHaste.emissive.set(COR.vermelho);
     }
     this.porta.rotation.y = aproximar(this.porta.rotation.y, this.quer.porta * 1.35, 4 * ritmo, dt);
+    this.giro.x = aproximar(this.giro.x, this.querGiro.x, 6 * ritmo, dt);
+    this.giro.y = aproximar(this.giro.y, this.querGiro.y, 6 * ritmo, dt);
     this.domo.rotation.y = -0.75 + Math.sin(this.tempo * 0.5) * 0.7;
-    const naCamera = Math.max(0, 1 - Math.abs(this.etapaSuave - 3) * 2) * (1 - this.pelaCamera);
+    const naCamera = Math.max(0, 1 - Math.abs(this.etapaSuave - this.etapaDaCamera) * 2) * (1 - this.pelaCamera);
     const cone = this.cone.material as T.MeshBasicMaterial;
     cone.opacity = 0.2 * naCamera;
     this.domo.visible = this.pelaCamera < 0.5;
-    for (const { ponto, curva, fase } of this.pulsos) ponto.position.copy(curva.getPoint((fase + this.tempo * 0.07) % 1));
+    // "Enviar os dados" acelera o que corre no cabo e volta ao ritmo normal
+    this.envio = Math.max(0, this.envio - dt / 3);
+    this.percorrido += this.parado ? 0 : dt * (0.07 + this.envio * 0.5);
+    for (const { ponto, curva, fase } of this.pulsos) ponto.position.copy(curva.getPoint((fase + this.percorrido) % 1));
     this.enquadrar();
+    // A sombra só é refeita quando algo que faz sombra se mexe
+    const sombra = [this.haste.rotation.z, this.van.position.z, this.porta.rotation.y].map((n) => n.toFixed(3)).join();
+    if (sombra !== this.sombraDe) {
+      this.sombraDe = sombra;
+      this.sol.shadow.needsUpdate = true;
+    }
     this.render.render(this.cena, this.olho);
+    if (this.aoMarcar) {
+      const { clientWidth: l, clientHeight: a } = this.render.domElement;
+      for (const posto of this.postos) {
+        const v = new T.Vector3(...ALVOS[posto].ponto).project(this.olho);
+        this.aoMarcar(posto, ((v.x + 1) / 2) * l, ((1 - v.y) / 2) * a);
+      }
+    }
   }
 }

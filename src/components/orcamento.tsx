@@ -49,7 +49,7 @@ export function Orcamento() {
               return (
                 <label
                   key={curto}
-                  className="flex min-h-14 cursor-pointer items-center gap-3 rounded-lg border border-[#7c898e] px-4 leading-tight font-medium transition-colors hover:bg-secondary has-checked:border-grafite has-checked:bg-grafite has-checked:text-white has-focus-visible:outline-3 has-focus-visible:outline-offset-3"
+                  className="flex min-h-14 cursor-pointer items-center gap-3 rounded-lg border border-[#7c898e] px-4 leading-tight sm:first:col-span-2 font-medium transition-colors hover:bg-secondary has-checked:border-grafite has-checked:bg-grafite has-checked:text-white has-focus-visible:outline-3 has-focus-visible:outline-offset-3"
                 >
                   <input type="checkbox" checked={marcado} onChange={() => alternar(curto)} className="sr-only" />
                   <span className="grid size-6 shrink-0 place-items-center rounded border border-current">{marcado && <Check className="size-4 text-led" strokeWidth={3.5} aria-hidden="true" />}</span>
@@ -78,7 +78,7 @@ export function Orcamento() {
           value={pedido.detalhe}
           onChange={(e) => setPedido({ ...pedido, detalhe: e.target.value })}
           rows={3}
-          placeholder="Ex.: duas portas e uma entrada de carros"
+          placeholder="Ex.: um controle de pedidos ligado ao financeiro"
           className={`${CAMPO} py-3 leading-snug`}
         />
         <Button asChild className="mt-6 h-16 w-full bg-led px-6 text-lg font-semibold text-grafite hover:bg-[#3be393] has-[>svg]:px-6">

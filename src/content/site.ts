@@ -207,11 +207,11 @@ export const CAMPO: Projeto[] = [
 
 export const PROJETOS = [...SOFTWARE, ...CAMPO];
 
-/** Telas reais do INUGG, publicadas em inugg.com.br. PNG sem fundo: o papel da página aparece por trás. */
+/** Telas reais do INUGG, publicadas em inugg.com.br. */
 export const TELAS = [
-  { id: "indicadores", nome: "Indicadores", texto: "Jornada, pontualidade, horas extras e banco de horas, comparados com o período anterior.", src: "/img/inugg-indicadores.png", largura: 1172, altura: 432, alt: "Painel de indicadores do INUGG com gráficos de jornada, horas extras, banco de horas e ausência" },
-  { id: "bi", nome: "Ponto e NR-1", texto: "Horas extras e faltas de cada setor ao lado do risco psicossocial medido na NR-1.", src: "/img/inugg-bi.png", largura: 1180, altura: 600, alt: "Tela do BI do INUGG que compara horas extras e risco psicossocial por setor" },
-  { id: "secullum", nome: "Integração Secullum", texto: "A empresa escolhe o que trazer e vê a prévia antes de gravar.", src: "/img/inugg-secullum.png", largura: 830, altura: 545, alt: "Tela do INUGG para escolher o que importar da Secullum" },
+  { id: "ausencias", src: "/img/inugg-ausencias.webp", largura: 1350, altura: 607, alt: "Tela do INUGG que compara ausências e horas extras de cada setor, com o menu do sistema ao lado" },
+  { id: "jornada", src: "/img/inugg-jornada.webp", largura: 1350, altura: 607, alt: "Tela do INUGG com o cumprimento da jornada, a ausência e a hora extra média por setor" },
+  { id: "risco", src: "/img/inugg-risco.webp", largura: 1166, altura: 560, alt: "Tela do INUGG que cruza as faltas de cada setor com o risco psicossocial da NR-1" },
 ] as const;
 
 export const SKILLS = [

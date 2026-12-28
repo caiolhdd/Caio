@@ -20,6 +20,13 @@ export function Quem() {
           <p className="mt-5 max-w-[38rem] text-xl leading-snug text-pretty">
             Sou o Caio Gomes. Desenvolvo o INUGG na Inumerável Soluções, onde também liderei a instalação de câmeras e cancelas. Por isso conheço os dois lados: o equipamento e o sistema.
           </p>
+          <h3 className="subtitulo mt-10">Com o que eu programo</h3>
+          <p className="mt-3 max-w-[38rem] leading-snug">
+            {SKILLS.slice(0, 3)
+              .flatMap((s) => s.itens)
+              .join(", ")}
+            .
+          </p>
           <div className="mt-10 grid gap-x-10 gap-y-9 sm:grid-cols-2">
             <div>
               <h3 className="subtitulo">Certificados</h3>
@@ -46,13 +53,6 @@ export function Quem() {
               </ul>
             </div>
           </div>
-          <h3 className="subtitulo mt-10">Com o que eu programo</h3>
-          <p className="mt-3 max-w-[38rem] leading-snug">
-            {SKILLS.slice(0, 3)
-              .flatMap((s) => s.itens)
-              .join(", ")}
-            .
-          </p>
           <p className="mt-4 flex gap-6">
             <a href={CONTATO.linkedin} target="_blank" rel="me noopener" className="elo inline-flex min-h-11 items-center">
               LinkedIn

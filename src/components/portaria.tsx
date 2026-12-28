@@ -11,7 +11,7 @@ function Parada({ servico: s, acao, pronta, acionar }: { servico: Servico; acao:
   const obras = s.obras.map((id) => CAMPO.find((p) => p.id === id)!);
   return (
     <section id={s.posto} data-etapa className="faixa flex h-[130svh]">
-      <div className="pointer-events-auto sticky top-16 flex h-[calc(100svh-4rem)] w-full items-end pb-4 md:max-w-[440px] md:items-center md:pb-0">
+      <div className="sticky top-16 flex h-[calc(100svh-4rem)] w-full items-end pb-4 md:max-w-[440px] md:items-center md:pb-0 *:pointer-events-auto">
         <div className="w-full rounded-2xl bg-white p-5 shadow-[0_24px_60px_-24px_rgb(16_24_27/0.35)] md:p-8">
           <h3 className="text-[clamp(1.7rem,2.9vw,2.5rem)] leading-[1.04] font-[650] tracking-[-0.035em] text-balance">{s.nome}</h3>
           <p className="mt-3 leading-snug text-pretty md:mt-4">{s.texto}</p>
@@ -28,11 +28,13 @@ function Parada({ servico: s, acao, pronta, acionar }: { servico: Servico; acao:
               ))}
             </p>
           ) : (
-            <p className="mt-3 md:mt-4">
-              <a href="#sistemas" className="elo -my-2 inline-block py-2">
-                Veja o INUGG por dentro
-              </a>
-            </p>
+            s.prova && (
+              <p className="mt-3 md:mt-4">
+                <a href={s.prova.href} className="elo -my-2 inline-block py-2">
+                  {s.prova.texto}
+                </a>
+              </p>
+            )
           )}
           <div className="mt-4 flex flex-wrap gap-2 md:mt-6">
             <Button asChild className="h-12 grow px-4 text-base has-[>svg]:px-4">
@@ -54,26 +56,58 @@ function Parada({ servico: s, acao, pronta, acionar }: { servico: Servico; acao:
 
 /** O topo e os serviços: a câmera anda pela portaria enquanto a página rola. */
 export function Servicos() {
-  const { palco, canvas, pronta, pelaCamera, acionar } = usePortaria(POSTOS);
+  const { palco, canvas, pronta, pelaCamera, parada, sob, acionar, ponteiro, marcar } = usePortaria(POSTOS);
+  const acaoDe = (s: Servico) => (s.posto === "camera" && pelaCamera ? "Sair da câmera" : s.acao);
   return (
     <div ref={palco} className="relative grid grid-cols-[minmax(0,1fr)] bg-ceu pt-16 *:[grid-area:1/1]">
-      <div className="sticky top-16 h-[calc(100svh-4rem)] self-start overflow-hidden" aria-hidden="true">
+      <div className="sticky top-16 h-[calc(100svh-4rem)] self-start overflow-hidden select-none" aria-hidden="true">
         <picture>
           <source media="(max-width: 899px)" srcSet="/img/portaria-celular.webp" />
           <img src="/img/portaria.webp" alt="" fetchPriority="high" className={cn("absolute inset-0 size-full object-cover transition-opacity duration-500", pronta && "opacity-0")} />
         </picture>
-        <canvas ref={canvas} className={cn("absolute inset-0 size-full opacity-0 transition-opacity duration-500", pronta && "opacity-100")} />
+        <canvas
+          ref={canvas}
+          {...ponteiro}
+          className={cn("absolute inset-0 size-full touch-pan-y opacity-0 transition-opacity duration-500", pronta && "opacity-100", sob ? "cursor-pointer" : "cursor-grab active:cursor-grabbing")}
+        />
+        {/* Um ponto em cada equipamento. Clicar no equipamento faz o mesmo que clicar no ponto */}
+        {SERVICOS.map((s, i) => {
+          const aqui = parada === i + 1;
+          const aberto = sob === s.posto || aqui;
+          return (
+            <div
+              key={s.posto}
+              ref={marcar(s.posto)}
+              className={cn(
+                "pointer-events-none absolute top-0 left-0 transition-opacity duration-300",
+                pronta && !pelaCamera && (aqui || parada === 0) ? "opacity-100" : "opacity-0",
+                !aqui && "max-md:hidden",
+              )}
+            >
+              <span className="absolute -top-2 -left-2 size-4 rounded-full border-[3px] border-white bg-grafite shadow-md" />
+              <span className="onda absolute -top-2 -left-2 size-4 rounded-full border-2 border-white" />
+              <span
+                className={cn(
+                  "absolute bottom-4 left-0 -translate-x-1/2 rounded-lg bg-grafite px-3 py-1.5 text-base font-medium whitespace-nowrap text-white transition duration-200",
+                  aberto && !(aqui && !sob) ? "opacity-100" : "translate-y-1.5 opacity-0",
+                )}
+              >
+                {aqui ? s.acao : s.curto}
+              </span>
+            </div>
+          );
+        })}
       </div>
       <div className="pointer-events-none relative">
         <section id="inicio" data-etapa className="faixa h-[110svh] pt-[clamp(20px,4.5vh,56px)]">
           <h1 className="text-[clamp(2.35rem,min(6.6vw,11.5vh),6.4rem)] min-[375px]:max-md:text-[2.75rem] leading-[0.96] font-[650] tracking-[-0.05em]">
-            Instalo o equipamento.
-            <br />
             Programo o sistema.
+            <br />
+            Instalo o equipamento.
           </h1>
           <div className="mt-5 flex flex-wrap items-start justify-between gap-x-12 gap-y-5 md:mt-7">
             <p className="max-w-[35rem] text-[clamp(1.1rem,1.5vw,1.3rem)] leading-snug text-pretty">
-              Cancela, controle de acesso e câmera funcionando na sua empresa, no Rio de Janeiro. E o sistema que você precisa, feito pela mesma pessoa.
+              Sistemas sob medida e integrações para a sua empresa, no Rio de Janeiro. Se o projeto pede leitor facial, câmera ou cancela, eu instalo também.
             </p>
             <div className="pointer-events-auto flex gap-2 max-[374px]:*:px-2.5!">
               <Button asChild className="h-12 px-4 text-base md:h-14 md:px-6 md:text-lg">
@@ -89,8 +123,15 @@ export function Servicos() {
         </section>
         <div id="servicos">
           <h2 className="sr-only">Serviços</h2>
+          <nav aria-label="Serviços" className="sr-only">
+            {SERVICOS.map((s) => (
+              <a key={s.posto} href={`#${s.posto}`} data-ir={s.posto}>
+                {s.nome}
+              </a>
+            ))}
+          </nav>
           {SERVICOS.map((s) => (
-            <Parada key={s.posto} servico={s} pronta={pronta} acao={s.posto === "camera" && pelaCamera ? "Sair da câmera" : s.acao} acionar={() => acionar(s.posto)} />
+            <Parada key={s.posto} servico={s} pronta={pronta} acao={acaoDe(s)} acionar={() => acionar(s.posto)} />
           ))}
         </div>
       </div>
