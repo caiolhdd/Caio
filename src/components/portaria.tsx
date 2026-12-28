@@ -3,6 +3,7 @@ import { ArrowDown, MessageCircle, Play } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { SERVICOS, zap, type Servico } from "@/content/servicos";
 import { CAMPO } from "@/content/site";
+import { NO_TOPO } from "@/portaria/filme";
 import { usePortaria } from "@/portaria/use-portaria";
 
 const POSTOS = SERVICOS.map((s) => s.posto);
@@ -54,7 +55,7 @@ function Parada({ servico: s, acao, pronta, acionar }: { servico: Servico; acao:
   );
 }
 
-/** O topo e os serviços: a câmera anda pela portaria enquanto a página rola. */
+/** O topo e os serviços: a página rola e as cenas da portaria passam atrás. */
 export function Servicos() {
   const { palco, canvas, pronta, pelaCamera, parada, sob, acionar, ponteiro, marcar } = usePortaria(POSTOS);
   const acaoDe = (s: Servico) => (s.posto === "camera" && pelaCamera ? "Sair da câmera" : s.acao);
@@ -62,13 +63,18 @@ export function Servicos() {
     <div ref={palco} className="relative grid grid-cols-[minmax(0,1fr)] bg-ceu pt-16 *:[grid-area:1/1]">
       <div className="sticky top-16 h-[calc(100svh-4rem)] self-start overflow-hidden select-none" aria-hidden="true">
         <picture>
-          <source media="(max-width: 899px)" srcSet="/img/portaria-celular.webp" />
-          <img src="/img/portaria.webp" alt="" fetchPriority="high" className={cn("absolute inset-0 size-full object-cover transition-opacity duration-500", pronta && "opacity-0")} />
+          <source media="(max-width: 767px)" srcSet="/img/cenas/geral/p00.webp" />
+          <img
+            src="/img/cenas/geral/g00.webp"
+            alt=""
+            fetchPriority="high"
+            className={cn("absolute inset-x-0 bottom-0 h-[max(56.25vw,calc((100%-25rem)/0.69))] w-full object-cover object-[67%_100%] transition-opacity duration-500 md:h-full md:object-[60%_100%]", pronta && "opacity-0")}
+          />
         </picture>
         <canvas
           ref={canvas}
           {...ponteiro}
-          className={cn("absolute inset-0 size-full touch-pan-y opacity-0 transition-opacity duration-500", pronta && "opacity-100", sob ? "cursor-pointer" : "cursor-grab active:cursor-grabbing")}
+          className={cn("absolute inset-0 size-full touch-pan-y opacity-0 transition-opacity duration-500", pronta && "opacity-100", sob && "cursor-pointer")}
         />
         {/* Um ponto em cada equipamento. Clicar no equipamento faz o mesmo que clicar no ponto */}
         {SERVICOS.map((s, i) => {
@@ -80,7 +86,7 @@ export function Servicos() {
               ref={marcar(s.posto)}
               className={cn(
                 "pointer-events-none absolute top-0 left-0 transition-opacity duration-300",
-                pronta && !pelaCamera && (aqui || parada === 0) ? "opacity-100" : "opacity-0",
+                pronta && !pelaCamera && (aqui || (parada === 0 && NO_TOPO.includes(s.posto))) ? "opacity-100" : "opacity-0",
                 !aqui && "max-md:hidden",
               )}
             >
@@ -99,8 +105,8 @@ export function Servicos() {
         })}
       </div>
       <div className="pointer-events-none relative">
-        <section id="inicio" data-etapa className="faixa h-[110svh] pt-[clamp(20px,4.5vh,56px)]">
-          <h1 className="text-[clamp(2.35rem,min(6.6vw,11.5vh),6.4rem)] min-[375px]:max-md:text-[2.75rem] leading-[0.96] font-[650] tracking-[-0.05em]">
+        <section id="inicio" data-etapa className="faixa h-[110svh] pt-[clamp(20px,3.4vh,56px)]">
+          <h1 className="text-[clamp(2.35rem,min(6.6vw,10.6vh),6.4rem)] min-[375px]:max-md:text-[2.75rem] leading-[0.96] font-[650] tracking-[-0.05em]">
             Programo o sistema.
             <br />
             Instalo o equipamento.

@@ -9,10 +9,10 @@ import { CAMPO, SOFTWARE, type Foto, type Projeto } from "@/content/site";
 const sistema = (id: string) => SOFTWARE.find((p) => p.id === id)!;
 const obra = (id: string) => CAMPO.find((p) => p.id === id)!;
 
-/** Sem foto da obra, entra a cena em 3D do próprio site, dita como ilustração. */
+/** Sem foto da obra, entra a cena do próprio site, dita como ilustração. */
 const ILUSTRACAO = {
-  inugg: { src: "/img/cena-ponto.webp", alt: "Ilustração: uma fila de funcionários passa o crachá no relógio de ponto" },
-  obramax: { src: "/img/cena-laco.webp", alt: "Ilustração: um veículo passa sobre o laço indutivo, e a cancela fica aberta" },
+  inugg: { src: "/img/cenas/ponto/g21.webp", alt: "Ilustração: na fila do ponto, uma funcionária passa o crachá e a batida é registrada" },
+  obramax: { src: "/img/cenas/sensores/g21.webp", alt: "Ilustração: um técnico passa o fio do laço indutivo no piso, ao lado da cancela" },
 } satisfies Record<string, Foto>;
 
 /** Quantos itens da conferência aparecem na página; o resto fica na ficha. */
@@ -32,7 +32,7 @@ function Fotos({ projeto: p }: { projeto: Projeto }) {
 }
 
 function Ilustracao({ foto }: { foto: Foto }) {
-  return <img src={foto.src} width={1200} height={980} alt={foto.alt} loading="lazy" className="h-auto w-full rounded-2xl" />;
+  return <img src={foto.src} width={1920} height={1080} alt={foto.alt} loading="lazy" className="aspect-[6/5] h-auto w-full rounded-2xl object-cover object-[80%_50%]" />;
 }
 
 /** Um projeto inteiro na página: o problema, o trabalho e o resultado, ao lado do que foi instalado. */

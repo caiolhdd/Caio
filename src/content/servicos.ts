@@ -1,4 +1,4 @@
-import type { Posto } from "@/portaria/cena";
+import type { Posto } from "@/portaria/filme";
 import { CONTATO } from "./site";
 
 export type Servico = {
@@ -7,7 +7,7 @@ export type Servico = {
   /** Como aparece no pedido de orçamento. */
   curto: string;
   texto: string;
-  /** O que o botão faz na portaria em 3D. */
+  /** O que o botão faz na cena do serviço. */
   acao: string;
   /** Instalações reais (ids de CAMPO). */
   obras: string[];

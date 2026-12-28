@@ -8,10 +8,12 @@ npm run dev     # desenvolvimento
 npm run build   # confere os tipos e gera dist/
 ```
 
-- `src/content/site.ts`: todo o texto e os contatos
-- `src/components/`: uma seção por arquivo (`topo`, `sistemas`, `campo`, `trajetoria`, `contato`); `cancela` é a cancela que abre no topo
+- `src/content/`: todo o texto, os serviços e os contatos
+- `src/components/`: uma seção por arquivo; `portaria` é o topo com os seis serviços
+- `src/portaria/filme.ts`: passa os quadros das cenas num canvas, conforme a rolagem; `use-portaria` liga isso à página
+- `cenas/`: como os quadros são feitos (leia `cenas/README.md`)
 - `src/components/ui/`: componentes do shadcn
-- `public/img/`: fotos; logos, telas do INUGG e equipamentos são PNG sem fundo e ficam direto na cor da página
+- `public/img/`: fotos, logos e os quadros das cenas
 - `scripts/pre-renderizar.mjs`: escreve a página no HTML do build, para ela ser lida sem JavaScript
 
 Quem ativa "reduzir movimento" no aparelho vê o site sem as animações automáticas.
