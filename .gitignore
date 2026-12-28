@@ -3,3 +3,4 @@ dist
 .vercel
 dist-servidor
 __pycache__
+*.tsbuildinfo
