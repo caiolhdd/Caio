@@ -3,8 +3,8 @@ import { StrictMode } from "react";
 import { Cabecalho } from "@/components/cabecalho";
 import { Obras } from "@/components/obras";
 import { Orcamento } from "@/components/orcamento";
-import { Servicos } from "@/components/portaria";
-import { Projetos } from "@/components/projetos";
+import { Instalacao, Sistema } from "@/components/portaria";
+import { Instalacoes, Projetos } from "@/components/projetos";
 import { Quem } from "@/components/quem";
 import { RolagemSuave } from "@/components/rolagem";
 import { Empresas, Sistemas } from "@/components/sistemas";
@@ -18,9 +18,11 @@ export function Pagina() {
           <RolagemSuave />
           <Cabecalho />
           <main>
-            <Servicos />
+            <Sistema />
             <Sistemas />
             <Projetos />
+            <Instalacao />
+            <Instalacoes />
             <Empresas />
             <Quem />
           </main>

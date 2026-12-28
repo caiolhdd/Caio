@@ -210,84 +210,181 @@ def sensores():
     return instante, {"sensores": (-7.3, -0.85, 0)}
 
 
-def dentro():
+def dentro(parede=None):
     """Área interna: parede clara, piso de cimento e o galpão ao fundo."""
     ceu("empty_warehouse_01", 90, 0.9)
     caixa(textura("concrete_floor_worn_001", 2.2), (24, 24, 0.1), (0, -8, -0.05), 0)
-    caixa(textura("plastered_wall_02", 2.2, (1.2, 1.21, 1.22), 0.5), (9, 0.25, 3.4), (-2.6, 0.125, 1.7), 0.004)
-    caixa(grafite, (9, 0.02, 0.12), (-2.6, -0.01, 0.06), 0.003)
+    caixa(parede or textura("plastered_wall_02", 2.2, (1.2, 1.21, 1.22), 0.5), (14, 0.25, 3.4), (0, 0.125, 1.7), 0.004)
+    caixa(grafite, (14, 0.02, 0.12), (0, -0.01, 0.06), 0.003)
     luz((2.2, -3.4, 3.2), (0, -0.5, 1.2), 2.4, 130, (1, 0.96, 0.9))
 
 
-def ponto():
-    dentro()
-    relogio = Leitor(0.12, 0, 1.4, "Aproxime o crachá", "Ponto registrado", 1.25)
-    cilindro(aco, 0.012, 1.8, (0.12, -0.012, 2.47))
-    primeira = Pessoa("business-female-02", (0, -0.74, 0), FILA)
-    cracha = Cracha(primeira)
-    fila = [Pessoa("business-male-06", (-0.95, -0.8, 0), math.pi / 2 + 0.12), Pessoa("female-adult-07", (-1.75, -0.92, 0), math.pi / 2 + 0.2), Pessoa("male-adult-13", (-2.6, -0.8, 0), math.pi / 2)]
-    for p in fila:
-        p.desce("L")
-        p.desce("R", 0.16)
-    camera((1.75, -1.75, 1.58), (-0.2, -0.42, 1.3), 38, (0.05, -0.45, 1.45), 2.2, desvio=(-0.11, 0))
+def mesa(x0, x1, frente=-0.86):
+    meio, larg = (x0 + x1) / 2, x1 - x0
+    caixa(mat("tampo", (0.62, 0.42, 0.24), 0.5), (larg, -frente - 0.06, 0.045), (meio, (frente - 0.06) / 2, 0.74), 0.008)
+    for x in (x0 + 0.08, x1 - 0.08):
+        caixa(grafite, (0.05, -frente - 0.16, 0.72), (x, (frente - 0.06) / 2, 0.36), 0.004)
+
+
+def sentada(nome, x, y, giro=0.0, alvo=None):
+    """De costas ou de perfil, na cadeira: as pernas ficam atrás do encosto e da mesa."""
+    p = Pessoa(nome, (x, y, -0.42), FILA + giro)
+    p.vira("Spine1", (1, 0, 0), 5)
+    p.vira("Head", (1, 0, 0), 4)
+    lado, frente = p._direcao((1, 0, 0)), p._direcao((0, 1, 0))
+    for l, k in (("L", 1), ("R", -1)):
+        p.leva(l, alvo[l] if alvo else Vector((x, y, 0.83)) + frente * 0.33 + lado * k * 0.15, (k * 0.5, -0.3, -1))
+    caixa(grafite, (0.46, 0.05, 0.5), Vector((x, y, 0.8)) - frente * 0.22, 0.04, (0, 0, p.giro))
+    return p
+
+
+def vaso(x, y, z, k=1.0):
+    cilindro(mat("vaso", (0.80, 0.78, 0.72), 0.6), 0.1 * k, 0.2 * k, (x, y, z + 0.1 * k))
+    folha = mat("folha", (0.03, 0.30, 0.14), 0.6)
+    for i in range(9):
+        giro, abre = i * 2.4, 0.25 + 0.5 * (i % 3) / 2
+        o = esfera(folha, 0.075 * k, (x + 0.16 * k * abre * math.cos(giro), y + 0.16 * k * abre * math.sin(giro), z + (0.44 - 0.1 * abre) * k))
+        o.scale, o.rotation_euler = (0.42, 0.16, 2.3), (0, abre * 0.95, giro)
+
+
+def sistema():
+    """O topo: quem programa, o código de um lado e o sistema se montando do outro."""
+    dentro(mat("parede cor do céu", (0.585, 0.627, 0.632), 0.9))  # sai na cor de fundo da página
+    mesa(-0.85, 1.8)
+    codigo = Monitor((-0.07, -0.3, 1.24), 0.78, 0.5, 0.1, FUNDO_ESCURO, pe=0.21)
+    pronto = Monitor((1.13, -0.3, 1.27), 0.94, 0.56, -0.08, pe=0.21)
+    cores = (TELA_VERDE, TELA_CLARA, TELA_AMARELA, TELA_CLARA, TELA_LARANJA)
+    for i in range(11):
+        x, quando = -0.34 + 0.045 * (0, 1, 2, 2, 1, 0, 0, 1, 2, 1, 0)[i], 0.02 + i * 0.075
+        for j in range(1 + (i * 3 + 1) % 3):
+            larg = 0.07 + 0.05 * ((i * 5 + j * 3) % 4)
+            codigo.bloco(cores[(i + j * 2) % 5], x + larg / 2, 0.2 - i * 0.04, larg, 0.017, quando + j * 0.02 if i > 3 else None, "x")
+            x += larg + 0.018
+    # Menu, números, gráfico e lista: cada parte entra quando o código dela fica pronto
+    pronto.bloco(TELA_AZUL, -0.385, 0, 0.17, 0.56)
+    for i in range(5):
+        pronto.bloco(TELA_BRANCA if i == 0 else TELA_CLARA, -0.385, 0.2 - i * 0.055, 0.11, 0.016, None)
+    pronto.letra("Seu sistema", -0.26, 0.215, 0.05)
+    for i, m in enumerate((TELA_VERDE, TELA_AMARELA, TELA_AZUL)):
+        x = -0.175 + i * 0.225
+        pronto.bloco(m, x, 0.11, 0.2, 0.1, 0.2 + i * 0.07)
+        pronto.bloco(TELA_BRANCA, x - 0.04, 0.125, 0.09, 0.02, 0.26 + i * 0.07, "x")
+        pronto.bloco(TELA_BRANCA, x - 0.055, 0.09, 0.06, 0.01, 0.28 + i * 0.07, "x")
+    for i, alto in enumerate((0.09, 0.13, 0.11, 0.17, 0.15, 0.22)):
+        pronto.bloco(TELA_VERDE if i == 5 else TELA_CLARA, -0.25 + i * 0.055, -0.235 + alto / 2, 0.036, alto, 0.42 + i * 0.05, "z")
+    for i in range(3):
+        z = 0.005 - i * 0.09
+        pronto.bloco(TELA_CLARA, 0.215, z, 0.16, 0.018, 0.55 + i * 0.1, "x")
+        pronto.visto(0.375, z, 0.06, 0.62 + i * 0.1)
+    p = sentada("business-male-06", 0.46, -1.12, -0.04)
+    caixa(cinza, (0.42, 0.14, 0.018), (0.46, -0.72, 0.772), 0.005)
+    cilindro(amarelo, 0.04, 0.095, (1.6, -0.62, 0.81))
+    vaso(-0.68, -0.42, 0.762, 0.9)
+    # Um armário baixo à esquerda, para o olhar entrar por ele
+    caixa(mat("armário", (0.76, 0.72, 0.64), 0.6), (1.5, 0.45, 0.62), (-1.95, -0.26, 0.31), 0.008)
+    for x in (-2.32, -1.58):
+        caixa(grafite, (0.16, 0.012, 0.014), (x, -0.492, 0.5), 0.003)
+    for i, m in enumerate((TELA_AZUL, amarelo, borracha, grafite, amarelo, TELA_AZUL)):
+        caixa(m if m not in (TELA_AZUL,) else mat("livro", (0.02, 0.16, 0.5), 0.5), (0.045, 0.2, 0.25 + 0.03 * (i % 3)), (-1.6 + i * 0.05, -0.26, 0.745 + 0.015 * (i % 3)), 0.003)
+    camera((-0.25, -4.6, 1.42), (0.05, -0.4, 1.3), 50, desvio=(0.022, 0.078))
 
     def instante(t):
-        passar(primeira, cracha, t, (0.155, -0.22, 1.29), (-0.6, -0.2, -1))
-        relogio.estado(t >= 0.66)
-        # O próximo da fila só olha para o relógio depois que a batida entra
-        fila[0].soltar()
-        fila[0].desce("L")
-        fila[0].desce("R", 0.16)
-        fila[0].vira("Head", (0, 0, 1), 16 * suave(t, 0.7, 1))
+        codigo.mostra(t)
+        pronto.mostra(t)
 
-    return instante, {"ponto": (0.12, -0.04, 1.58)}
+    return instante, {}
+
+
+def ponto():
+    """O cartão de ponto se preenche sozinho e fecha as horas da semana."""
+    dentro()
+    mesa(-1.2, 1.4)
+    tela = Monitor((0.3, -0.3, 1.27), 1.0, 0.6, -0.1, pe=0.2)
+    tela.bloco(TELA_AZUL, 0, 0.245, 1, 0.11)
+    tela.letra("Cartão de ponto", -0.46, 0.245, 0.058, TELA_BRANCA)
+    for i, dia in enumerate(("Seg", "Ter", "Qua", "Qui", "Sex")):
+        z = 0.14 - i * 0.068
+        if i:
+            tela.bloco(TELA_CLARA, 0, z + 0.034, 0.92, 0.002)
+        tela.letra(dia, -0.46, z, 0.042)
+        for j, hora in enumerate(("08:00", "12:00", "13:00", "17:00")):
+            tela.letra(hora, -0.32 + j * 0.155, z, 0.042, TELA_AZUL, 0.05 + i * 0.11 + j * 0.025)
+        tela.letra("8h", 0.37, z, 0.045, TELA_VERDE, 0.17 + i * 0.11)
+    tela.bloco(TELA_VERDE, 0, -0.245, 1, 0.11, 0.74, "x")
+    tela.letra("40h prontas para a folha", -0.46, -0.245, 0.05, TELA_BRANCA, 0.84)
+    sentada("business-female-01", -0.28, -1.05, -0.22)
+    caixa(cinza, (0.42, 0.14, 0.018), (-0.2, -0.66, 0.772), 0.005)
+    cilindro(amarelo, 0.04, 0.095, (0.98, -0.6, 0.81))
+    camera((0.75, -2.75, 1.5), (0.02, -0.4, 1.2), 30, desvio=(-0.183, 0))
+    return tela.mostra, {"ponto": (0.7, -0.33, 1.515)}
+
+
+def nr1():
+    """O mapa de risco acende por setor, e a pior casa vira plano de ação."""
+    dentro()
+    tela = Monitor((0.18, -0.06, 1.62), 1.55, 0.92)
+    tela.letra("Riscos por setor", -0.72, 0.375, 0.085)
+    cores = {"b": TELA_VERDE, "m": TELA_AMARELA, "a": TELA_LARANJA}
+    for i, (setor, riscos) in enumerate((("Vendas", "bmbbm"), ("Produção", "bbmab"), ("Logística", "mbbbb"), ("RH", "bbbmb"))):
+        z = 0.235 - i * 0.135
+        tela.letra(setor, -0.72, z, 0.062)
+        for j, r in enumerate(riscos):
+            tela.bloco(cores[r], -0.24 + j * 0.2, z, 0.18, 0.115, 0.04 + j * 0.07 + i * 0.05)
+    tela.bloco(TELA_AZUL, 0, -0.36, 1.55, 0.2, 0.6, "x")
+    tela.letra("Plano de ação com prazo", -0.72, -0.36, 0.08, TELA_BRANCA, 0.7)
+    tela.visto(0.66, -0.36, 0.1, 0.8)
+    mostra = Pessoa("business-female-03", (1.1, -0.72, 0), FILA + 0.75)
+    camera((0.7, -3.7, 1.5), (-0.06, -0.4, 1.38), 36, desvio=(-0.06, 0))
+
+    def instante(t):
+        tela.mostra(t)
+        k = suave(t, 0.45, 0.75)
+        mostra.soltar()
+        mostra.desce("R", 0.1)
+        mostra.desce("L", 0.1)
+        solto = mostra.osso("L Hand")
+        mostra.leva("L", solto.lerp(Vector((0.78, -0.28, 1.6)), k), (0.5, -0.2, -1))
+
+    return instante, {"nr1": (0.42, -0.1, 1.72)}
 
 
 def integracao():
+    """O mesmo dado sai de um programa e chega sozinho ao outro."""
     dentro()
-    x, y = 0.1, -0.5
-    for lado in (-0.31, 0.31):
-        caixa(preto, (0.03, 0.9, 2.05), (x + lado, y, 1.03), 0.004)
-    caixa(preto, (0.65, 0.9, 0.04), (x, y, 2.06), 0.004)
-    caixa(preto, (0.6, 0.02, 2), (x, y + 0.4, 1.03), 0)
-    frente = y - 0.41
-    leds, cabos = [], []
-    chapa = mat("equipamento", (0.03, 0.034, 0.038), 0.4, 0.4)
-    for i in range(22):
-        z = 0.2 + i * 0.083
-        painel = i in (9, 12)
-        caixa(cinza if painel else chapa, (0.56, 0.1 if painel else 0.6, 0.076), (x, frente + (0.05 if painel else 0.3), z), 0.004)
-        if painel:
-            for j in range(12):
-                caixa(vidro_escuro, (0.026, 0.006, 0.022), (x - 0.235 + j * 0.0427, frente - 0.001, z), 0.002)
-            continue
-        for j in range(3 if i % 3 else 8):
-            m = mat("led do rack", VERDE, 0.4, luz=0)
-            caixa(m, (0.009, 0.003, 0.005), (x - 0.24 + j * 0.018, frente - 0.001, z + 0.018), 0)
-            leds.append((i / 22 + j * 0.01, m))
-        for j in range(9):
-            caixa(vidro_escuro, (0.04, 0.003, 0.034), (x - 0.02 + j * 0.03, frente - 0.0005, z - 0.004), 0.001)
-    z0, z1 = 0.2 + 9 * 0.083, 0.2 + 12 * 0.083
-    cores = [mat("cabo", c, 0.45) for c in ((0.03, 0.12, 0.35), (0.6, 0.6, 0.6), (0.75, 0.4, 0.02))]
-    brilho = mat("dado", VERDE, 0.4, luz=4)
-    for j in range(12):
-        px = x - 0.235 + j * 0.0427
-        curva = [(px, frente, z0), (px + 0.004, frente - 0.07, z0 - 0.015), (px + 0.018 * math.sin(j * 2.1), frente - 0.1 - 0.012 * (j % 3), (z0 + z1) / 2 - 0.05), (px + 0.004, frente - 0.07, z1 - 0.02), (px, frente, z1)]
-        fio(cores[j % 3], 0.0048, curva, reto=False)
-        if j % 2 == 0:
-            cabos.append(fio(brilho, 0.0056, curva, reto=False))
-    camera((-0.75, -2.0, 1.32), (-0.12, -0.7, 1.1), 42, (0.05, -0.95, 1.08), 2.8)
+    mesa(-1.3, 1.5)
+    sai, chega = Monitor((-0.1, -0.34, 1.2), 0.6, 0.48, 0.16, pe=0.19), Monitor((0.64, -0.34, 1.2), 0.6, 0.48, -0.16, pe=0.19)
+    for tela, titulo, m in ((sai, "Vendas", TELA_AZUL), (chega, "Financeiro", TELA_VERDE)):
+        tela.bloco(m, 0, 0.19, 0.6, 0.1)
+        tela.letra(titulo, -0.27, 0.19, 0.056, TELA_BRANCA)
+    linhas = ("Cliente", "Pedido", "Boleto")
+    for i, nome in enumerate(linhas):
+        z = 0.06 - i * 0.115
+        for tela in (sai, chega):
+            tela.bloco(TELA_CLARA, 0, z - 0.056, 0.54, 0.002)
+        sai.letra(nome, -0.27, z, 0.054)
+        sai.bloco(TELA_CLARA, 0.16, z, 0.2, 0.022)
+        chega.letra(nome, -0.27, z, 0.054, TELA_AZUL, 0.3 + i * 0.2)
+        chega.visto(0.22, z, 0.072, 0.36 + i * 0.2)
+    # O caminho entre as telas, e os dados que passam por ele
+    curva = [(-0.1 + 0.74 * i / 24, -0.36 - 0.1 * math.sin(math.pi * i / 24), 1.45 + 0.24 * math.sin(math.pi * i / 24)) for i in range(25)]
+    fio(mat("caminho", (0.02, 0.09, 0.36), 0.5), 0.007, curva)
+    brilho = mat("dado", VERDE, 0.4, luz=3)
+    dados = [caixa(brilho, (0.1, 0.02, 0.07), (0, 0, 0), 0.012) for _ in linhas]
+    vaso(1.3, -0.4, 0.762, 0.9)
+    caixa(cinza, (0.42, 0.14, 0.018), (0.2, -0.68, 0.772), 0.005)
+    camera((0.35, -2.75, 1.42), (-0.02, -0.4, 1.22), 34, desvio=(-0.105, 0))
 
     def instante(t):
-        for i, c in enumerate(cabos):
-            k = suave(t, i * 0.06, 0.55 + i * 0.06)
-            c.hide_render = k == 0
-            c.data.bevel_factor_end = k
-        for quando, m in leds:
-            acender(m, VERDE, 9 * suave(t, 0.35 + quando * 0.45, 0.45 + quando * 0.45))
+        sai.mostra(t)
+        chega.mostra(t)
+        for i, o in enumerate(dados):
+            k = (t - 0.02 - i * 0.2) / 0.3
+            o.hide_render = not 0 < k < 1
+            a = min(1, max(0, k)) * 24
+            n = min(23, int(a))
+            o.location = Vector(curva[n]).lerp(Vector(curva[n + 1]), a - n)
 
-    return instante, {"integracao": (0.1, -0.91, 1.07)}
-
+    return instante, {"integracao": (0.27, -0.46, 1.69)}
 
 
 # ---------------------------------------------------------------- ilustrações dos projetos, só com t = 1
@@ -296,6 +393,30 @@ def integracao():
 def visto(onde, k, m):
     """O sinal de conferido, de frente para -y."""
     return [caixa(m, (0.022 * k, 0.001, 0.006 * k), (onde[0] - 0.017 * k, onde[1], onde[2] + 0.003 * k), 0, (0, math.radians(45), 0)), caixa(m, (0.046 * k, 0.001, 0.006 * k), (onde[0] + 0.008 * k, onde[1], onde[2] + 0.011 * k), 0, (0, math.radians(-52), 0))]
+
+
+def fila():
+    dentro()
+    relogio = Leitor(0.12, 0, 1.4, "Aproxime o crachá", "Ponto registrado", 1.25)
+    cilindro(aco, 0.012, 1.8, (0.12, -0.012, 2.47))
+    primeira = Pessoa("business-female-02", (0, -0.74, 0), FILA)
+    cracha = Cracha(primeira)
+    resto = [Pessoa("business-male-06", (-0.95, -0.8, 0), math.pi / 2 + 0.12), Pessoa("female-adult-07", (-1.75, -0.92, 0), math.pi / 2 + 0.2), Pessoa("male-adult-13", (-2.6, -0.8, 0), math.pi / 2)]
+    for p in resto:
+        p.desce("L")
+        p.desce("R", 0.16)
+    camera((1.75, -1.75, 1.58), (-0.2, -0.42, 1.3), 38, (0.05, -0.45, 1.45), 2.2, desvio=(-0.11, 0))
+
+    def instante(t):
+        passar(primeira, cracha, t, (0.155, -0.22, 1.29), (-0.6, -0.2, -1))
+        relogio.estado(t >= 0.66)
+        # O próximo da fila só olha para o relógio depois que a batida entra
+        resto[0].soltar()
+        resto[0].desce("L")
+        resto[0].desce("R", 0.16)
+        resto[0].vira("Head", (0, 0, 1), 16 * suave(t, 0.7, 1))
+
+    return instante, {}
 
 
 def financeiro():
@@ -416,4 +537,4 @@ def ingresso():
     return lambda t: None, {}
 
 
-CENAS = {"geral": geral, "ponto": ponto, "integracao": integracao, "acesso": acesso, "camera": camera_do_teto, "pela-camera": pela_camera, "cancela": cancela, "sensores": sensores, "financeiro": financeiro, "estoque": estoque, "ingresso": ingresso}
+CENAS = {"sistema": sistema, "nr1": nr1, "fila": fila, "geral": geral, "ponto": ponto, "integracao": integracao, "acesso": acesso, "camera": camera_do_teto, "pela-camera": pela_camera, "cancela": cancela, "sensores": sensores, "financeiro": financeiro, "estoque": estoque, "ingresso": ingresso}

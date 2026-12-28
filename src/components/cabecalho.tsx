@@ -4,9 +4,9 @@ import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 
 const SECOES = [
-  { id: "servicos", nome: "Serviços" },
-  { id: "sistemas", nome: "Sistemas" },
+  { id: "servicos", nome: "Sistemas" },
   { id: "projetos", nome: "Projetos" },
+  { id: "instalacao", nome: "Instalação" },
   { id: "quem", nome: "Quem faz" },
 ] as const;
 

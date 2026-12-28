@@ -416,3 +416,64 @@ class Domo:
 
     def procura(self, giro, inclina):
         self.olho.rotation_euler = (math.radians(inclina), 0, math.radians(giro))
+
+
+# As cores das telas: acesas, para o desenho não passar sombra por cima delas
+FUNDO_TELA = mat("tela acesa", (0.9, 0.94, 0.95), 0.4, luz=1.4)
+FUNDO_ESCURO = mat("tela escura", (0.014, 0.03, 0.05), 0.4, luz=1)
+TELA_VERDE = mat("tela verde", (0.012, 0.35, 0.14), 0.4, luz=1.6)
+TELA_AMARELA = mat("tela amarela", (0.95, 0.5, 0.02), 0.4, luz=1.3)
+TELA_LARANJA = mat("tela laranja", (0.85, 0.12, 0.03), 0.4, luz=1.2)
+TELA_AZUL = mat("tela azul", (0.02, 0.09, 0.36), 0.4, luz=1)
+TELA_CLARA = mat("tela clara", (0.62, 0.72, 0.76), 0.4, luz=1)
+TELA_BRANCA = mat("letra branca", BRANCO, 0.4, luz=3)
+
+
+class Monitor:
+    """Uma tela que se preenche com o tempo. Dentro dela, x e z partem do meio, em metros."""
+
+    def __init__(self, onde, largura, altura, giro=0, fundo=FUNDO_TELA, pe=0.0):
+        self.largura, self.altura, self.camada, self.entradas = largura, altura, 0, []
+        pecas = [caixa(preto, (largura + 0.04, 0.035, altura + 0.04), (0, 0, 0), 0.01), caixa(fundo, (largura, 0.002, altura), (0, -0.0185, 0), 0)]
+        if pe:
+            base = -altura / 2 - pe
+            pecas += [caixa(grafite, (0.08, 0.035, pe + 0.1), (0, 0.035, base + pe / 2 + 0.03), 0.004), caixa(grafite, (0.32, 0.2, 0.014), (0, 0.02, base + 0.007), 0.005)]
+        self.o = grupo(onde, *pecas)
+        self.o.rotation_euler = (0, 0, giro)
+
+    def _por(self, o, quando, cresce=None):
+        o.parent = self.o
+        if quando is not None:
+            self.entradas.append((quando, o, cresce))
+        return o
+
+    def _frente(self):
+        self.camada += 1
+        return -0.0196 - self.camada * 0.00025
+
+    def bloco(self, m, x, z, largura, altura, quando=None, cresce=None):
+        """Um retângulo. Com `cresce`, ele parte da borda esquerda ("x") ou de baixo ("z")."""
+        canto = {None: (0, 0), "x": (-largura / 2, 0), "z": (0, -altura / 2)}[cresce]
+        o = caixa(m, (largura, 0.0002, altura), (0, 0, 0), 0)
+        o.data.transform(Matrix.Translation((-canto[0], 0, -canto[1])))
+        o.location = (x + canto[0], self._frente(), z + canto[1])
+        return self._por(o, quando, cresce)
+
+    def letra(self, frase, x, z, tamanho, m=TELA_AZUL, quando=None):
+        o = texto(frase, (x, self._frente(), z), tamanho, m)
+        o.data.align_x, o.data.offset = "LEFT", tamanho * 0.02
+        return self._por(o, quando)
+
+    def visto(self, x, z, lado, quando=None, m=TELA_VERDE):
+        self.bloco(m, x, z, lado, lado, quando)
+        k = lado / 0.075
+        for largura, (dx, dz), graus in ((0.02, (-0.013, -0.004), 45), (0.042, (0.008, 0.003), -52)):
+            o = caixa(TELA_BRANCA, (largura * k, 0.0002, 0.0065 * k), (x + dx * k, self._frente(), z + dz * k), 0, (0, math.radians(graus), 0))
+            self._por(o, quando)
+
+    def mostra(self, t):
+        for quando, o, cresce in self.entradas:
+            k = suave(t, quando, quando + 0.12)
+            o.hide_render = k <= 0
+            if cresce and k > 0:
+                o.scale["xyz".index(cresce)] = k

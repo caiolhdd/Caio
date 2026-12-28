@@ -15,14 +15,24 @@ export type Servico = {
   prova?: { href: string; texto: string };
 };
 
-export const SERVICOS: Servico[] = [
+/** O que eu programo. Vem primeiro na página. */
+export const SISTEMAS: Servico[] = [
   {
     posto: "ponto",
     nome: "Sistema de ponto eletrônico",
     curto: "Sistema de ponto",
-    texto: "Seu RH não precisa fechar o mês na planilha. A pessoa passa o crachá, a batida chega ao sistema e as horas saem calculadas para a folha.",
-    acao: "Passar o crachá",
+    texto: "Seu RH não precisa fechar o mês na planilha. A pessoa bate o ponto, o cartão se preenche sozinho e as horas saem calculadas para a folha.",
+    acao: "Preencher o cartão",
     prova: { href: "#sistemas", texto: "Veja o que ele resolve" },
+    obras: [],
+  },
+  {
+    posto: "nr1",
+    nome: "Sistema para a NR-1",
+    curto: "Sistema para a NR-1",
+    texto: "A equipe responde ao questionário, você vê quais setores precisam de atenção, e cada ação ganha responsável e prazo.",
+    acao: "Mapear os riscos",
+    prova: { href: "#riscos", texto: "Veja o que ele resolve" },
     obras: [],
   },
   {
@@ -34,6 +44,10 @@ export const SERVICOS: Servico[] = [
     prova: { href: "#financeiro", texto: "Veja o financeiro que caiu para 3 horas" },
     obras: [],
   },
+];
+
+/** O que eu instalo. */
+export const INSTALACOES: Servico[] = [
   {
     posto: "acesso",
     nome: "Controle de acesso",
@@ -68,8 +82,8 @@ export const SERVICOS: Servico[] = [
   },
 ];
 
-/** O que dá para marcar no pedido: os serviços da portaria e os sistemas que ela não mostra. */
-export const OPCOES = [SERVICOS[0]!.curto, "Sistema para a NR-1", "Sistema sob medida", ...SERVICOS.slice(1).map((s) => s.curto)];
+/** O que dá para marcar no pedido. */
+export const OPCOES = [...SISTEMAS.map((s) => s.curto), "Sistema sob medida", ...INSTALACOES.map((s) => s.curto)];
 
 export const zap = (mensagem: string) => `${CONTATO.whatsapp}?text=${encodeURIComponent(mensagem)}`;
 

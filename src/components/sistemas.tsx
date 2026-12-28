@@ -70,11 +70,19 @@ export function Sistemas() {
           <h2 className="titulo">Tire o RH da planilha de ponto</h2>
           <p className="mt-5 max-w-[32rem] text-xl leading-snug text-pretty">Batida esquecida, conta refeita, discussão sobre hora extra. O ponto eletrônico resolve isso todo dia, não só no fechamento.</p>
           <Pedir servico="Sistema de ponto">Quero um sistema de ponto</Pedir>
+          <img
+            src="/img/projetos/fila.webp"
+            width={1440}
+            height={1200}
+            alt="Ilustração: na fila do ponto, uma funcionária passa o crachá e a batida é registrada"
+            loading="lazy"
+            className="mt-10 h-auto w-full max-w-[34rem] rounded-2xl"
+          />
         </div>
         <Dores itens={PONTO} />
       </section>
 
-      <section id="nr1" className={cn(BLOCO, "bg-led")}>
+      <section id="riscos" className={cn(BLOCO, "bg-led")}>
         <div className="self-start lg:sticky lg:top-28">
           <h2 className="titulo">Cuide da <span className="whitespace-nowrap">NR-1</span> antes que o problema vire afastamento</h2>
           <p className="mt-5 max-w-[32rem] text-xl leading-snug text-pretty">

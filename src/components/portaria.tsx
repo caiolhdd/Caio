@@ -1,12 +1,11 @@
 import { cn } from "cn";
 import { ArrowDown, MessageCircle, Play } from "lucide-react";
+import type { ReactNode } from "react";
 import { Button } from "@/components/ui/button";
-import { SERVICOS, zap, type Servico } from "@/content/servicos";
+import { INSTALACOES, SISTEMAS, zap, type Servico } from "@/content/servicos";
 import { CAMPO } from "@/content/site";
-import { NO_TOPO } from "@/portaria/filme";
+import { endereco, naAbertura, type Abertura } from "@/portaria/filme";
 import { usePortaria } from "@/portaria/use-portaria";
-
-const POSTOS = SERVICOS.map((s) => s.posto);
 
 function Parada({ servico: s, acao, pronta, acionar }: { servico: Servico; acao: string; pronta: boolean; acionar: () => void }) {
   const obras = s.obras.map((id) => CAMPO.find((p) => p.id === id)!);
@@ -55,20 +54,37 @@ function Parada({ servico: s, acao, pronta, acionar }: { servico: Servico; acao:
   );
 }
 
-/** O topo e os serviços: a página rola e as cenas da portaria passam atrás. */
-export function Servicos() {
-  const { palco, canvas, pronta, pelaCamera, parada, sob, acionar, ponteiro, marcar } = usePortaria(POSTOS);
+type Parte = {
+  abertura: Abertura;
+  servicos: Servico[];
+  /** Os mesmos ids de `servicos`, numa lista que não muda entre um desenho e outro. */
+  postos: Servico["posto"][];
+  titulo: string;
+  /** O texto que abre a parte, em cima da cena. */
+  children: ReactNode;
+};
+
+/** Uma parte da página: a cena de abertura e uma parada por serviço. A página rola e as cenas passam atrás. */
+function Palco({ abertura, servicos, postos, titulo, children }: Parte) {
+  const { palco, canvas, pronta, pelaCamera, parada, sob, acionar, ponteiro, marcar } = usePortaria(abertura, postos);
+  const primeira = abertura === "sistema";
+  const clicaveis = naAbertura(abertura);
   const acaoDe = (s: Servico) => (s.posto === "camera" && pelaCamera ? "Sair da câmera" : s.acao);
   return (
-    <div ref={palco} className="relative grid grid-cols-[minmax(0,1fr)] bg-ceu pt-16 *:[grid-area:1/1]">
+    <div ref={palco} className={cn("relative grid grid-cols-[minmax(0,1fr)] bg-ceu *:[grid-area:1/1]", primeira && "pt-16")}>
       <div className="sticky top-16 h-[calc(100svh-4rem)] self-start overflow-hidden select-none" aria-hidden="true">
         <picture>
-          <source media="(max-width: 767px)" srcSet="/img/cenas/geral/p00.webp" />
+          <source media="(max-width: 767px)" srcSet={endereco(abertura, 0, true)} />
           <img
-            src="/img/cenas/geral/g00.webp"
+            src={endereco(abertura, 0, false)}
             alt=""
-            fetchPriority="high"
-            className={cn("absolute inset-x-0 bottom-0 h-[max(56.25vw,calc((100%-25rem)/0.69))] w-full object-cover object-[67%_100%] transition-opacity duration-500 md:h-full md:object-[60%_100%]", pronta && "opacity-0")}
+            fetchPriority={primeira ? "high" : "auto"}
+            loading={primeira ? "eager" : "lazy"}
+            className={cn(
+              "absolute inset-x-0 bottom-0 w-full object-cover transition-opacity duration-500 md:h-full",
+              primeira ? "h-[max(56.25vw,min(140vw,calc((100%-22rem)/0.53)))] object-[93%_100%] md:object-[90%_100%]" : "h-[max(56.25vw,min(160vw,calc((100%-16rem)/0.69)))] object-[67%_100%] md:object-[60%_100%]",
+              pronta && "opacity-0",
+            )}
           />
         </picture>
         <canvas
@@ -77,7 +93,7 @@ export function Servicos() {
           className={cn("absolute inset-0 size-full touch-pan-y opacity-0 transition-opacity duration-500", pronta && "opacity-100", sob && "cursor-pointer")}
         />
         {/* Um ponto em cada equipamento. Clicar no equipamento faz o mesmo que clicar no ponto */}
-        {SERVICOS.map((s, i) => {
+        {servicos.map((s, i) => {
           const aqui = parada === i + 1;
           const aberto = sob === s.posto || aqui;
           return (
@@ -86,7 +102,7 @@ export function Servicos() {
               ref={marcar(s.posto)}
               className={cn(
                 "pointer-events-none absolute top-0 left-0 transition-opacity duration-300",
-                pronta && !pelaCamera && (aqui || (parada === 0 && NO_TOPO.includes(s.posto))) ? "opacity-100" : "opacity-0",
+                pronta && !pelaCamera && (aqui || (parada === 0 && clicaveis.includes(s.posto))) ? "opacity-100" : "opacity-0",
                 !aqui && "max-md:hidden",
               )}
             >
@@ -105,42 +121,72 @@ export function Servicos() {
         })}
       </div>
       <div className="pointer-events-none relative">
-        <section id="inicio" data-etapa className="faixa h-[110svh] pt-[clamp(20px,3.4vh,56px)]">
-          <h1 className="text-[clamp(2.35rem,min(6.6vw,10.6vh),6.4rem)] min-[375px]:max-md:text-[2.75rem] leading-[0.96] font-[650] tracking-[-0.05em]">
-            Programo o sistema.
-            <br />
-            Instalo o equipamento.
-          </h1>
-          <div className="mt-5 flex flex-wrap items-start justify-between gap-x-12 gap-y-5 md:mt-7">
-            <p className="max-w-[35rem] text-[clamp(1.1rem,1.5vw,1.3rem)] leading-snug text-pretty">
-              Sistema de ponto, NR-1 e o que mais a sua empresa precisar, no Rio de Janeiro. Se o projeto pede leitor facial, câmera ou cancela, eu instalo também.
-            </p>
-            <div className="pointer-events-auto flex gap-2 max-[374px]:*:px-2.5!">
-              <Button asChild className="h-12 px-4 text-base md:h-14 md:px-6 md:text-lg">
-                <a href="#orcamento">Pedir orçamento</a>
-              </Button>
-              <Button asChild variant="secondary" className="h-12 bg-white px-4 text-base hover:bg-white/70 has-[>svg]:px-4 md:h-14 md:text-lg md:has-[>svg]:px-6">
-                <a href="#servicos">
-                  Ver os serviços <ArrowDown className="max-[374px]:hidden" />
-                </a>
-              </Button>
-            </div>
-          </div>
-        </section>
-        <div id="servicos">
-          <h2 className="sr-only">Serviços</h2>
-          <nav aria-label="Serviços" className="sr-only">
-            {SERVICOS.map((s) => (
+        {children}
+        <div id={primeira ? "servicos" : undefined}>
+          {primeira && <h2 className="sr-only">{titulo}</h2>}
+          <nav aria-label={titulo} className="sr-only">
+            {servicos.map((s) => (
               <a key={s.posto} href={`#${s.posto}`} data-ir={s.posto}>
                 {s.nome}
               </a>
             ))}
           </nav>
-          {SERVICOS.map((s) => (
+          {servicos.map((s) => (
             <Parada key={s.posto} servico={s} pronta={pronta} acao={acaoDe(s)} acionar={() => acionar(s.posto)} />
           ))}
         </div>
       </div>
     </div>
+  );
+}
+
+const DOS_SISTEMAS = SISTEMAS.map((s) => s.posto);
+const DAS_INSTALACOES = INSTALACOES.map((s) => s.posto);
+const TITULO = "text-[clamp(2.35rem,min(6.6vw,10.6vh),6.4rem)] min-[375px]:max-md:text-[2.75rem] leading-[0.96] font-[650] tracking-[-0.05em]";
+const ABERTURA = "faixa h-[110svh] pt-[clamp(20px,3.4vh,56px)]";
+
+/** O topo da página e os sistemas. */
+export function Sistema() {
+  return (
+    <Palco abertura="sistema" servicos={SISTEMAS} postos={DOS_SISTEMAS} titulo="Sistemas">
+      <section id="inicio" data-etapa className={ABERTURA}>
+        <h1 className={TITULO}>
+          Programo o sistema
+          <br className="max-md:hidden" /> da sua empresa.
+        </h1>
+        <div className="mt-5 flex flex-wrap items-start justify-between gap-x-12 gap-y-5 md:mt-7">
+          <p className="max-w-[35rem] text-[clamp(1.1rem,1.5vw,1.3rem)] leading-snug text-pretty">
+            Sistema de ponto, NR-1, integrações e o que mais a sua empresa precisar, no Rio de Janeiro. Se o projeto pede equipamento, eu instalo também.
+          </p>
+          <div className="pointer-events-auto flex gap-2 max-[374px]:*:px-2.5!">
+            <Button asChild className="h-12 px-4 text-base md:h-14 md:px-6 md:text-lg">
+              <a href="#orcamento">Pedir orçamento</a>
+            </Button>
+            <Button asChild variant="secondary" className="h-12 bg-white px-4 text-base hover:bg-white/70 has-[>svg]:px-4 md:h-14 md:text-lg md:has-[>svg]:px-6">
+              <a href="#servicos">
+                Ver os sistemas <ArrowDown className="max-[374px]:hidden" />
+              </a>
+            </Button>
+          </div>
+        </div>
+      </section>
+    </Palco>
+  );
+}
+
+/** A segunda parte: o equipamento, para quem também precisa dele. */
+export function Instalacao() {
+  return (
+    <Palco abertura="geral" servicos={INSTALACOES} postos={DAS_INSTALACOES} titulo="Instalação de equipamentos">
+      <section id="instalacao" data-etapa className={cn(ABERTURA, "scroll-mt-16")}>
+        <h2 className={TITULO}>
+          E instalo
+          <br className="max-md:hidden" /> o equipamento.
+        </h2>
+        <p className="mt-5 max-w-[35rem] text-[clamp(1.1rem,1.5vw,1.3rem)] leading-snug text-pretty md:mt-7">
+          Se o projeto pede leitor facial, câmera ou cancela, eu monto, ligo e testo no local. Você trata com uma pessoa só, do sistema ao equipamento.
+        </p>
+      </section>
+    </Palco>
   );
 }

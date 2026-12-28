@@ -1,11 +1,11 @@
 import { useEffect, useRef, useState, type PointerEvent } from "react";
-import { Filme, type Posto } from "./filme";
+import { Filme, type Abertura, type Posto } from "./filme";
 
 /**
  * Liga as cenas da portaria à rolagem, ao mouse e ao toque. Só desenha enquanto está à vista;
  * se os quadros não chegarem, fica a imagem da portaria.
  */
-export function usePortaria(postos: Posto[]) {
+export function usePortaria(abertura: Abertura, postos: Posto[]) {
   const palco = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
   const marcas = useRef(new Map<Posto, HTMLElement>());
@@ -18,7 +18,7 @@ export function usePortaria(postos: Posto[]) {
 
   useEffect(() => {
     const [area, tela] = [palco.current!, canvas.current!];
-    const f = new Filme(tela, matchMedia("(prefers-reduced-motion: reduce)").matches, postos);
+    const f = new Filme(tela, matchMedia("(prefers-reduced-motion: reduce)").matches, abertura, postos);
     filme.current = f;
     f.aoMarcar = (posto, x, y) => {
       const marca = marcas.current.get(posto);
@@ -41,25 +41,44 @@ export function usePortaria(postos: Posto[]) {
       setParada(Math.round(x));
     };
     const naTela = new IntersectionObserver(([e]) => (e!.isIntersecting ? f.ligar() : f.desligar()));
-    let cancelado = false;
-    f.abrir().then(
-      () => {
-        if (cancelado) return;
-        addEventListener("scroll", rolar, { passive: true });
-        rolar();
-        naTela.observe(area);
-        setPronta(true);
+    let [cancelado, aberto, perto] = [false, false, false];
+    const abrir = async () => {
+      aberto = true;
+      try {
+        await f.abrir();
+      } catch (erro) {
+        console.warn("As cenas não chegaram, fica a imagem.", erro);
+        return;
+      }
+      if (cancelado) return;
+      rolar();
+      naTela.observe(area);
+      setPronta(true);
+    };
+    // As imagens só baixam quando a parte está a uma tela de distância
+    const aoLado = new IntersectionObserver(
+      ([e]) => {
+        perto = e!.isIntersecting;
+        if (perto && !aberto) void abrir();
+        else if (perto) rolar();
+        else f.guardar();
       },
-      (erro: unknown) => console.warn("As cenas não chegaram, fica a imagem.", erro),
+      { rootMargin: "100% 0px" },
     );
+    const aoRolar = () => {
+      if (perto) rolar();
+    };
+    addEventListener("scroll", aoRolar, { passive: true });
+    aoLado.observe(area);
     return () => {
       cancelado = true;
+      aoLado.disconnect();
       naTela.disconnect();
-      removeEventListener("scroll", rolar);
+      removeEventListener("scroll", aoRolar);
       f.fechar();
       filme.current = null;
     };
-  }, [postos]);
+  }, [abertura, postos]);
 
   const acionar = (posto: Posto) => setPelaCamera(filme.current?.acionar(posto) ?? false);
 

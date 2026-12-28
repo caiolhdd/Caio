@@ -1,7 +1,9 @@
 import marcas from "./marcas.json";
 
-export type Posto = "ponto" | "integracao" | "acesso" | "camera" | "cancela" | "sensores";
-type Cena = "geral" | Posto;
+export type Posto = "ponto" | "nr1" | "integracao" | "acesso" | "camera" | "cancela" | "sensores";
+/** As cenas que abrem cada parte: os sistemas e a instalação. */
+export type Abertura = "sistema" | "geral";
+type Cena = Abertura | Posto;
 type Caixa = { x: number; y: number; w: number; h: number };
 
 /** Quadros por cena. A câmera anda um pouco em cada um, e é isso que separa o que está perto do que está longe. */
@@ -9,32 +11,46 @@ const QUADROS = 22;
 const ULTIMO = QUADROS - 1;
 /** Onde cada equipamento está em cada quadro, de 0 a 1. Sai do `cenas/quadros.py`. */
 const MARCAS: Record<Cena, Partial<Record<Posto, number[]>>[]> = marcas;
-/** Os equipamentos que já aparecem na vista do topo. */
-export const NO_TOPO = Object.keys(MARCAS.geral[0]!) as Posto[];
+/** O que já aparece na cena de abertura e dá para clicar. */
+export const naAbertura = (abertura: Abertura) => Object.keys(MARCAS[abertura][0]!) as Posto[];
 /** Abaixo desta largura o cartão do serviço fica embaixo da cena, e não ao lado. */
 const ESTREITA = 768;
-/** No celular a cena do topo fica embaixo do texto: a altura dele e a fração da imagem que a haste erguida ocupa. */
-const TEXTO_DO_TOPO = 400;
-const HASTE_ERGUIDA = 0.69;
-const DURACAO = 1500;
-/** A cancela do topo abre e fecha sozinha: abre, espera, fecha e descansa. */
-const CICLO = { abre: 1500, espera: 4200, fecha: 5700, total: 8000 };
-/** O pedaço que não pode sair da tela quando ela corta a cena, de 0 (esquerda ou alto) a 1. */
-const FOCO: Record<Cena, { x: number; celular: number; y: number }> = {
-  geral: { x: 0.6, celular: 0.67, y: 1 },
-  ponto: { x: 0.8, celular: 0.86, y: 0.4 },
-  integracao: { x: 0.8, celular: 0.95, y: 0.5 },
-  acesso: { x: 0.7, celular: 0.76, y: 0.5 },
-  camera: { x: 0.8, celular: 0.9, y: 0 },
-  cancela: { x: 0.7, celular: 0.84, y: 0.7 },
-  sensores: { x: 0.6, celular: 0.6, y: 0.7 },
+type Enquadramento = {
+  /** O pedaço que não pode sair da tela quando ela corta a cena, de 0 (esquerda ou alto) a 1. */
+  x: number;
+  /** No celular cabe menos da cena: quando são dois valores, ela desliza de um ao outro durante a ação. */
+  celular: number | [number, number];
+  y: number;
+  /** Quanto tempo a ação leva quando é repetida. */
+  dura: number;
+};
+const CENAS: Record<Cena, Enquadramento> = {
+  sistema: { x: 0.9, celular: 0.93, y: 1, dura: 4500 },
+  ponto: { x: 0.8, celular: 0.97, y: 0.4, dura: 2600 },
+  nr1: { x: 0.8, celular: [0.72, 0.79], y: 0.3, dura: 2600 },
+  integracao: { x: 1, celular: [0.76, 1], y: 0.5, dura: 2600 },
+  geral: { x: 0.6, celular: 0.67, y: 1, dura: 1500 },
+  acesso: { x: 0.7, celular: 0.76, y: 0.5, dura: 1500 },
+  camera: { x: 0.8, celular: 0.9, y: 0, dura: 1500 },
+  cancela: { x: 0.7, celular: 0.84, y: 0.7, dura: 1500 },
+  sensores: { x: 0.6, celular: 0.6, y: 0.7, dura: 1500 },
+};
+
+/**
+ * A abertura anda sozinha: faz a ação, espera, volta e descansa.
+ * No celular ela fica embaixo do texto: `texto` é a altura dele, e `usa`, a parte da imagem com desenho, de baixo para cima.
+ * `teto` limita a altura da imagem, em larguras da tela, para o assunto caber.
+ */
+const ABERTURAS: Record<Abertura, { texto: number; usa: number; teto: number; espera: number; volta: number; descansa: number }> = {
+  sistema: { texto: 352, usa: 0.53, teto: 1.4, espera: 5000, volta: 700, descansa: 600 },
+  geral: { texto: 256, usa: 0.69, teto: 1.6, espera: 2700, volta: 1500, descansa: 2300 },
 };
 
 const limitar = (v: number) => Math.min(1, Math.max(0, v));
 const rampa = (v: number, de: number, ate: number) => limitar((v - de) / (ate - de));
 const suave = (t: number) => t * t * (3 - 2 * t);
 
-const endereco = (pasta: string, quadro: number, pequena: boolean) => `/img/cenas/${pasta}/${pequena ? "p" : "g"}${String(quadro).padStart(2, "0")}.webp`;
+export const endereco = (pasta: string, quadro: number, pequena: boolean) => `/img/cenas/${pasta}/${pequena ? "p" : "g"}${String(quadro).padStart(2, "0")}.webp`;
 
 /** Os quadros de uma cena. O primeiro e o último chegam antes, para a cena nunca aparecer vazia. */
 class Rolo {
@@ -81,6 +97,7 @@ export class Filme {
   private mouse = { x: 0, y: 0, querX: 0, querY: 0 };
   private quadro = 0;
   private antes = 0;
+  private comeco = 0;
   private desenhado = "";
   /** Recebe onde cada equipamento está na tela. */
   aoMarcar?: (posto: Posto, x: number, y: number) => void;
@@ -89,10 +106,11 @@ export class Filme {
     private readonly canvas: HTMLCanvasElement,
     /** Com "reduzir movimento", cada cena já aparece no fim da ação e nada anda sozinho. */
     private readonly parado: boolean,
+    private readonly abertura: Abertura,
     postos: Posto[],
   ) {
     this.tela = canvas.getContext("2d", { alpha: false })!;
-    this.cenas = ["geral", ...postos];
+    this.cenas = [abertura, ...postos];
     this.andou = this.cenas.map(() => 0);
     this.fundo = getComputedStyle(canvas).getPropertyValue("--color-ceu");
     this.medidor = new ResizeObserver(() => this.medir());
@@ -123,17 +141,22 @@ export class Filme {
     }
   }
 
+  /** Longe da tela, as imagens saem da memória. */
+  guardar() {
+    this.rolos.clear();
+  }
+
   /** Espera o primeiro quadro chegar, para o canvas entrar no lugar da imagem sem piscar. */
   async abrir() {
     const img = new Image();
-    img.src = endereco("geral", 0, this.estreita);
+    img.src = endereco(this.abertura, 0, this.estreita);
     await img.decode();
     this.carregar();
   }
 
   ligar() {
     if (this.quadro) return;
-    this.antes = performance.now();
+    this.antes = this.comeco = performance.now();
     const passo = (agora: number) => {
       this.quadro = requestAnimationFrame(passo);
       this.andar(agora);
@@ -197,27 +220,31 @@ export class Filme {
   /** Onde a imagem da cena cai na tela: cobre o espaço dela, sem perder o que importa. */
   private caixa(i: number): Caixa {
     const { w: W, h: H } = this.tamanho;
-    const foco = FOCO[this.cenas[i]!];
-    const altura = !this.estreita ? H : i === 0 ? (H - TEXTO_DO_TOPO) / HASTE_ERGUIDA : H * 0.62;
+    const foco = CENAS[this.cenas[i]!];
+    const { texto, usa, teto } = ABERTURAS[this.abertura];
+    const altura = !this.estreita ? H : i === 0 ? Math.min(W * teto, (H - texto) / usa) : H * 0.62;
     const alto = this.estreita && i === 0 ? H - altura : 0;
     // Um respiro para o mouse e, na saída, a aproximação que leva à próxima cena
     const zoom = this.parado ? 1 : 1.025 + 0.06 * suave(rampa(this.posicao, i + 0.15, i + 0.6));
     const base = Math.max(W / 16, altura / 9);
     const [w, h] = [16 * base * zoom, 9 * base * zoom];
-    return { x: (W - w) * (this.estreita ? foco.celular : foco.x) - this.mouse.x * W * 0.008, y: alto + (altura - h) * foco.y, w, h };
+    const [de, ate] = !this.estreita ? [foco.x, foco.x] : typeof foco.celular === "number" ? [foco.celular, foco.celular] : foco.celular;
+    return { x: (W - w) * (de + (ate - de) * this.andou[i]!) - this.mouse.x * W * 0.008, y: alto + (altura - h) * foco.y, w, h };
   }
 
   private querDe(i: number, agora: number) {
     if (this.acao?.cena === i) {
-      const t = (agora - this.acao.desde) / DURACAO;
+      const t = (agora - this.acao.desde) / CENAS[this.cenas[i]!].dura;
       if (t < 1) return this.parado ? Number(t > 0.5) : suave(t);
       this.acao = undefined;
     }
     if (this.parado) return 1;
     if (i > 0) return rampa(this.posicao, i - 0.5, i - 0.04);
-    const t = agora % CICLO.total;
-    const sozinha = t < CICLO.abre ? t / CICLO.abre : t < CICLO.espera ? 1 : 1 - rampa(t, CICLO.espera, CICLO.fecha);
-    return Math.max(suave(sozinha), rampa(this.posicao, 0, 0.25));
+    const { espera, volta, descansa } = ABERTURAS[this.abertura];
+    const { dura } = CENAS[this.abertura];
+    const t = (agora - this.comeco) % (dura + espera + volta + descansa);
+    const sozinha = Math.min(t / dura, 1 - rampa(t, dura + espera, dura + espera + volta));
+    return Math.max(suave(limitar(sozinha)), rampa(this.posicao, 0, 0.25));
   }
 
   private andar(agora: number) {

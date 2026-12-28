@@ -14,7 +14,7 @@ import cv2
 from desenho import desenhar, ler, paleta
 
 LARGURAS = {"g": 1920, "p": 1440}  # computador e celular
-ILUSTRACOES = ("financeiro", "estoque", "ingresso")  # um quadro só, ao lado do texto do projeto
+ILUSTRACOES = ("fila", "financeiro", "estoque", "ingresso")  # um quadro só, ao lado do texto do projeto
 QUALIDADE = [cv2.IMWRITE_WEBP_QUALITY, 82]
 
 

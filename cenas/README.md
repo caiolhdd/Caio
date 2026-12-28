@@ -8,7 +8,7 @@ Cada cena é montada em 3D no Blender, sai em camadas (cor, luz, distância) e v
 - `desenho.py`: transforma as camadas em desenho
 - `quadros.py`: grava as imagens em `public/img/cenas/` e as posições em `src/portaria/marcas.json`
 
-São 22 instantes por cena, igualmente espaçados; `pela-camera` usa só `t = 1`. As ilustrações dos projetos (`financeiro`, `estoque` e `ingresso`) também, em 1440 × 1200.
+São 22 instantes por cena, igualmente espaçados; `pela-camera` usa só `t = 1`. As ilustrações dos projetos (`fila`, `financeiro`, `estoque` e `ingresso`) também, em 1440 × 1200.
 
 ```sh
 pip install bpy opencv-python OpenEXR numpy   # bpy pede a versão do Python do Blender

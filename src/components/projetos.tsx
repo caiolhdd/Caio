@@ -11,12 +11,12 @@ const obra = (id: string) => CAMPO.find((p) => p.id === id)!;
 
 /** Sistema não tem foto de obra: entra um desenho do que ele resolve, dito como ilustração. */
 const ILUSTRACAO = {
-  inugg: { src: "/img/cenas/ponto/g21.webp", alt: "Ilustração: na fila do ponto, uma funcionária passa o crachá e a batida é registrada" },
+  inugg: { src: "/img/cenas/ponto/g21.webp", alt: "Ilustração: no computador, o cartão de ponto da semana aparece preenchido, com as horas prontas para a folha", corte: "object-right" },
   financeiro: { src: "/img/projetos/financeiro.webp", alt: "Ilustração: no computador, boletos, baixas e cobranças aparecem conferidos, com o mês fechado" },
   estoque: { src: "/img/projetos/estoque.webp", alt: "Ilustração: ao lado das prateleiras, um funcionário leva uma caixa e a saída fica registrada" },
   ingressoswap: { src: "/img/projetos/ingresso.webp", alt: "Ilustração: na entrada de um show, uma pessoa entrega o ingresso para outra" },
-  obramax: { src: "/img/cenas/sensores/g21.webp", alt: "Ilustração: um técnico passa o fio do laço indutivo no piso, ao lado da cancela" },
-} satisfies Record<string, Foto>;
+  obramax: { src: "/img/cenas/sensores/g21.webp", alt: "Ilustração: um técnico passa o fio do laço indutivo no piso, ao lado da cancela", corte: "object-[80%_50%]" },
+} satisfies Record<string, Foto & { corte?: string }>;
 
 /** Quantos itens da conferência aparecem na página; o resto fica na ficha. */
 const TESTES: Record<string, [de: number, ate: number]> = { technipfmc: [5, 9], obramax: [3, 6], vibra: [0, 3] };
@@ -34,8 +34,8 @@ function Fotos({ projeto: p }: { projeto: Projeto }) {
   );
 }
 
-function Ilustracao({ foto }: { foto: Foto }) {
-  return <img src={foto.src} alt={foto.alt} loading="lazy" className="aspect-[6/5] h-auto w-full rounded-2xl object-cover object-[80%_50%]" />;
+function Ilustracao({ foto }: { foto: Foto & { corte?: string } }) {
+  return <img src={foto.src} alt={foto.alt} loading="lazy" className={cn("aspect-[6/5] h-auto w-full rounded-2xl object-cover", foto.corte)} />;
 }
 
 /** Um projeto inteiro na página: o problema, o trabalho e o resultado, ao lado do que foi instalado. */
@@ -136,41 +136,48 @@ export function Projetos() {
   const inugg = sistema("inugg");
   const ingressoswap = sistema("ingressoswap");
   return (
-    <>
-      <section id="projetos" className="faixa pt-[clamp(64px,8vw,120px)]">
-        <h2 className="text-[clamp(2.6rem,7vw,6.4rem)] leading-[0.95] font-[650] tracking-[-0.05em] text-balance">Projetos que eu entreguei</h2>
-        <p className="mt-5 mb-12 max-w-[38rem] text-xl leading-snug text-pretty md:mb-16">Sistemas no ar e equipamentos funcionando, do problema da empresa até o teste final.</p>
-        <Caso
-          projeto={inugg}
-          midia={<Ilustracao foto={ILUSTRACAO.inugg} />}
-          textos={{
-            problema: inugg.solucoes[1]!.problema,
-            fiz: "Desenvolvi a apuração da jornada, os portais do funcionário e do gestor, a avaliação da NR-1 e o canal de denúncias. Integrei tudo à API da Secullum, de onde vêm as batidas.",
-            resultado: `${inugg.solucoes[0]!.resultado} ${inugg.solucoes[1]!.resultado}`,
-          }}
-        >
-          <Papel>{inugg.papel!}</Papel>
-          <LinkDoProjeto href={inugg.link!.href}>Conhecer o INUGG</LinkDoProjeto>
-        </Caso>
-        <Caso ancora="financeiro" projeto={sistema("financeiro")} virado midia={<Ilustracao foto={ILUSTRACAO.financeiro} />}>
-          <DiasEmHoras />
-        </Caso>
-        <Caso projeto={sistema("estoque")} midia={<Ilustracao foto={ILUSTRACAO.estoque} />} />
-        <Caso projeto={ingressoswap} virado midia={<Ilustracao foto={ILUSTRACAO.ingressoswap} />}>
-          <Papel>{ingressoswap.papel!}</Papel>
-          <LinkDoProjeto href={ingressoswap.link!.href}>{ingressoswap.link!.texto}</LinkDoProjeto>
-        </Caso>
-      </section>
-      <section aria-label="Instalações" className="faixa">
-        {["technipfmc", "vibra", "obramax", "cftv"].map((id, i) => {
-          const p = obra(id);
-          return (
-            <Caso key={id} projeto={p} virado={i % 2 === 1} midia={p.fotos ? <Fotos projeto={p} /> : <Ilustracao foto={ILUSTRACAO.obramax} />}>
-              <Conferencia projeto={p} />
-            </Caso>
-          );
-        })}
-      </section>
-    </>
+    <section id="projetos" className="faixa pt-[clamp(64px,8vw,120px)]">
+      <h2 className="text-[clamp(2.6rem,7vw,6.4rem)] leading-[0.95] font-[650] tracking-[-0.05em] text-balance">Sistemas que eu entreguei</h2>
+      <p className="mt-5 mb-12 max-w-[38rem] text-xl leading-snug text-pretty md:mb-16">Do problema da empresa até o sistema em uso todo dia.</p>
+      <Caso
+        projeto={inugg}
+        midia={<Ilustracao foto={ILUSTRACAO.inugg} />}
+        textos={{
+          problema: inugg.solucoes[1]!.problema,
+          fiz: "Desenvolvi a apuração da jornada, os portais do funcionário e do gestor, a avaliação da NR-1 e o canal de denúncias. Integrei tudo à API da Secullum, de onde vêm as batidas.",
+          resultado: `${inugg.solucoes[0]!.resultado} ${inugg.solucoes[1]!.resultado}`,
+        }}
+      >
+        <Papel>{inugg.papel!}</Papel>
+        <LinkDoProjeto href={inugg.link!.href}>Conhecer o INUGG</LinkDoProjeto>
+      </Caso>
+      <Caso ancora="financeiro" projeto={sistema("financeiro")} virado midia={<Ilustracao foto={ILUSTRACAO.financeiro} />}>
+        <DiasEmHoras />
+      </Caso>
+      <Caso projeto={sistema("estoque")} midia={<Ilustracao foto={ILUSTRACAO.estoque} />} />
+      <Caso projeto={ingressoswap} virado midia={<Ilustracao foto={ILUSTRACAO.ingressoswap} />}>
+        <Papel>{ingressoswap.papel!}</Papel>
+        <LinkDoProjeto href={ingressoswap.link!.href}>{ingressoswap.link!.texto}</LinkDoProjeto>
+      </Caso>
+    </section>
+  );
+}
+
+/** As instalações feitas, com foto e o que foi conferido. */
+export function Instalacoes() {
+  return (
+    <section aria-labelledby="instalacoes" className="faixa pt-[clamp(64px,8vw,120px)]">
+      <h2 id="instalacoes" className="titulo mb-12 md:mb-16">
+        Instalações que eu entreguei
+      </h2>
+      {["technipfmc", "vibra", "obramax", "cftv"].map((id, i) => {
+        const p = obra(id);
+        return (
+          <Caso key={id} projeto={p} virado={i % 2 === 1} midia={p.fotos ? <Fotos projeto={p} /> : <Ilustracao foto={ILUSTRACAO.obramax} />}>
+            <Conferencia projeto={p} />
+          </Caso>
+        );
+      })}
+    </section>
   );
 }
