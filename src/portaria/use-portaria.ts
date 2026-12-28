@@ -32,7 +32,8 @@ export function usePortaria(postos: Posto[]) {
       for (const [i, e] of etapas.entries()) {
         const inicio = e.offsetTop + top;
         if (inicio + e.offsetHeight > 0) {
-          x = i + Math.max(0, -inicio / e.offsetHeight);
+          // Depois da última etapa não há outra cena: ela fica até sair da tela
+          x = Math.min(etapas.length - 1, i + Math.max(0, -inicio / e.offsetHeight));
           break;
         }
       }
