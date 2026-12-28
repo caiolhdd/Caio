@@ -9,7 +9,7 @@ npm run build   # confere os tipos e gera dist/
 ```
 
 - `src/content/`: todo o texto, os serviços e os contatos
-- `src/components/`: uma seção por arquivo; `portaria` é o topo com os seis serviços
+- `src/components/`: uma seção por arquivo; `portaria` tem as cenas dos sistemas (topo) e da instalação
 - `src/portaria/filme.ts`: passa os quadros das cenas num canvas, conforme a rolagem; `use-portaria` liga isso à página
 - `cenas/`: como os quadros são feitos (leia `cenas/README.md`)
 - `src/components/ui/`: componentes do shadcn
