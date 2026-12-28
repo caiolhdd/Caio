@@ -1,10 +1,10 @@
 import { domAnimation, LazyMotion, MotionConfig } from "motion/react";
 import { StrictMode } from "react";
 import { Cabecalho } from "@/components/cabecalho";
-import { Entrega } from "@/components/entrega";
 import { Obras } from "@/components/obras";
 import { Orcamento } from "@/components/orcamento";
 import { Servicos } from "@/components/portaria";
+import { Projetos } from "@/components/projetos";
 import { Quem } from "@/components/quem";
 import { RolagemSuave } from "@/components/rolagem";
 import { Empresas, Sistemas } from "@/components/sistemas";
@@ -20,8 +20,8 @@ export function Pagina() {
           <main>
             <Servicos />
             <Sistemas />
+            <Projetos />
             <Empresas />
-            <Entrega />
             <Quem />
           </main>
           <Orcamento />

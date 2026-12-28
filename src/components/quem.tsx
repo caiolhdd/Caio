@@ -64,7 +64,7 @@ export function Quem() {
         </div>
       </div>
       <div className="faixa bg-white py-14 md:py-20">
-        <h3 className="subtitulo">Marcas de equipamento que eu conheço</h3>
+        <h3 className="subtitulo">Fabricantes com que trabalho</h3>
         <Marcas logos={MARCAS} area={3600} className="mt-8 justify-between" />
       </div>
     </section>

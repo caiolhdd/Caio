@@ -59,7 +59,7 @@ export function usePortaria(postos: Posto[]) {
         setParada(chegou);
         // Ao chegar, o equipamento funciona uma vez sozinho
         const posto = postos[chegou - 1];
-        if (!parado && posto && posto !== "camera" && posto !== "sistema" && Math.abs(etapa - chegou) < 0.05 && !vistos.has(posto)) {
+        if (!parado && posto && posto !== "camera" && Math.abs(etapa - chegou) < 0.05 && !vistos.has(posto)) {
           vistos.add(posto);
           p.acionar(posto);
         }

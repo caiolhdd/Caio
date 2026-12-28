@@ -142,24 +142,6 @@
   }
 }
 
-/* A tela do sistema se levanta ao entrar e volta a deitar ao sair por baixo. */
-@utility levantar {
-  @media (prefers-reduced-motion: no-preference) {
-    @supports (animation-timeline: view()) {
-      animation: levantar linear both;
-      animation-timeline: view();
-      animation-range: entry 0% cover 45%;
-      transform-origin: 50% 100%;
-    }
-  }
-}
-
-@keyframes levantar {
-  from {
-    transform: perspective(1400px) rotateX(24deg) scale(0.9);
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

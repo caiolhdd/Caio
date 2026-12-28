@@ -207,13 +207,6 @@ export const CAMPO: Projeto[] = [
 
 export const PROJETOS = [...SOFTWARE, ...CAMPO];
 
-/** Telas reais do INUGG, publicadas em inugg.com.br. */
-export const TELAS = [
-  { id: "ausencias", src: "/img/inugg-ausencias.webp", largura: 1350, altura: 607, alt: "Tela do INUGG que compara ausências e horas extras de cada setor, com o menu do sistema ao lado" },
-  { id: "jornada", src: "/img/inugg-jornada.webp", largura: 1350, altura: 607, alt: "Tela do INUGG com o cumprimento da jornada, a ausência e a hora extra média por setor" },
-  { id: "risco", src: "/img/inugg-risco.webp", largura: 1166, altura: 560, alt: "Tela do INUGG que cruza as faltas de cada setor com o risco psicossocial da NR-1" },
-] as const;
-
 export const SKILLS = [
   { nome: "Telas", itens: ["TypeScript", "JavaScript", "React", "Vue.js", "HTML", "CSS", "UI e UX"] },
   { nome: "Regras e integrações", itens: ["PHP", "Java", "APIs", "n8n", "Ferramentas de IA"] },

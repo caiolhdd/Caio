@@ -107,7 +107,7 @@ export function Servicos() {
           </h1>
           <div className="mt-5 flex flex-wrap items-start justify-between gap-x-12 gap-y-5 md:mt-7">
             <p className="max-w-[35rem] text-[clamp(1.1rem,1.5vw,1.3rem)] leading-snug text-pretty">
-              Sistemas sob medida e integrações para a sua empresa, no Rio de Janeiro. Se o projeto pede leitor facial, câmera ou cancela, eu instalo também.
+              Sistema de ponto, NR-1 e o que mais a sua empresa precisar, no Rio de Janeiro. Se o projeto pede leitor facial, câmera ou cancela, eu instalo também.
             </p>
             <div className="pointer-events-auto flex gap-2 max-[374px]:*:px-2.5!">
               <Button asChild className="h-12 px-4 text-base md:h-14 md:px-6 md:text-lg">

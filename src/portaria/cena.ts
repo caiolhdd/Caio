@@ -2,30 +2,54 @@ import * as T from "three";
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
 import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
-import { TELAS } from "@/content/site";
+import { Pessoa, type Aparencia } from "./pessoa";
 
-export type Posto = "sistema" | "integracao" | "acesso" | "camera" | "cancela";
+export type Posto = "ponto" | "integracao" | "acesso" | "camera" | "cancela" | "sensores";
 
 /** De onde a câmera olha em cada parada. */
 type Vista = { de: [number, number, number]; para: [number, number, number]; lente: number };
 const GERAL: Vista = { de: [4.4, 10, 24.5], para: [-0.3, 0.9, -1.2], lente: 27 };
 const VISTAS: Record<Posto, Vista> = {
   cancela: { de: [0.6, 3.4, 11.4], para: [-6.2, 1.2, 0.2], lente: 30 },
-  acesso: { de: [2.6, 2.1, 5.4], para: [0.35, 1.45, 0], lente: 30 },
+  sensores: { de: [-9.7, 4.7, 7.4], para: [-5.8, 0.4, 0.3], lente: 33 },
+  acesso: { de: [4.5, 2.2, 4.7], para: [0.6, 1.3, 0.25], lente: 32 },
   camera: { de: [4.6, 1.15, 5], para: [1.7, 2.45, 0.4], lente: 32 },
-  sistema: { de: [4.9, 2.1, 4.6], para: [4.75, 1.55, -3], lente: 32 },
-  integracao: { de: [3.1, 2.5, 2.2], para: [6.1, 1.1, -3], lente: 34 },
+  ponto: { de: [5.7, 2.2, 3.6], para: [3.35, 1.35, -1.9], lente: 36 },
+  integracao: { de: [6.75, 2.4, 0.3], para: [6.2, 1.15, -3.4], lente: 41 },
 };
 const OLHO_DA_CAMERA: Vista = { de: [1.9, 2.55, 0.75], para: [-3.4, 0, 3.2], lente: 62 };
 
 /** Onde se clica: a caixa em volta de cada equipamento e o ponto que o marca. */
 const ALVOS: Record<Posto, { centro: [number, number, number]; tamanho: [number, number, number]; ponto: [number, number, number] }> = {
-  sistema: { centro: [4.35, 1.6, -3.6], tamanho: [3.7, 2.6, 1.9], ponto: [4.35, 2.2, -4] },
+  ponto: { centro: [3.6, 1.1, -1.5], tamanho: [2.8, 2.1, 1.2], ponto: [2.36, 1.72, -1.25] },
   integracao: { centro: [6.72, 1.08, -3.7], tamanho: [0.8, 2, 0.9], ponto: [6.72, 2.15, -3.4] },
-  acesso: { centro: [0.75, 1.3, 0.1], tamanho: [2.5, 2.5, 0.5], ponto: [1.02, 1.83, 0.2] },
+  acesso: { centro: [0.75, 1.3, 0.4], tamanho: [2.5, 2.5, 1.3], ponto: [1.02, 1.83, 0.2] },
   camera: { centro: [1.9, 3, 0.6], tamanho: [0.7, 0.6, 0.7], ponto: [1.9, 2.85, 0.75] },
-  cancela: { centro: [-6.3, 0.8, 0.2], tamanho: [4, 1.7, 0.9], ponto: [-4.75, 1.15, 0.3] },
+  cancela: { centro: [-6.3, 0.8, 0.3], tamanho: [4, 1.2, 0.5], ponto: [-4.75, 1.15, 0.3] },
+  sensores: { centro: [-6.3, 0.2, -0.3], tamanho: [4.6, 0.5, 3.2], ponto: [-6.45, 0.05, -0.75] },
 };
+
+/** O laço cortado no asfalto, com os cantos chanfrados, e o rabicho até a cancela. */
+const LACO: [number, number][] = [[-4.98, 0.12], [-5.3, -0.1], [-5.6, -0.32], [-5.6, -1.2], [-5.8, -1.4], [-7.2, -1.4], [-7.4, -1.2], [-7.4, -0.3], [-7.2, -0.1], [-5.82, -0.1], [-5.6, -0.32]];
+/** Onde ficam as fotocélulas: os dois postes e a linha do feixe. */
+const FEIXE = { esquerda: -8.3, direita: -4.55, altura: 0.4, z: 1.15 } as const;
+
+/** O lugar de cada um na fila do ponto, do relógio para trás. */
+const FILA: [number, number][] = [[3.0, -1.5], [3.72, -1.5], [4.44, -1.5]];
+const OLHAR = { relogio: -Math.PI / 2, parede: Math.PI, rua: -Math.PI / 2 } as const;
+/** Em quantos pedaços o fio é desenhado: é o que faz ele crescer aos poucos. */
+const PEDACOS = 220;
+const TECNICO_PARADO: [number, number] = [-3.72, 0.75];
+
+const EQUIPE = {
+  fila: [
+    { pele: "#8a5a3c", cabelo: "#17120f", camisa: "#2f6fed", calca: "#28323a", cracha: true },
+    { pele: "#e2ae8a", cabelo: "#5a3220", camisa: "#f2f2ee", calca: "#39464d", cracha: true },
+    { pele: "#5f3b28", cabelo: "#100d0c", camisa: "#e2574c", calca: "#22292e", cracha: true },
+  ],
+  visita: { pele: "#c98d66", cabelo: "#241812", camisa: "#0f9d6a", calca: "#2b353b" },
+  tecnico: { pele: "#a86f4b", cabelo: "#17120f", camisa: "#ff7a1a", calca: "#26343f", capacete: true },
+} satisfies Record<string, Aparencia | Aparencia[]>;
 
 const COR = {
   parede: "#eef0ee",
@@ -84,11 +108,24 @@ export class Portaria {
   private porta!: T.Group;
   private domo!: T.Group;
   private cone!: T.Mesh;
-  private tela!: T.MeshBasicMaterial;
+  private registro!: { tela: T.CanvasTexture; relogio: T.CanvasTexture };
+  private fila: Pessoa[] = [];
+  private visita!: Pessoa;
+  /** A luz do leitor no rosto de quem está sendo identificado. */
+  private leitura!: T.Mesh<T.BufferGeometry, T.MeshBasicMaterial>;
+  private lendo = 0;
+  private tecnico!: Pessoa;
+  private feixe!: T.Mesh<T.BufferGeometry, T.MeshBasicMaterial>;
+  private fio!: T.Mesh<T.BufferGeometry, T.MeshBasicMaterial>;
+  /** Quanto do laço já foi passado, de 0 a 1, e se as fotocélulas estão ligadas. */
+  private passado = 1;
+  private ligado = { fio: 1, feixe: true };
+  private instalando = false;
+  private batendo = false;
+  private semBater = 0;
   private rostos!: { espera: T.Texture; liberado: T.Texture };
   private visor!: T.MeshBasicMaterial;
   private pulsos: { ponto: T.Mesh; curva: T.CurvePath<T.Vector3>; fase: number }[] = [];
-  private telas: T.Texture[] = [];
 
   private etapa = 0;
   private etapaSuave = 0;
@@ -97,7 +134,6 @@ export class Portaria {
   private vanEsperando = false;
   private envio = 0;
   private percorrido = 0;
-  private telaAtual = 0;
   private relogios = new Set<ReturnType<typeof setTimeout>>();
   private quadro = 0;
   private antes = 0;
@@ -123,6 +159,8 @@ export class Portaria {
     this.acesso();
     this.vigilancia();
     this.sala();
+    this.sensores();
+    this.pessoas();
     this.cabos();
     for (const grupo of [this.cena, this.haste, this.van, this.porta]) this.fundir(grupo);
     for (const posto of postos) {
@@ -397,13 +435,22 @@ export class Portaria {
 
   private sala() {
     const { grafite, aco, branco, vidro } = this.mat;
-    // Tela grande na parede do fundo
+    // Tela grande na parede do fundo e relógio de ponto na lateral: mostram a mesma batida
     this.caixa(grafite, [3.5, 1.86, 0.09], [4.35, 1.95, -4.13], 0.05);
-    this.tela = new T.MeshBasicMaterial({ color: "#ffffff", toneMapped: false });
-    const painel = new T.Mesh(new T.PlaneGeometry(3.38, 1.74), this.tela);
-    painel.position.set(4.35, 1.95, -4.08);
-    this.cena.add(painel);
-    this.carregarTelas();
+    this.registro = { tela: this.lousa(1360, 700), relogio: this.lousa(420, 300) };
+    const visor = (mapa: T.Texture, l: number, a: number) => {
+      const v = new T.Mesh(new T.PlaneGeometry(l, a), new T.MeshBasicMaterial({ map: mapa, toneMapped: false }));
+      this.cena.add(v);
+      return v;
+    };
+    visor(this.registro.tela, 3.38, 1.74).position.set(4.35, 1.95, -4.08);
+    this.caixa(grafite, [0.09, 0.44, 0.36], [2.32, 1.33, -1.25], 0.035);
+    const relogio = visor(this.registro.relogio, 0.29, 0.207);
+    relogio.position.set(2.368, 1.41, -1.25);
+    relogio.rotation.y = Math.PI / 2;
+    this.caixa(this.led(COR.verde, 1.5), [0.01, 0.018, 0.2], [2.366, 1.2, -1.25], 0.004).castShadow = false;
+    this.cilindro(aco, 0.02, 1.5, [2.31, 2.3, -1.25]);
+    this.mostrarBatida(false);
     // Mesa e notebook
     this.caixa(branco, [2.3, 0.06, 0.85], [4.2, 0.86, -2.75], 0.02);
     for (const px of [3.15, 5.25]) this.caixa(grafite, [0.05, 0.74, 0.7], [px, 0.48, -2.75], 0.01);
@@ -419,39 +466,82 @@ export class Portaria {
     }
   }
 
-  /** As telas reais do INUGG, sobre branco e na proporção do monitor. */
-  private carregarTelas() {
-    TELAS.forEach((t, i) => {
-      const img = new Image();
-      img.onload = () => {
-        const c = document.createElement("canvas");
-        c.width = 1360;
-        c.height = 700;
-        const g = c.getContext("2d")!;
-        g.fillStyle = "#fff";
-        g.fillRect(0, 0, c.width, c.height);
-        const escala = Math.min(c.width / t.largura, c.height / t.altura);
-        g.drawImage(img, 0, 0, t.largura * escala, t.altura * escala);
-        const tex = new T.CanvasTexture(c);
-        tex.colorSpace = T.SRGBColorSpace;
-        tex.anisotropy = 8;
-        this.telas[i] = tex;
-        this.descartar.push(tex);
-        if (i === this.telaAtual) this.mostrarTela();
-      };
-      img.src = t.src;
-    });
+  private lousa(largura: number, altura: number) {
+    const c = document.createElement("canvas");
+    c.width = largura;
+    c.height = altura;
+    const t = new T.CanvasTexture(c);
+    t.colorSpace = T.SRGBColorSpace;
+    t.anisotropy = 8;
+    this.descartar.push(t);
+    return t;
   }
 
-  private mostrarTela() {
-    this.tela.map = this.telas[this.telaAtual] ?? null;
-    this.tela.needsUpdate = true;
+  /** A batida aparece no relógio de ponto e na tela da sala ao mesmo tempo. */
+  private mostrarBatida(ok: boolean) {
+    const hora = new Date().toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" });
+    for (const t of [this.registro.relogio, this.registro.tela]) {
+      const { width: l, height: a } = t.image as HTMLCanvasElement;
+      const g = (t.image as HTMLCanvasElement).getContext("2d")!;
+      g.fillStyle = ok ? "#0f9d58" : "#10181b";
+      g.fillRect(0, 0, l, a);
+      g.fillStyle = "#fff";
+      g.textAlign = "center";
+      g.font = `600 ${a * 0.46}px "Host Grotesk Variable", sans-serif`;
+      g.fillText(hora, l / 2, a * 0.55);
+      g.font = `500 ${a * 0.125}px "Host Grotesk Variable", sans-serif`;
+      g.fillText(ok ? "Ponto registrado" : "Aproxime o crachá", l / 2, a * 0.8);
+      t.needsUpdate = true;
+    }
+  }
+
+  private sensores() {
+    const curva = new T.CurvePath<T.Vector3>();
+    const v = LACO.map(([x, z]) => new T.Vector3(x, 0, z));
+    for (let i = 1; i < v.length; i++) curva.add(new T.LineCurve3(v[i - 1]!, v[i]!));
+    // O corte no asfalto, aberto, e o fio que vai dentro dele
+    const corte = new T.Mesh(new T.TubeGeometry(curva, PEDACOS, 0.06, 6), new T.MeshBasicMaterial({ color: "#1d2427" }));
+    corte.scale.y = 0.06;
+    corte.position.y = -0.034;
+    this.fio = new T.Mesh(new T.TubeGeometry(curva, PEDACOS, 0.028, 6), new T.MeshBasicMaterial({ toneMapped: false }));
+    this.fio.position.y = -0.022;
+    this.feixe = new T.Mesh(new T.CylinderGeometry(0.014, 0.014, 1, 8).rotateZ(Math.PI / 2), new T.MeshBasicMaterial({ toneMapped: false, transparent: true, opacity: 0.8 }));
+    this.feixe.position.set(0, FEIXE.altura, FEIXE.z);
+    this.cena.add(corte, this.fio, this.feixe);
+  }
+
+  private pessoas() {
+    // Sombra de contato desenhada: quem anda o tempo todo não faz a sombra da cena ser refeita
+    const c = document.createElement("canvas");
+    c.width = c.height = 128;
+    const g = c.getContext("2d")!;
+    const mancha = g.createRadialGradient(64, 64, 6, 64, 64, 62);
+    mancha.addColorStop(0, "rgb(16 24 27 / 0.5)");
+    mancha.addColorStop(1, "rgb(16 24 27 / 0)");
+    g.fillStyle = mancha;
+    g.fillRect(0, 0, 128, 128);
+    const mapa = new T.CanvasTexture(c);
+    this.descartar.push(mapa);
+    const sombra = new T.MeshBasicMaterial({ map: mapa, transparent: true, depthWrite: false });
+    const piso = (x: number, z: number) => (x < -4.24 || x > 7.7 || z > 1.08 ? -0.04 : x > 2.27 && z < -0.05 ? 0.135 : 0.1);
+    const criar = (a: Aparencia, [x, z]: [number, number], rumo: number) => {
+      const p = new Pessoa(a, sombra, piso).por(x, z, rumo);
+      this.cena.add(p.grupo);
+      return p;
+    };
+    this.fila = EQUIPE.fila.map((a, i) => criar(a, FILA[i]!, OLHAR.relogio));
+    this.visita = criar(EQUIPE.visita, [1.02, 0.92], OLHAR.parede);
+    const facho = new T.ConeGeometry(0.2, 0.62, 4, 1, true).rotateY(Math.PI / 4).rotateX(-Math.PI / 2);
+    this.leitura = new T.Mesh(facho, new T.MeshBasicMaterial({ color: COR.verde, transparent: true, opacity: 0, depthWrite: false, side: T.DoubleSide }));
+    this.leitura.position.set(1.02, 1.68, 0.48);
+    this.cena.add(this.leitura);
+    this.tecnico = criar(EQUIPE.tecnico, TECNICO_PARADO, OLHAR.rua);
   }
 
   /** O cabo que liga tudo: cancela, porta, câmera e sala. */
   private cabos() {
     const trajetos: [number, number, number][][] = [
-      [[-4.55, 0.14, 0.2], [-3.75, 0.14, 0.2], [-3.75, 0.14, 0.62], [2.75, 0.14, 0.62], [2.75, 0.14, -1.6], [6.72, 0.16, -1.6], [6.72, 0.16, -3.3]],
+      [[-4.55, 0.14, 0.2], [-3.75, 0.14, 0.2], [-3.75, 0.14, 0.62], [6.95, 0.14, 0.62], [6.95, 0.16, -3.3]],
       [[1.38, 3.05, 0.13], [2.32, 3.05, 0.13], [2.32, 3.05, -4.15], [6.72, 3.05, -4.15], [6.72, 2.05, -4.0]],
     ];
     const trilho = this.mat.grafite;
@@ -482,37 +572,107 @@ export class Portaria {
     this.relogios.add(r);
   }
 
+  /** O primeiro da fila passa o crachá, sai, e a fila anda. */
+  private bater() {
+    if (this.batendo || this.fila.some((p) => p.andando)) return;
+    this.batendo = true;
+    this.semBater = 0;
+    const [primeiro, ...resto] = this.fila as [Pessoa, ...Pessoa[]];
+    primeiro.pose = "estender";
+    this.depois(420, () => {
+      this.mostrarBatida(true);
+      this.envio = 1;
+    });
+    this.depois(1500, () => {
+      const [ux, uz] = FILA.at(-1)!;
+      primeiro.ir([[3.05, -0.75], [ux + 0.75, -0.7], [ux + 0.8, uz], [ux, uz]], OLHAR.relogio);
+      this.fila = [...resto, primeiro];
+      this.depois(500, () => {
+        resto.forEach((p, i) => p.ir([FILA[i]!], OLHAR.relogio));
+        this.batendo = false;
+      });
+    });
+    this.depois(2600, () => this.mostrarBatida(false));
+  }
+
+  /** Olha para o leitor, é reconhecido, entra, e a porta fecha atrás. */
+  private identificar() {
+    if (this.quer.porta || this.visita.andando) return;
+    this.envio = 1;
+    this.lendo = 1;
+    this.depois(900, () => {
+      this.lendo = 0;
+      this.visor.map = this.rostos.liberado;
+      this.mat.ledDoLeitor.emissive.set(COR.verde);
+      this.quer.porta = 1;
+      this.depois(650, () => this.visita.ir([[0.35, 0.95], [0.12, 0.35], [0.12, -1.5]], OLHAR.parede, () => this.receberOutro()));
+    });
+  }
+
+  private receberOutro() {
+    this.quer.porta = 0;
+    this.visor.map = this.rostos.espera;
+    this.mat.ledDoLeitor.emissive.set("#ffffff");
+    this.visita.grupo.visible = false;
+    this.depois(this.parado ? 0 : 900, () => {
+      this.visita.grupo.visible = true;
+      this.visita.por(3.6, 3.4, OLHAR.parede).ir([[1.6, 1.7], [1.02, 0.92]], OLHAR.parede);
+    });
+  }
+
+  /** O técnico liga as fotocélulas, passa o fio do laço, e um veículo testa os dois. */
+  private instalar() {
+    if (this.instalando || this.quer.haste) return;
+    this.instalando = true;
+    this.ligado = { fio: 0, feixe: false };
+    this.passado = 0;
+    const t = this.tecnico;
+    const trabalhar = (ms: number, feito: () => void) => {
+      t.pose = "agachar";
+      t.trabalhando = true;
+      this.depois(this.parado ? 0 : ms, feito);
+    };
+    t.ir([[-4.0, 1.0]], OLHAR.rua, () =>
+      trabalhar(1500, () => {
+        this.ligado.feixe = true;
+        this.depois(this.parado ? 0 : 500, () =>
+          t.ir([[-4.0, -0.75], [-5.12, -0.75]], OLHAR.rua, () => {
+            this.ligado.fio = 1;
+            trabalhar(2700, () =>
+              t.ir([[-4.0, -0.75], [-3.8, 0.3], TECNICO_PARADO], OLHAR.rua, () => {
+                this.instalando = false;
+                this.acionar("cancela");
+              }),
+            );
+          }),
+        );
+      }),
+    );
+  }
+
   /** Liga o equipamento da parada, como o botão de verdade faria. */
   acionar(posto: Posto) {
     if (posto === "cancela") {
-      if (this.quer.haste) return;
+      if (this.quer.haste || this.instalando) return this.quer.pelaCamera === 1;
       this.quer.haste = 1;
       this.mat.ledDaHaste.emissive.set(COR.verde);
       this.vanEsperando = true;
       this.envio = 1;
     } else if (posto === "acesso") {
-      if (this.quer.porta) return;
-      this.envio = 1;
-      this.visor.map = this.rostos.liberado;
-      this.mat.ledDoLeitor.emissive.set(COR.verde);
-      this.depois(350, () => (this.quer.porta = 1));
-      this.depois(3400, () => (this.quer.porta = 0));
-      this.depois(4200, () => {
-        this.visor.map = this.rostos.espera;
-        this.mat.ledDoLeitor.emissive.set("#ffffff");
-      });
+      this.identificar();
     } else if (posto === "camera") {
       this.quer.pelaCamera = this.quer.pelaCamera ? 0 : 1;
     } else if (posto === "integracao") {
       this.envio = 1;
+    } else if (posto === "sensores") {
+      this.instalar();
     } else {
-      this.telaAtual = (this.telaAtual + 1) % TELAS.length;
-      this.mostrarTela();
+      this.bater();
     }
     return this.quer.pelaCamera === 1;
   }
 
-  /** 0 é a vista geral; 1 a 4, as paradas. Aceita o meio do caminho. */
+  /** 0 é a vista geral; de 1 em diante, as paradas. Aceita o meio do caminho. */
   irPara(etapa: number) {
     this.etapa = T.MathUtils.clamp(etapa, 0, this.vistas.length - 1);
     if (Math.abs(this.etapa - this.etapaDaCamera) > 0.45) this.quer.pelaCamera = 0;
@@ -537,7 +697,8 @@ export class Portaria {
     const passo = (agora: number) => {
       this.quadro = requestAnimationFrame(passo);
       this.poupar(agora - this.antes);
-      this.desenhar(Math.min(0.05, (agora - this.antes) / 1000));
+      // O primeiro quadro pode trazer um horário anterior ao de agora
+      this.desenhar(T.MathUtils.clamp((agora - this.antes) / 1000, 0, 0.05));
       this.antes = agora;
     };
     this.quadro = requestAnimationFrame(passo);
@@ -609,8 +770,36 @@ export class Portaria {
     this.olho.aspect = proporcao;
     this.olho.lookAt(this.alvo);
     // O texto fica à esquerda no computador e embaixo no celular; o assunto vai para o lado livre
-    const [dx, dy] = this.estreito ? [0, T.MathUtils.lerp(0.2, -0.24, geral)] : [T.MathUtils.lerp(-0.17, 0, geral), T.MathUtils.lerp(0, -0.215 - Math.max(0, (780 - a) / 1500), geral)];
+    const [dx, dy] = this.estreito ? [0, T.MathUtils.lerp(0.2, -0.24, geral)] : [T.MathUtils.lerp(-0.17 - Math.max(0, 1350 - l) / 4200, 0, geral), T.MathUtils.lerp(0, -0.215 - Math.max(0, (780 - a) / 1500), geral)];
     this.olho.setViewOffset(l, a, dx * l * (1 - p), dy * a * (1 - p), l, a);
+  }
+
+  /** Pessoas, laço e feixe. */
+  private mover(dt: number, ritmo: number) {
+    // Só mexe quem pode aparecer na parada
+    const longe = (posto: Posto, alcance: number) => this.etapaSuave > 0.9 && Math.abs(this.etapaSuave - this.postos.indexOf(posto) - 1) > alcance;
+    const naFila = !longe("ponto", 1.4);
+    for (const p of this.fila) {
+      p.grupo.visible = naFila;
+      if (naFila) p.passo(dt, ritmo);
+    }
+    this.visita.passo(dt, ritmo);
+    this.tecnico.passo(dt, ritmo);
+    this.leitura.material.opacity = aproximar(this.leitura.material.opacity, this.lendo * (0.38 + Math.sin(this.tempo * 16) * 0.12), 14 * ritmo, dt);
+    this.leitura.visible = this.leitura.material.opacity > 0.01;
+    this.semBater += dt;
+    if (!this.parado && naFila && this.semBater > 3.4) this.bater();
+
+    this.passado = this.parado ? this.ligado.fio : Math.min(this.ligado.fio, this.passado + dt / 2.5);
+    this.fio.geometry.setDrawRange(0, Math.round(this.passado * PEDACOS) * 36);
+    const z = this.van.position.z;
+    this.fio.material.color.set(Math.abs(z + 0.75) < 2.2 ? COR.verde : "#ff9a3c");
+    const cortado = Math.abs(z - FEIXE.z) < 1.65;
+    const fim = cortado ? -5.7 : FEIXE.esquerda;
+    this.feixe.visible = this.ligado.feixe;
+    this.feixe.scale.x = FEIXE.direita - fim;
+    this.feixe.position.x = (FEIXE.direita + fim) / 2;
+    this.feixe.material.color.set(cortado ? COR.amarelo : COR.vermelho);
   }
 
   private desenhar(dt: number) {
@@ -640,6 +829,7 @@ export class Portaria {
     this.envio = Math.max(0, this.envio - dt / 3);
     this.percorrido += this.parado ? 0 : dt * (0.07 + this.envio * 0.5);
     for (const { ponto, curva, fase } of this.pulsos) ponto.position.copy(curva.getPoint((fase + this.percorrido) % 1));
+    this.mover(dt, ritmo);
     this.enquadrar();
     // A sombra só é refeita quando algo que faz sombra se mexe
     const sombra = [this.haste.rotation.z, this.van.position.z, this.porta.rotation.y].map((n) => n.toFixed(3)).join();

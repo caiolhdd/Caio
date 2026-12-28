@@ -17,12 +17,12 @@ export type Servico = {
 
 export const SERVICOS: Servico[] = [
   {
-    posto: "sistema",
-    nome: "Sistemas sob medida",
-    curto: "Sistema sob medida",
-    texto: "Programo o sistema do jeito que a sua empresa trabalha: telas, regras, banco de dados e servidor. O INUGG, na tela, é um que eu desenvolvo.",
-    acao: "Trocar a tela",
-    prova: { href: "#sistemas", texto: "Veja o INUGG por dentro" },
+    posto: "ponto",
+    nome: "Sistema de ponto eletrônico",
+    curto: "Sistema de ponto",
+    texto: "Seu RH não precisa fechar o mês na planilha. A pessoa passa o crachá, a batida chega ao sistema e as horas saem calculadas para a folha.",
+    acao: "Passar o crachá",
+    prova: { href: "#sistemas", texto: "Veja o que ele resolve" },
     obras: [],
   },
   {
@@ -39,7 +39,7 @@ export const SERVICOS: Servico[] = [
     nome: "Controle de acesso",
     curto: "Controle de acesso",
     texto: "Instalo o leitor facial, o eletroímã, o sensor de porta aberta e a botoeira de emergência. Só entra quem está cadastrado, e a saída libera na hora.",
-    acao: "Passar pela porta",
+    acao: "Identificar a pessoa",
     obras: ["technipfmc"],
   },
   {
@@ -54,11 +54,22 @@ export const SERVICOS: Servico[] = [
     posto: "cancela",
     nome: "Cancelas e portões automáticos",
     curto: "Cancela ou portão",
-    texto: "Instalo a cancela, o motor do portão, as fotocélulas e as botoeiras. O sensor percebe o veículo, e a haste não fecha em cima dele.",
+    texto: "Instalo a cancela, o motor do portão, as botoeiras e o controle remoto. O veículo entra e sai sem ninguém abrir o portão com a mão.",
     acao: "Abrir a cancela",
     obras: ["vibra", "obramax"],
   },
+  {
+    posto: "sensores",
+    nome: "Fotocélula e laço indutivo",
+    curto: "Fotocélula ou laço",
+    texto: "Passo o laço no piso, alinho as fotocélulas e ligo tudo na placa da cancela. Com veículo na passagem, a haste não desce.",
+    acao: "Instalar os sensores",
+    obras: ["obramax", "vibra"],
+  },
 ];
+
+/** O que dá para marcar no pedido: os serviços da portaria e os sistemas que ela não mostra. */
+export const OPCOES = [SERVICOS[0]!.curto, "Sistema para a NR-1", "Sistema sob medida", ...SERVICOS.slice(1).map((s) => s.curto)];
 
 export const zap = (mensagem: string) => `${CONTATO.whatsapp}?text=${encodeURIComponent(mensagem)}`;
 

@@ -2,7 +2,7 @@ import { Check, Copy, MessageCircle } from "lucide-react";
 import { useId, useState } from "react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
-import { mensagemDoPedido, SERVICOS, zap, type Pedido } from "@/content/servicos";
+import { mensagemDoPedido, OPCOES, zap, type Pedido } from "@/content/servicos";
 import { CONTATO } from "@/content/site";
 
 async function copiarEmail() {
@@ -44,12 +44,12 @@ export function Orcamento() {
         <fieldset>
           <legend className="font-semibold">Do que você precisa?</legend>
           <div className="mt-3 grid gap-2 sm:grid-cols-2">
-            {SERVICOS.map(({ curto }) => {
+            {OPCOES.map((curto) => {
               const marcado = pedido.servicos.includes(curto);
               return (
                 <label
                   key={curto}
-                  className="flex min-h-14 cursor-pointer items-center gap-3 rounded-lg border border-[#7c898e] px-4 leading-tight sm:first:col-span-2 font-medium transition-colors hover:bg-secondary has-checked:border-grafite has-checked:bg-grafite has-checked:text-white has-focus-visible:outline-3 has-focus-visible:outline-offset-3"
+                  className="flex min-h-14 cursor-pointer items-center gap-3 rounded-lg border border-[#7c898e] px-4 leading-tight font-medium transition-colors hover:bg-secondary has-checked:border-grafite has-checked:bg-grafite has-checked:text-white has-focus-visible:outline-3 has-focus-visible:outline-offset-3"
                 >
                   <input type="checkbox" checked={marcado} onChange={() => alternar(curto)} className="sr-only" />
                   <span className="grid size-6 shrink-0 place-items-center rounded border border-current">{marcado && <Check className="size-4 text-led" strokeWidth={3.5} aria-hidden="true" />}</span>

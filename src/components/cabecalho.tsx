@@ -6,7 +6,7 @@ import { Dialog, DialogContent, DialogDescription, DialogTitle, DialogTrigger } 
 const SECOES = [
   { id: "servicos", nome: "Serviços" },
   { id: "sistemas", nome: "Sistemas" },
-  { id: "entrega", nome: "Entrega" },
+  { id: "projetos", nome: "Projetos" },
   { id: "quem", nome: "Quem faz" },
 ] as const;
 
