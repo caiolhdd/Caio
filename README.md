@@ -1,23 +1,40 @@
-# Site do Caio Gomes
+# Caio Gomes: portfolio
 
-React, Vite, Tailwind v4, shadcn/ui, Motion.
+My portfolio, in English and Portuguese, live at [caio.app.br](https://www.caio.app.br).
+
+**React · TypeScript · Vite · Tailwind CSS v4 · shadcn/ui · Motion · Vercel**
+
+- **Readable without JavaScript.** The build writes every page into its HTML, so search engines and slow connections get the content right away.
+- **One page component per route, two languages.** The text of each language has the same TypeScript type: a missing translation fails the build.
+- **Scroll-driven scenes on a canvas** on the services page. Visitors who ask for reduced motion get the page without the automatic animations.
+
+## Run
 
 ```sh
 npm install
-npm run dev     # desenvolvimento
-npm run build   # confere os tipos e gera dist/
+npm run dev     # development
+npm run build   # checks types and writes dist/
 ```
 
-- `index.html` e `servicos.html`: as duas páginas, o perfil em `/` (para quem recruta) e os serviços em `/servicos` (para empresas)
-- `src/components/perfil/`: as seções do perfil; o texto fica em `src/content/perfil.ts`
-- `public/curriculo/`: o PDF que o site oferece para baixar
-- `src/content/`: todo o texto, os serviços e os contatos
-- `src/components/`: uma seção por arquivo; `portaria` tem as cenas dos sistemas (topo) e da instalação
-- `src/portaria/filme.ts`: passa os quadros das cenas num canvas, conforme a rolagem; `use-portaria` liga isso à página
-- `cenas/`: como os quadros são feitos (leia `cenas/README.md`)
-- `src/components/ui/`: componentes do shadcn
-- `public/img/`: fotos, logos e os quadros das cenas
-- `scripts/pre-renderizar.mjs`: escreve a página no HTML do build, para ela ser lida sem JavaScript
+## Pages
 
-Quem ativa "reduzir movimento" no aparelho vê o site sem as animações automáticas.
-O push na branch de produção publica na Vercel.
+| Address | What it is | Language |
+| --- | --- | --- |
+| `/` and `/pt` | Projects, experience and contact, for recruiters | English and Portuguese |
+| `/skills` and `/pt/skills` | [My AI skills](https://github.com/caiolhdd/skills): what they do and where I used them | English and Portuguese |
+| `/servicos` | Services for companies in Brazil | Portuguese |
+
+## Structure
+
+The code and its comments are in Portuguese.
+
+- `src/content/`: all the text. `perfil.ts` and `skills.ts` hold both languages; `site.ts` and `servicos.ts` belong to the services page
+- `src/components/perfil/`: the home page sections
+- `src/components/`: the services page, one section per file
+- `src/portaria/`: plays the scene frames on a canvas as you scroll
+- `src/entradas/`: the script each HTML page loads
+- `scripts/pre-renderizar.mjs`: writes the pages into the build's HTML
+- `cenas/`: how the scene frames are made
+- `public/curriculo/`: the CV offered for download
+
+A push to `main` publishes on Vercel.
