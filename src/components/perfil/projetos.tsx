@@ -1,9 +1,9 @@
-import { ArrowUpRight, Pause, Play } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
+import { ArrowUpRight } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { PROJETOS as P, type Projeto } from "@/content/historias";
 import { useLingua } from "@/content/idioma";
+import { Filme } from "./filme";
 import { inclinar, Titulo } from "./movimento";
 
 /** Os casos se empilham: o resultado no título, a tela inteira ao lado e como foi feito. */
@@ -70,45 +70,6 @@ const QUADRO = "block h-auto w-full rounded-xl shadow-[0_12px_50px_#1c162633]";
 /** A tela aparece inteira, sem corte em nenhum lado. */
 function Tela({ midia: m }: { midia: Projeto["midia"] }) {
   const l = useLingua();
-  if (m.tipo === "video") return <Filme midia={m} />;
+  if (m.tipo === "video") return <Filme src={m.src} capa={m.capa} alt={l(m.alt)} width={m.largura} height={m.altura} className={QUADRO} />;
   return <img src={m.src} alt={l(m.alt)} width={m.largura} height={m.altura} loading="lazy" className={`inclina ${QUADRO}`} {...inclinar} />;
-}
-
-/** Toca sem som quando aparece e para quando sai da tela. Quem pausa fica no controle; com "reduzir movimento", só toca a pedido. */
-function Filme({ midia: m }: { midia: Projeto["midia"] }) {
-  const l = useLingua();
-  const video = useRef<HTMLVideoElement>(null);
-  const pausado = useRef(false);
-  const [tocando, setTocando] = useState(false);
-
-  useEffect(() => {
-    const v = video.current!;
-    const { connection } = navigator as Navigator & { connection?: { saveData?: boolean } };
-    if (connection?.saveData || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const olho = new IntersectionObserver(
-      ([e]) => {
-        if (!e.isIntersecting) v.pause();
-        else if (!pausado.current) v.play().catch(() => {});
-      },
-      { threshold: 0.6 },
-    );
-    olho.observe(v);
-    return () => olho.disconnect();
-  }, []);
-
-  const alternar = () => {
-    const v = video.current!;
-    pausado.current = !v.paused;
-    if (v.paused) v.play().catch(() => {});
-    else v.pause();
-  };
-
-  return (
-    <div className="relative">
-      <video ref={video} src={m.src} poster={m.capa} muted loop playsInline preload="none" onPlay={() => setTocando(true)} onPause={() => setTocando(false)} aria-label={l(m.alt)} width={m.largura} height={m.altura} className={QUADRO} />
-      <Button onClick={alternar} aria-label={l(tocando ? P.pausar : P.tocar)} className="absolute right-3 bottom-3 size-12 rounded-full shadow-[0_4px_20px_#1c162655]">
-        {tocando ? <Pause className="size-5 fill-current" aria-hidden="true" /> : <Play className="size-5 translate-x-px fill-current" aria-hidden="true" />}
-      </Button>
-    </div>
-  );
 }

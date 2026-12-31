@@ -1,4 +1,5 @@
 import { cn } from "cn";
+import { Filme } from "@/components/perfil/filme";
 import { useLingua } from "@/content/idioma";
 import type { Skill } from "@/content/skills";
 import { Comparacao } from "./comparacao";
@@ -32,20 +33,15 @@ export function Midia({ skill }: { skill: Skill }) {
       </table>
     );
   const base = `/video/skills/${skill.pasta}`;
+  const quadro = cn("w-full rounded-3xl bg-tinta", skill.pasta === "gravar-site" ? "aspect-[16/10]" : "aspect-video");
   return (
     <figure>
-      {m.tipo === "video" && (
-        <video
-          src={`${base}.mp4`}
-          poster={`${base}.jpg`}
-          controls
-          muted={!m.som}
-          playsInline
-          preload="none"
-          aria-label={l(m.alt)}
-          className={cn("w-full rounded-3xl bg-tinta", m.alto ? "mx-auto aspect-[9/16] max-w-[380px]" : skill.pasta === "gravar-site" ? "aspect-[16/10]" : "aspect-video")}
-        />
-      )}
+      {m.tipo === "video" &&
+        (m.som ? (
+          <video src={`${base}.mp4`} poster={`${base}.jpg`} controls playsInline preload="none" aria-label={l(m.alt)} className={cn(quadro, m.alto && "mx-auto aspect-[9/16] max-w-[380px]")} />
+        ) : (
+          <Filme src={`${base}.mp4`} capa={`${base}.jpg`} alt={l(m.alt)} className={quadro} />
+        ))}
       {m.tipo === "imagem" && <img src={m.src} alt={l(m.alt)} width={m.largura} height={m.altura} loading="lazy" className="h-auto w-full rounded-3xl border" />}
       {m.tipo === "audio" && (
         <div className="grid gap-5 rounded-3xl bg-tinta p-6 text-white sm:p-8">
