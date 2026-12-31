@@ -4,7 +4,7 @@ import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { CommandDialog, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList } from "@/components/ui/command";
 import { Sheet, SheetClose, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
-import { FIM, MENU, PROJETOS } from "@/content/historias";
+import { FIM, FINANCEIRO, MENU, PROJETOS } from "@/content/historias";
 import { useLingua } from "@/content/idioma";
 import { CURRICULO, Idioma } from "@/content/perfil";
 import { CONTATO } from "@/content/site";
@@ -124,9 +124,12 @@ export function Topo({ outro }: { outro: string }) {
                 {s.nome}
               </CommandItem>
             ))}
+            <CommandItem value={`${l(FINANCEIRO.nome)} ${l(FINANCEIRO.nomes.ligacao)} ${FINANCEIRO.tecnologias}`} onSelect={ir(`${t.inicio}#${FINANCEIRO.id}`)}>
+              {l(FINANCEIRO.nome)}
+            </CommandItem>
             {PROJETOS.lista.map((x) => (
-              <CommandItem key={x.id} value={`${l(x.nome)} ${x.tecnologias.join(" ")}`} onSelect={ir(`${t.inicio}#${x.id}`)}>
-                {l(x.nome)}
+              <CommandItem key={x.id} value={`${x.nome} ${l(x.tipo)} ${x.tecnologias.join(" ")}`} onSelect={ir(`${t.inicio}#${x.id}`)}>
+                {x.nome}
               </CommandItem>
             ))}
           </CommandGroup>
