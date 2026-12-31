@@ -216,8 +216,52 @@ html.perfil ::selection {
   transition: transform 0.35s ease-out;
 }
 
+/* O texto é preenchido pelos mesmos pontos do retrato, quase encostados. */
+@property --ponto {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 86%;
+}
+.reticula {
+  --celula: clamp(5px, 0.5vw, 7px);
+  color: transparent;
+  background: radial-gradient(circle, var(--color-tinta) var(--ponto), transparent calc(var(--ponto) + 5%)) 0 0 / var(--celula) var(--celula);
+  background-clip: text;
+}
+@media (forced-colors: active) {
+  .reticula {
+    color: CanvasText;
+    background: none;
+  }
+}
+/* A foto nas duas cores do retrato: luz rosa, sombra tinta. Fica por cima da foto real e some com a rolagem. */
+.duotom {
+  background: var(--color-rosa);
+}
+.duotom img {
+  filter: grayscale(1) contrast(1.12) brightness(var(--luz));
+  mix-blend-mode: multiply;
+}
+.duotom::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--color-tinta);
+  mix-blend-mode: lighten;
+  pointer-events: none;
+}
+
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {
+    /* A capa desce mais devagar do que a página, e o resumo passa por cima dela. */
+    .capa-viva {
+      view-timeline: --capa block;
+    }
+    .capa-viva > * {
+      animation: ceder linear both;
+      animation-timeline: --capa;
+      animation-range: exit 0% exit 100%;
+    }
     .progresso {
       animation: progresso linear both;
       animation-timeline: scroll(root);
@@ -247,6 +291,12 @@ html.perfil ::selection {
       animation-timeline: view();
       animation-range: cover 0% cover 42%;
     }
+    /* Os pontos crescem até formar o número. */
+    .reticula {
+      animation: revelar linear both;
+      animation-timeline: view();
+      animation-range: cover 8% cover 40%;
+    }
     .linha-viva {
       transform-origin: left;
       animation: crescer linear both;
@@ -267,6 +317,11 @@ html.perfil ::selection {
       animation: chegar linear both;
       animation-timeline: --secao;
       animation-range: cover 5% cover 45%;
+    }
+    .duotom {
+      animation: sumir linear both;
+      animation-timeline: --secao;
+      animation-range: cover 24% cover 52%;
     }
     .foto-viva img {
       scale: 1.16;
@@ -330,9 +385,28 @@ html.perfil ::selection {
   }
 }
 
+@keyframes ceder {
+  75% {
+    opacity: 0;
+  }
+  to {
+    opacity: 0;
+    transform: translateY(38svh);
+  }
+}
+@keyframes sumir {
+  from {
+    opacity: 1;
+  }
+}
 @keyframes crescer {
   from {
     scale: 0 1;
+  }
+}
+@keyframes revelar {
+  from {
+    --ponto: 14%;
   }
 }
 @keyframes progresso {

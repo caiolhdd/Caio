@@ -3,6 +3,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { PROJETOS as P, type Projeto } from "@/content/historias";
 import { useLingua } from "@/content/idioma";
+import { Filme } from "./filme";
 import { inclinar, Titulo } from "./movimento";
 
 /** Os casos se empilham: o resultado no título, a tela inteira ao lado e como foi feito. */
@@ -64,13 +65,11 @@ function Caso({ projeto: x }: { projeto: Projeto }) {
   );
 }
 
+const QUADRO = "block h-auto w-full rounded-xl shadow-[0_12px_50px_#1c162633]";
+
 /** A tela aparece inteira, sem corte em nenhum lado. */
 function Tela({ midia: m }: { midia: Projeto["midia"] }) {
   const l = useLingua();
-  const quadro = "block h-auto w-full rounded-xl shadow-[0_12px_50px_#1c162633]";
-  return m.tipo === "video" ? (
-    <video src={m.src} poster={m.capa} controls muted playsInline preload="none" aria-label={l(m.alt)} width={m.largura} height={m.altura} className={quadro} />
-  ) : (
-    <img src={m.src} alt={l(m.alt)} width={m.largura} height={m.altura} loading="lazy" className={`inclina ${quadro}`} {...inclinar} />
-  );
+  if (m.tipo === "video") return <Filme src={m.src} capa={m.capa} alt={l(m.alt)} width={m.largura} height={m.altura} className={QUADRO} />;
+  return <img src={m.src} alt={l(m.alt)} width={m.largura} height={m.altura} loading="lazy" className={`inclina ${QUADRO}`} {...inclinar} />;
 }

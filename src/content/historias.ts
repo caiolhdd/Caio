@@ -2,14 +2,35 @@
 // Cada uma abre pelo resultado; o texto conta como ele aconteceu.
 import { type Par, p } from "@/content/idioma";
 
-export type Cena = "retrato" | "dias" | "ligacao" | "horas";
+export type Cena = "retrato" | "solto" | "dias" | "ligacao" | "horas";
 
 export const ABERTURA = {
   frase: p("I develop business software, connect it to existing tools, and train the teams who use it.", "Desenvolvo sistemas para empresas, integro as ferramentas já em uso e treino as equipes."),
-  dados: p("Full stack developer · TypeScript, React, PHP, PostgreSQL · Rio de Janeiro (UTC-3) or remote · Fluent English", "Desenvolvedor full stack · TypeScript, React, PHP, PostgreSQL · Rio de Janeiro (UTC-3) ou remoto · Inglês fluente"),
-  historia: p("See the finance case", "Ver o caso do financeiro"),
-  pontos: p("Portrait of Caio Gomes, drawn with dots that rearrange to illustrate the story", "Retrato de Caio Gomes feito de pontos, que se rearranjam para ilustrar a história"),
+  dados: p("Full stack developer\u00a0· TypeScript, React, PHP, PostgreSQL\u00a0· Rio de Janeiro (UTC-3) or remote\u00a0· Fluent English", "Desenvolvedor full stack\u00a0· TypeScript, React, PHP, PostgreSQL\u00a0· Rio de Janeiro (UTC-3) ou remoto\u00a0· Inglês fluente"),
+  resumo: p("View summary", "Ver o resumo"),
+  curriculo: p("Download CV", "CV em inglês"),
+  pontos: p("Portrait of Caio Gomes, drawn with dots", "Retrato de Caio Gomes feito de pontos"),
 } as const;
+
+/** O essencial para quem tem um minuto. Cada resultado leva à parte da página que o comprova. */
+export const RESUMO = {
+  id: "resumo",
+  titulo: p("One-minute summary", "Resumo em um minuto"),
+  resultados: [
+    { numero: p("3 hours", "3 horas"), texto: p("Approximate duration of the monthly financial close, which used to take 3 to 4 days.", "Duração aproximada do fechamento financeiro mensal, que exigia de 3 a 4 dias."), alvo: "financeiro" },
+    { numero: p("30 minutes", "30 minutos"), texto: p("How often attendance records update automatically in INUGG, the people management system I develop.", "Intervalo em que os registros de ponto são atualizados automaticamente no INUGG, o sistema de gestão de pessoas que desenvolvo."), alvo: "inugg" },
+    { numero: p("7 websites", "7 sites"), texto: p("Client projects published by Mobyze, my web studio.", "Projetos de clientes publicados pela Mobyze, meu estúdio de sites."), alvo: "clientes" },
+    { numero: p("11 skills", "11 skills"), texto: p("Sets of instructions for artificial intelligence assistants, available on GitHub.", "Conjuntos de instruções para assistentes de inteligência artificial, disponíveis no GitHub."), alvo: "skills" },
+  ],
+  fatos: [
+    { nome: p("Position sought", "Vaga procurada"), texto: p("Forward Deployed Engineer (rolling out systems alongside clients) or full stack developer", "Forward Deployed Engineer (implantação de sistemas junto a clientes) ou desenvolvimento full stack") },
+    { nome: p("Current work", "Trabalho atual"), texto: p("Main developer of INUGG at Inumerável Soluções, where I have worked since March 2025", "Principal desenvolvedor do INUGG na Inumerável Soluções, onde trabalho desde março de 2025") },
+    { nome: p("Location", "Local"), texto: p("Rio de Janeiro (UTC-3) or remote", "Rio de Janeiro (UTC-3) ou remoto") },
+    { nome: p("Languages", "Idiomas"), texto: p("Native Portuguese and fluent English", "Português nativo e inglês fluente") },
+    { nome: p("Education", "Formação"), texto: p("BSc in Computer Science, expected to graduate in 2029", "Bacharelado em Ciência da Computação, com conclusão prevista para 2029") },
+  ],
+  curriculo: { nome: p("CV", "Currículo"), texto: p("Download the PDF", "Baixar o PDF, em inglês") },
+};
 
 /** A primeira história: o fechamento financeiro da Inumerável Soluções. */
 export const FINANCEIRO = {
@@ -33,6 +54,7 @@ export const FINANCEIRO = {
       texto: p("What used to take 3 to 4 working days is now completed in less than half a day.", "O que ocupava de 3 a 4 dias de trabalho agora é concluído em menos de meio dia."),
     },
   ] as { cena: Cena; titulo: Par; texto: Par }[],
+  desenho: p("Drawing made of dots that follows the story: four days of work, the two connected systems, and the 3 hours of today", "Desenho feito de pontos que acompanha a história: quatro dias de trabalho, os dois sistemas conectados e as 3 horas de hoje"),
   /** O que vai escrito no desenho. */
   nomes: {
     dias: p("Day 1|Day 2|Day 3|Day 4", "1º dia|2º dia|3º dia|4º dia"),
@@ -57,6 +79,8 @@ export type Projeto = {
 export const PROJETOS = {
   titulo: p("Systems I developed and what they solve", "Sistemas que desenvolvi e o que eles resolvem"),
   abrir: p("Open the site", "Abrir o site"),
+  tocar: p("Play the video", "Reproduzir o vídeo"),
+  pausar: p("Pause the video", "Pausar o vídeo"),
   problema: p("Before", "Situação anterior"),
   fiz: p("Solution", "Solução"),
   hoje: p("Today", "Situação atual"),
@@ -133,13 +157,13 @@ export const CAMPO = {
   anterior: p("Previous photo", "Foto anterior"),
   proxima: p("Next photo", "Próxima foto"),
   fotos: [
-    { src: "/img/technip-leitor.jpg", onde: "TechnipFMC", texto: p("Face reader: the door opens only for registered people.", "Leitor facial: a porta é liberada somente para pessoas cadastradas."), alt: p("Face reader and green button connected by metal conduit", "Leitor facial e botoeira verde ligados por eletroduto metálico") },
-    { src: "/img/vibra-cancela.jpg", onde: "Vibra Energia", texto: p("Vehicle barrier operated by a button.", "Cancela de veículos acionada por botão."), alt: p("CAME vehicle barrier with its arm raised and the green LED on", "Cancela CAME com a haste erguida e o LED verde aceso") },
-    { src: "/img/technip-sensor.jpg", onde: "TechnipFMC", texto: p("Sensor that sounds an alert when the door is left open.", "Sensor que emite um aviso sonoro quando a porta permanece aberta."), alt: p("Sound sensor on a column, next to an exit sign", "Sensor sonoro instalado em uma coluna, ao lado da placa de saída") },
+    { src: "/img/technip-leitor.jpg", onde: "TechnipFMC", texto: p("Face reader: the door opens only for registered people.", "Leitor facial: a porta é liberada somente para pessoas cadastradas."), alt: p("Face reader and exit button connected by metal conduit", "Leitor facial e botoeira de saída ligados por eletroduto metálico") },
+    { src: "/img/vibra-cancela.jpg", luz: 1.25, onde: "Vibra Energia", texto: p("Vehicle barrier operated by a button.", "Cancela de veículos acionada por botão."), alt: p("CAME vehicle barrier with its arm raised and its lights on", "Cancela CAME com a haste erguida e as luzes acesas") },
+    { src: "/img/technip-sensor.jpg", luz: 1.75, onde: "TechnipFMC", texto: p("Sensor that sounds an alert when the door is left open.", "Sensor que emite um aviso sonoro quando a porta permanece aberta."), alt: p("Sound sensor on a column, next to an exit sign", "Sensor sonoro instalado em uma coluna, ao lado da placa de saída") },
     { src: "/img/vibra-portao.jpg", onde: "Vibra Energia", texto: p("Automatic gate, with a sensor that protects people passing through.", "Portão automático, com sensor que protege quem está passando."), alt: p("CAME gate motor and control panel on a green fence", "Automatizador de portão CAME e quadro de comando em uma grade verde") },
     { src: "/img/cftv-intelbras.jpg", onde: p("CCTV", "Câmeras"), texto: p("Security camera installed on the ceiling.", "Câmera de segurança instalada no teto."), alt: p("White Intelbras dome camera on the ceiling", "Câmera dome Intelbras branca instalada no teto") },
     { src: "/img/technip-caixa.jpg", onde: "TechnipFMC", texto: p("Connections and power supply protected in a sealed box.", "Conexões e fonte de energia protegidas em uma caixa vedada."), alt: p("Sealed box and power supply on the wall, next to a barred door", "Caixa hermética e fonte na parede, ao lado de uma porta gradeada") },
-  ] as { src: string; onde: string | Par; texto: Par; alt: Par }[],
+  ] as { src: string; /** Clareia a foto escura, para as seis combinarem. */ luz?: number; onde: string | Par; texto: Par; alt: Par }[],
 };
 
 export const FIM = {

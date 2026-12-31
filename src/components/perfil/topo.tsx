@@ -27,12 +27,30 @@ const contem = (valor: string, busca: string) => {
   return semAcento(busca).split(/\s+/).every((palavra) => texto.includes(palavra)) ? 1 : 0;
 };
 
+/** A seção que está no meio da tela, para o menu dizer onde a pessoa está. */
+function useSecaoAtual() {
+  const [atual, setAtual] = useState("");
+  useEffect(() => {
+    const olho = new IntersectionObserver(
+      (vistas) => {
+        for (const { target, isIntersecting } of vistas) setAtual((a) => (isIntersecting ? target.id : a === target.id ? "" : a));
+      },
+      { rootMargin: "-45% 0px -54% 0px" },
+    );
+    for (const s of document.querySelectorAll("main > section[id], footer[id]")) olho.observe(s);
+    return () => olho.disconnect();
+  }, []);
+  return atual;
+}
+
 /** A barra que acompanha a página: seções, busca, idioma e currículo. `outro` é a mesma página na outra língua. */
 export function Topo({ outro }: { outro: string }) {
   const t = use(Idioma);
   const l = useLingua();
   const copiar = useCopiarEmail();
   const [busca, setBusca] = useState(false);
+  const naTela = useSecaoAtual();
+  const atual = outro.includes("/skills") ? "skills" : naTela;
 
   useEffect(() => {
     const atalho = (e: KeyboardEvent) => {
@@ -45,11 +63,12 @@ export function Topo({ outro }: { outro: string }) {
   }, []);
 
   const secoes = [
-    { nome: t.secoes.projetos, href: `${t.inicio}#projetos` },
-    { nome: t.secoes.clientes, href: `${t.inicio}#clientes` },
-    { nome: t.secoes.experiencia, href: `${t.inicio}#experiencia` },
-    { nome: t.secoes.skills, href: t.skills },
-    { nome: t.secoes.contato, href: `${t.inicio}#contato` },
+    { id: "resumo", nome: t.secoes.resumo, href: `${t.inicio}#resumo` },
+    { id: "projetos", nome: t.secoes.projetos, href: `${t.inicio}#projetos` },
+    { id: "clientes", nome: t.secoes.clientes, href: `${t.inicio}#clientes` },
+    { id: "experiencia", nome: t.secoes.experiencia, href: `${t.inicio}#experiencia` },
+    { id: "skills", nome: t.secoes.skills, href: t.skills },
+    { id: "contato", nome: t.secoes.contato, href: `${t.inicio}#contato` },
   ];
   const ir = (href: string) => () => {
     setBusca(false);
@@ -64,12 +83,15 @@ export function Topo({ outro }: { outro: string }) {
       <div className="progresso pointer-events-none fixed inset-x-0 top-0 z-50 h-1 origin-left scale-x-0 bg-[#a8174f]" aria-hidden="true" />
       <header className="faixa pointer-events-none fixed inset-x-0 top-3 z-40">
         <div className="pointer-events-auto flex h-14 items-center gap-1 rounded-full bg-white/92 pr-2 pl-5 text-tinta shadow-[0_1px_0_#1c162614,0_8px_30px_#1c162614] backdrop-blur-md">
-          <a href={t.inicio} className="mr-auto flex min-h-11 items-center text-lg font-[680] tracking-[-0.03em]">
+          <a href={t.inicio} className="flex min-h-11 shrink-0 items-center text-lg font-[680] tracking-[-0.03em]">
             Caio Gomes
           </a>
+          <span className="mr-auto min-w-0 truncate pl-2 text-base text-muted-foreground max-[359px]:invisible lg:invisible" aria-hidden="true">
+            {secoes.find((s) => s.id === atual)?.nome}
+          </span>
           <nav aria-label={t.cartao.menu} className="hidden items-center lg:flex">
             {secoes.map((s) => (
-              <a key={s.href} href={s.href} className="flex min-h-11 items-center rounded-full px-3 text-base font-medium hover:bg-neblina">
+              <a key={s.href} href={s.href} aria-current={atual === s.id ? "location" : undefined} className="flex min-h-11 items-center rounded-full px-3 text-base font-medium transition-colors duration-300 hover:bg-neblina aria-[current]:bg-rosa max-[1180px]:first:hidden">
                 {s.nome}
               </a>
             ))}

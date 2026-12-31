@@ -6,8 +6,6 @@ type Alvo = { x: number; y: number; r: number };
 export type Nomes = { dias: string[]; ligacao: string[] };
 type Rotulo = { texto: string; x: number; y: number; lado: CanvasTextAlign };
 
-const TINTA = [28, 22, 38];
-const ROSA = [255, 184, 210];
 /** Quanto os pontos se espalham no tempo: uns saem antes, outros depois. */
 const ATRASO = 0.45;
 const AUREO = Math.PI * (3 - Math.sqrt(5));
@@ -22,6 +20,11 @@ function retrato(l: number, a: number): Alvo[] {
   const x0 = (l - passo * COLUNAS) / 2;
   const y0 = a - passo * LINHAS;
   return PONTOS.map((p) => ({ x: x0 + (p.coluna + (p.linha % 2) / 2) * passo, y: y0 + p.linha * passo, r: Math.sqrt(p.forca) * passo * 0.6 }));
+}
+
+/** O retrato se desfaz: os pontos descem um pouco e quase somem. */
+function solto(l: number, a: number): Alvo[] {
+  return retrato(l, a).map((p, i) => ({ x: p.x, y: p.y + a * (0.08 + (((i * 7919) % 997) / 997) * 0.3), r: p.r * 0.12 }));
 }
 
 /** O lugar de cada hora: oito por linha, um dia em cada linha. */
@@ -139,6 +142,8 @@ function alvos(forma: Cena, l: number, a: number): Alvo[] {
   switch (forma) {
     case "retrato":
       return retrato(l, a);
+    case "solto":
+      return solto(l, a);
     case "dias":
       return dias(l, a);
     case "ligacao":
@@ -152,16 +157,19 @@ const entre = (v: number) => Math.min(1, Math.max(0, v));
 
 /**
  * Os mesmos pontos desenham o retrato e cada cena da história. Quem manda é a rolagem: eles param onde a
- * pessoa para e voltam quando ela sobe. Só gasta processamento enquanto algo se move.
+ * pessoa para e voltam quando ela sobe. Só gasta processamento enquanto algo se move na tela.
+ * Com `passos`, a primeira cena muda enquanto a seção chega e as outras seguem os textos; sem eles, muda enquanto a seção sai.
  */
-export function Pontos({ cenas, passos, aoMudar, nomes, rotulo, className }: { cenas: Cena[]; passos: RefObject<HTMLElement | null>; aoMudar: (c: Cena) => void; nomes: Nomes; rotulo: string; className?: string }) {
+export function Pontos({ cenas, passos, nomes, cor, rotulo, className }: { cenas: Cena[]; passos?: RefObject<HTMLElement | null>; nomes?: Nomes; cor: string; rotulo: string; className?: string }) {
   const tela = useRef<HTMLCanvasElement>(null);
-  const props = useRef({ cenas, aoMudar, nomes });
+  const props = useRef({ cenas, nomes });
 
   useEffect(() => {
-    const { cenas, aoMudar, nomes } = props.current;
+    const { cenas, nomes } = props.current;
     const el = tela.current!;
+    const secao = el.closest("section")!;
     const c = el.getContext("2d")!;
+    const tinta = getComputedStyle(el).color;
     const calmo = matchMedia("(prefers-reduced-motion: reduce)");
     const mouse = { x: -999, y: -999 };
     let l = 0;
@@ -170,8 +178,6 @@ export function Pontos({ cenas, passos, aoMudar, nomes, rotulo, className }: { c
     let textos: Rotulo[][] = [];
     let meta = 0; // onde a rolagem está: 0 é o retrato, 1 a primeira cena, 1.5 o meio do caminho para a segunda
     let lugar = -1; // onde o desenho está, sempre alcançando a rolagem
-    let cor = 0;
-    let atual = 0;
     let quadro = 0;
     let antes = 0;
 
@@ -185,11 +191,9 @@ export function Pontos({ cenas, passos, aoMudar, nomes, rotulo, className }: { c
       antes = agora;
       const falta = meta - lugar;
       lugar = Math.abs(falta) < 0.001 ? meta : lugar + falta * (1 - Math.exp(-dt / 110));
-      const alvoCor = atual > 0 ? 1 : 0;
-      cor = Math.abs(alvoCor - cor) < 0.01 ? alvoCor : cor + (alvoCor - cor) * (1 - Math.exp(-dt / 160));
 
       c.clearRect(0, 0, l, a);
-      c.fillStyle = `rgb(${TINTA.map((v, i) => Math.round(v + (ROSA[i] - v) * cor)).join(" ")})`;
+      c.fillStyle = tinta;
       c.font = '600 17px "Host Grotesk Variable", "Segoe UI", sans-serif';
       c.textBaseline = "middle";
       textos.forEach((grupo, i) => {
@@ -232,26 +236,30 @@ export function Pontos({ cenas, passos, aoMudar, nomes, rotulo, className }: { c
         }
       }
       c.fill();
-      if (lugar !== meta || cor !== alvoCor) pedir();
+      if (lugar !== meta) pedir();
     };
 
     /** Em que ponto da história a tela está, pelos centros dos textos. Perto de cada texto o desenho espera. */
-    const ler = () => {
-      if (!l) return;
+    const daHistoria = (topo: number, passos: HTMLElement) => {
       const linha = innerHeight * (innerWidth < 1024 ? 0.7 : 0.5);
-      const centros = [...passos.current!.children].map((p) => {
+      const centros = [...passos.children].map((p) => {
         const b = p.getBoundingClientRect();
         return b.top + b.height / 2 - linha;
       });
-      let onde = centros[0] > 0 ? 0 : centros.length - 1;
-      for (let i = 0; i < centros.length - 1; i++) {
-        if (centros[i] <= 0 && centros[i + 1] > 0) onde = i + entre((-centros[i] / (centros[i + 1] - centros[i]) - 0.22) / 0.56);
-      }
-      meta = calmo.matches ? Math.round(onde) : onde;
+      const i = centros.findLastIndex((x) => x <= 0);
+      if (i < 0) return entre((0.6 - topo / innerHeight) / 0.5);
+      if (i === centros.length - 1) return i + 1;
+      return i + 1 + entre((-centros[i] / (centros[i + 1] - centros[i]) - 0.22) / 0.56);
+    };
+
+    const ler = () => {
+      const { top, bottom } = secao.getBoundingClientRect();
+      if (!l || bottom < 0 || top > innerHeight) return;
+      const historia = passos?.current;
+      if (historia) meta = calmo.matches ? Math.max(1, Math.round(daHistoria(top, historia))) : daHistoria(top, historia);
+      else meta = calmo.matches ? 0 : entre((-top / innerHeight - 0.05) / 0.6);
       if (lugar < 0 || calmo.matches) lugar = meta;
-      const cena = Math.round(onde);
-      if (cena !== atual) aoMudar(cenas[(atual = cena)]);
-      if (el.getBoundingClientRect().bottom > 0) pedir();
+      pedir();
     };
 
     const medir = () => {
@@ -264,7 +272,7 @@ export function Pontos({ cenas, passos, aoMudar, nomes, rotulo, className }: { c
       el.height = Math.round(a * dpr);
       c.setTransform(dpr, 0, 0, dpr, 0, 0);
       formas = cenas.map((f) => alvos(f, l, a));
-      textos = cenas.map((f) => rotulos(f, nomes, l, a));
+      textos = cenas.map((f) => (nomes ? rotulos(f, nomes, l, a) : []));
       ler();
     };
 
@@ -294,5 +302,5 @@ export function Pontos({ cenas, passos, aoMudar, nomes, rotulo, className }: { c
     };
   }, [passos]);
 
-  return <canvas ref={tela} role="img" aria-label={rotulo} className={className} />;
+  return <canvas ref={tela} role="img" aria-label={rotulo} className={className} style={{ color: cor }} />;
 }

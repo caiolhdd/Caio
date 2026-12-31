@@ -9,7 +9,7 @@ const TITULO = "text-[1.35rem] leading-tight font-[620] tracking-[-0.02em]";
 export function Trajetoria() {
   const t = use(Idioma);
   return (
-    <section id="experiencia" className="faixa secao border-t border-border">
+    <section id="experiencia" className="faixa secao">
       <Titulo>{t.secoes.experiencia}</Titulo>
       <Accordion type="multiple" defaultValue={["0"]} className="mt-8">
         {t.experiencias.map((e, i) => (
