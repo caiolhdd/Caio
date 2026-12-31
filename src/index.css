@@ -53,6 +53,10 @@
   --color-ceu: #dde5e7;
   --color-grafite: #10181b;
   --color-led: #16d67a;
+
+  /* As cores do perfil: a tinta do texto e o fundo entre os blocos. */
+  --color-tinta: #1c1626;
+  --color-neblina: #e9e7ef;
 }
 
 @layer base {
