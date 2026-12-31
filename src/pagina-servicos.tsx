@@ -10,7 +10,7 @@ import { RolagemSuave } from "@/components/rolagem";
 import { Empresas, Sistemas } from "@/components/sistemas";
 import { Toaster } from "@/components/ui/sonner";
 
-export function Pagina() {
+export function PaginaServicos() {
   return (
     <StrictMode>
       <LazyMotion features={domAnimation} strict>

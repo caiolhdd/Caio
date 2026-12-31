@@ -1,6 +1,13 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 
+/* Os nomes de estado que os componentes do shadcn usam. */
+@custom-variant data-open (&:where([data-state="open"]), &:where([data-open]:not([data-open="false"])));
+@custom-variant data-closed (&:where([data-state="closed"]), &:where([data-closed]:not([data-closed="false"])));
+@custom-variant data-checked (&:where([data-state="checked"]), &:where([data-checked]:not([data-checked="false"])));
+@custom-variant data-invalid (&:where([data-invalid]:not([data-invalid="false"])));
+@custom-variant data-disabled (&:where([data-disabled="true"]), &:where([data-disabled=""]));
+
 :root {
   color-scheme: light;
   --radius: 0.625rem;
@@ -53,6 +60,42 @@
   --color-ceu: #dde5e7;
   --color-grafite: #10181b;
   --color-led: #16d67a;
+
+  /* As cores do perfil: a tinta, o rosa do retrato e o fundo claro. */
+  --color-tinta: #1c1626;
+  --color-rosa: #ffb8d2;
+  --color-neblina: #f4f1f7;
+}
+
+/* O tema do perfil e das skills. Fica no <html> porque menus e busca abrem direto no <body>. */
+html.perfil {
+  --radius: 0.9rem;
+  --text-sm: 1rem;
+  --text-xs: 0.9375rem;
+  --background: #ffffff;
+  --foreground: #1c1626;
+  --card-foreground: #1c1626;
+  --popover-foreground: #1c1626;
+  --primary: #1c1626;
+  --secondary: #f4f1f7;
+  --secondary-foreground: #1c1626;
+  --muted: #f4f1f7;
+  --muted-foreground: #5d5568;
+  --accent: #f4f1f7;
+  --accent-foreground: #1c1626;
+  --border: #ddd7e4;
+  --input: #a69fb1;
+  --ring: #1c1626;
+  scroll-padding-top: 96px;
+}
+html.perfil ::selection {
+  background: var(--color-rosa);
+  color: var(--color-tinta);
+}
+
+/* Troca suave entre a lista e a história de cada skill. */
+@view-transition {
+  navigation: auto;
 }
 
 @layer base {
@@ -100,6 +143,14 @@
   text-wrap: balance;
 }
 
+@utility manchete {
+  font-size: clamp(2.1rem, 4.4vw, 4rem);
+  line-height: 1.04;
+  font-weight: 620;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
 @utility elo {
   font-weight: 600;
   text-decoration: underline;
@@ -143,6 +194,9 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  @view-transition {
+    navigation: none;
+  }
   html {
     scroll-behavior: auto;
   }

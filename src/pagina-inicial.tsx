@@ -1,0 +1,19 @@
+import { Abertura } from "@/components/perfil/abertura";
+import { Campo } from "@/components/perfil/campo";
+import { Moldura } from "@/components/perfil/moldura";
+import { Projetos } from "@/components/perfil/projetos";
+import { Trajetoria } from "@/components/perfil/trajetoria";
+import { Vitrine } from "@/components/perfil/vitrine";
+import type { Perfil } from "@/content/perfil";
+
+export function PaginaInicial({ textos }: { textos: Perfil }) {
+  return (
+    <Moldura textos={textos}>
+      <Abertura />
+      <Projetos />
+      <Vitrine />
+      <Campo />
+      <Trajetoria />
+    </Moldura>
+  );
+}
