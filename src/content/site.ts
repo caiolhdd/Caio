@@ -4,7 +4,7 @@ export const CONTATO = {
   telefone: "(21) 99107-5667",
   whatsapp: "https://wa.me/5521991075667",
   linkedin: "https://www.linkedin.com/in/caiogomes0",
-  github: "https://github.com/caiogomes0",
+  github: "https://github.com/caiolhdd",
   mensagem: "Olá, Caio! Vi seu site.",
 } as const;
 
