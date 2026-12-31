@@ -108,7 +108,7 @@ export const PT: Perfil = {
   abreEmOutraAba: "abre em outra aba",
   cartao: {
     menu: "Principal",
-    curriculo: "Baixar currículo em inglês",
+    curriculo: "Currículo em inglês",
   },
   secoes: { projetos: "Projetos", clientes: "Clientes", skills: "Skills de IA", experiencia: "Experiência", sobre: "Sobre", contato: "Contato" },
   experiencias: EXPERIENCIAS,

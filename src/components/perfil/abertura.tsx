@@ -41,7 +41,7 @@ export function Abertura() {
               </Button>
               <Button asChild variant="outline" className="h-12 rounded-full border-tinta bg-transparent px-6! hover:bg-white/50">
                 <a href={CURRICULO} download>
-                  {l([`Download CV`, `Baixar currículo em inglês`])} <Download aria-hidden="true" />
+                  {l([`Download CV`, `Currículo em inglês`])} <Download aria-hidden="true" />
                 </a>
               </Button>
             </div>
