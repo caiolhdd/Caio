@@ -105,6 +105,19 @@ export const CLIENTES = {
   ] as { id: string; nome: string; resultado: Par; href: string; alt: Par }[],
 };
 
+/** O que um recrutador perguntaria, só com o que já está comprovado. */
+export const RESPOSTAS = {
+  titulo: p("What a recruiter would ask me", "O que um recrutador me perguntaria"),
+  lista: [
+    { pergunta: p("Which part of the work was yours?", "Qual parte do trabalho foi sua?"), resposta: p("At INUGG I'm the main developer: interface, business rules, database and server. At Mobyze I design, build and publish the clients' sites.", "No INUGG, sou o principal desenvolvedor: telas, regras, banco de dados e servidor. Na Mobyze, desenho, programo e publico os sites dos clientes.") },
+    { pergunta: p("Have you worked face to face with clients?", "Você já trabalhou dentro do cliente?"), resposta: p("Yes. I visited large industrial sites, rolled out systems, trained the teams and gave sales presentations.", "Sim. Fiz visitas técnicas em grandes indústrias, implantei sistemas, treinei as equipes e fiz apresentações comerciais.") },
+    { pergunta: p("What is in use, and what is still a test?", "O que está em uso e o que ainda é teste?"), resposta: p("The finance automation is in use and the seven client sites are live. FUN! is still in testing, with simulated payments.", "A automação do financeiro está em uso e os sete sites de clientes estão no ar. A FUN! ainda está em teste, com pagamento simulado.") },
+    { pergunta: p("What have you done with AI?", "O que você já fez com IA?"), resposta: p("Eleven skills for AI agents, open on GitHub, with 16 test cases. The quoting one stops when the price is missing instead of making one up.", "Onze skills para agentes de IA, abertas no GitHub, com 16 casos de teste. A de orçamento para quando falta o preço, em vez de inventar um.") },
+    { pergunta: p("How long have you been doing this?", "Há quanto tempo você trabalha com isso?"), resposta: p("At Inumerável Soluções since March 2025. I joined as an intern and today I'm the main developer of the company's system. I finish my Computer Science degree in 2029.", "Na Inumerável Soluções, desde março de 2025. Entrei como estagiário e hoje sou o principal desenvolvedor do sistema da empresa. Termino Ciência da Computação em 2029.") },
+    { pergunta: p("Where can you work, and in which language?", "Onde você pode trabalhar e em que idioma?"), resposta: p("In Rio de Janeiro or remotely, on UTC-3. I speak fluent English.", "No Rio de Janeiro ou remoto, no fuso UTC-3. Falo inglês fluente.") },
+  ] as { pergunta: Par; resposta: Par }[],
+};
+
 export const SKILLS_NA_CAPA = {
   titulo: p("I made AI ask before it makes things up", "Fiz a IA perguntar antes de inventar"),
   texto: p("A bakery wants an Instagram carousel. An AI agent makes it once by itself and once with a skill I wrote. Switch between them.", "Uma padaria quer um carrossel para o Instagram. Um agente de IA faz uma vez sozinho e outra com uma skill que escrevi. Troque para comparar."),
