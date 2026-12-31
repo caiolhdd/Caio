@@ -1,4 +1,9 @@
 import { renderToString } from "react-dom/server";
-import { Pagina } from "@/pagina";
+import { PaginaInicial } from "@/pagina-inicial";
+import { PaginaServicos } from "@/pagina-servicos";
 
-export const html = () => renderToString(<Pagina />);
+/** O arquivo de cada página no build e o conteúdo que vai escrito nele. */
+export const paginas = {
+  "index.html": () => renderToString(<PaginaInicial />),
+  "servicos.html": () => renderToString(<PaginaServicos />),
+};

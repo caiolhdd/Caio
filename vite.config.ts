@@ -6,5 +6,7 @@ import { defineConfig } from "vite";
 export default defineConfig(({ isSsrBuild }) => ({
   plugins: [react(), tailwindcss()],
   resolve: { alias: { "@": fileURLToPath(new URL("./src", import.meta.url)) } },
-  build: { copyPublicDir: !isSsrBuild },
+  // Cada página é um HTML próprio: o perfil em / e os serviços em /servicos
+  appType: "mpa",
+  build: { copyPublicDir: !isSsrBuild, ...(!isSsrBuild && { rolldownOptions: { input: ["index.html", "servicos.html"] } }) },
 }));
