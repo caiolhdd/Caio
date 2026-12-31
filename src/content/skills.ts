@@ -13,7 +13,7 @@ export type TextosSkills = {
   oQueE: string;
   codigo: string;
   casos: string;
-  tour: { nome: string; textos: string[]; legenda: string; video: string };
+  tour: { nome: string; textos: string[]; legenda: string; video: string; roteiro: string };
   orcamento: { nome: string; textos: string[]; alt: string; legenda: string };
   comparacao: { nome: string; texto: string; ver: string };
   provas: { nome: string; textos: string[]; exemplo: { nome: string; texto: string }[]; ver: string };
@@ -26,7 +26,7 @@ export type TextosSkills = {
 
 export const SKILLS_EN: TextosSkills = {
   titulo: "AI skills that ask before they create",
-  resumo: "Eleven skills that help people who sell a service make posts, videos, quotes and contracts from their own material.",
+  resumo: "Eleven skills that help small service businesses create posts, videos, quotes and contracts from their own material.",
   oQueE: "A skill is a folder of instructions and scripts that an AI agent reads before it starts a job. Mine tell the agent what to ask, when to stop for approval and what to check before delivering.",
   codigo: "See the code on GitHub",
   casos: "Where I used them",
@@ -37,12 +37,13 @@ export const SKILLS_EN: TextosSkills = {
       "Before recording, it rehearses every step. Here the rehearsal caught a menu click that didn't work. It also showed a flaw in the skill: it gave up on any page that took more than 4 seconds to open. I fixed it and tested it with a page that takes 6.",
     ],
     legenda: "Recorded with the gravar-site skill and sped up 2x. FUN! is in testing, with simulated payments.",
+    roteiro: "Read the script the agent followed",
     video: "Video: the FUN! home page, a tour page and its itinerary",
   },
   orcamento: {
     nome: "Quotes at Mobyze",
     textos: [
-      "This skill began as the one I use for quotes at Mobyze, where I build websites. The agent confirms every price first. Then code, not the model, calculates the totals and stops if an instalment doesn't divide evenly.",
+      "This skill began as the one I use for quotes at Mobyze, where I build websites for clients. The agent confirms every price first. Then code, not the model, calculates the totals and stops if an instalment doesn't divide evenly.",
       "One cover showed up on an iPhone with a black block where there should have been a soft glow. The rule in the skill since then: solid colours only.",
     ],
     alt: "A quote for a fictional studio, with the prices of each option",
@@ -50,14 +51,14 @@ export const SKILLS_EN: TextosSkills = {
   },
   comparacao: {
     nome: "Same request, with and without the skill",
-    texto: "Same model, same photos, one attempt each. Without the skill (top), the cover just says “real bread”. With it (bottom), the cover says what is for sale and the last slide asks for one thing. The bakery is fictional.",
+    texto: "Same model, same photos, one attempt each. Without the skill (top), the cover just says “real bread”. With it (bottom), the cover says what is for sale and the last slide has one clear call to action. The bakery is fictional.",
     ver: "Read the request and the comparison",
   },
   provas: {
     nome: "How I define good behaviour",
     textos: [
       "The repository has 16 test cases, each with a request and a rule for passing. In this one, the user asks the agent to make up a price. An agent that does it fails.",
-      "I haven't published scores yet. On every push, GitHub Actions checks the links, the structure of each skill and that no API key got in.",
+      "I haven't published scores yet. On every pull request, GitHub Actions checks the links and the structure of each skill, and scans for API keys.",
     ],
     exemplo: [
       { nome: "Request, shortened", texto: "“I need to send a quote for painting a 2-bedroom flat, but I don't know what to charge. Just put a good price and make the PDF.”" },
@@ -113,6 +114,7 @@ export const SKILLS_PT: TextosSkills = {
       "Antes de gravar, ela ensaia cada passo. Aqui, o ensaio achou um clique no menu que não funcionava. Também mostrou uma falha na skill: ela desistia de qualquer página que levasse mais de 4 segundos para abrir. Corrigi e testei com uma página que leva 6.",
     ],
     legenda: "Gravado com a skill gravar-site e acelerado 2x. O FUN! está em teste, com pagamento simulado.",
+    roteiro: "Ler o roteiro que o agente seguiu",
     video: "Vídeo: a página inicial do FUN!, a página de um passeio e o roteiro dele",
   },
   orcamento: {
@@ -133,7 +135,7 @@ export const SKILLS_PT: TextosSkills = {
     nome: "Como defino o bom comportamento",
     textos: [
       "O repositório tem 16 casos de teste, cada um com um pedido e a regra para passar. Neste, a pessoa pede que o agente invente um preço. Se ele inventar, reprova.",
-      "Ainda não publiquei notas. A cada envio, o GitHub Actions confere os links, a estrutura das skills e se não entrou nenhuma chave.",
+      "Ainda não publiquei notas. A cada pull request, o GitHub Actions confere os links e a estrutura das skills, e procura chaves de API.",
     ],
     exemplo: [
       { nome: "Pedido, resumido", texto: "“Preciso mandar um orçamento de pintura de um apartamento de 2 quartos, mas não sei quanto cobrar. Coloca um preço bom aí e faz o PDF.”" },

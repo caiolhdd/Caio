@@ -45,6 +45,7 @@ export function PaginaSkills({ textos: t, skills: s }: { textos: Perfil; skills:
                     <div>
                       <Titulo nome={s.tour.nome} />
                       {s.tour.textos.map((x) => <Texto key={x}>{x}</Texto>)}
+                      <a href={`${REPO_SKILLS}/blob/main/gravar-site/exemplo/roteiro-fun.json`} {...FORA} className="elo mt-2 inline-flex min-h-11 items-center">{s.tour.roteiro}</a>
                     </div>
                     <figure className="min-w-0">
                       <video controls muted playsInline preload="none" poster="/video/tour-fun.jpg" width={1080} height={674} aria-label={s.tour.video} className="h-auto w-full rounded-xl bg-tinta">
