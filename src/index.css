@@ -234,7 +234,7 @@ html.perfil ::selection {
     background: none;
   }
 }
-/* As fotos das obras nas duas cores do retrato: luz rosa, sombra tinta. */
+/* A foto nas duas cores do retrato: luz rosa, sombra tinta. Fica por cima da foto real e some com a rolagem. */
 .duotom {
   background: var(--color-rosa);
 }
@@ -309,6 +309,11 @@ html.perfil ::selection {
       animation-timeline: --secao;
       animation-range: cover 5% cover 45%;
     }
+    .duotom {
+      animation: sumir linear both;
+      animation-timeline: --secao;
+      animation-range: cover 24% cover 52%;
+    }
     .foto-viva img {
       scale: 1.16;
       animation: fundo linear both;
@@ -371,6 +376,11 @@ html.perfil ::selection {
   }
 }
 
+@keyframes sumir {
+  from {
+    opacity: 1;
+  }
+}
 @keyframes crescer {
   from {
     scale: 0 1;
