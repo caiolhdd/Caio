@@ -253,6 +253,15 @@ html.perfil ::selection {
 
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {
+    /* A capa desce mais devagar do que a página, e o resumo passa por cima dela. */
+    .capa-viva {
+      view-timeline: --capa block;
+    }
+    .capa-viva > * {
+      animation: ceder linear both;
+      animation-timeline: --capa;
+      animation-range: exit 0% exit 100%;
+    }
     .progresso {
       animation: progresso linear both;
       animation-timeline: scroll(root);
@@ -376,6 +385,15 @@ html.perfil ::selection {
   }
 }
 
+@keyframes ceder {
+  75% {
+    opacity: 0;
+  }
+  to {
+    opacity: 0;
+    transform: translateY(38svh);
+  }
+}
 @keyframes sumir {
   from {
     opacity: 1;

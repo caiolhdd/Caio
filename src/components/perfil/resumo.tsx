@@ -1,31 +1,28 @@
-import { ArrowDown, ArrowUp, Download } from "lucide-react";
+import { ArrowDown, Download } from "lucide-react";
 import type { ReactNode } from "react";
 import { RESUMO as R } from "@/content/historias";
 import { useLingua } from "@/content/idioma";
 import { CURRICULO } from "@/content/perfil";
 import { Titulo } from "./movimento";
 
-/** O essencial em uma tela: os números são feitos dos mesmos pontos do retrato, e cada um leva à sua comprovação. */
+/** O essencial em uma tela: os números são feitos dos mesmos pontos do retrato, e cada um leva à comprovação, mais abaixo. */
 export function Resumo() {
   const l = useLingua();
   return (
-    <section id={R.id} className="bg-rosa text-tinta">
+    <section id={R.id} className="relative z-10 -mt-8 rounded-t-[2rem] bg-white lg:-mt-14 lg:rounded-t-[3.5rem]">
       <div className="faixa secao">
         <Titulo>{l(R.titulo)}</Titulo>
         <ul className="mt-8 lg:mt-12">
-          {R.resultados.map((x) => {
-            const Seta = x.seta === "cima" ? ArrowUp : ArrowDown;
-            return (
-              <li key={x.alvo} className="relative">
-                <span className="linha-viva absolute inset-x-0 top-0 h-0.5 bg-tinta" aria-hidden="true" />
-                <a href={`#${x.alvo}`} className="group grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-6 gap-y-2 py-5 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1fr)_auto] lg:py-7">
-                  <span className="reticula text-[clamp(3rem,6.2vw,5.4rem)] leading-[1.02] font-[700] tracking-[-0.045em]">{l(x.numero)}</span>
-                  <span className="text-xl leading-snug text-pretty max-lg:col-start-1 max-lg:row-start-2">{l(x.texto)}</span>
-                  <Seta className={`size-7 shrink-0 transition-transform max-lg:row-span-2 ${x.seta === "cima" ? "group-hover:-translate-y-1.5" : "group-hover:translate-y-1.5"}`} aria-hidden="true" />
-                </a>
-              </li>
-            );
-          })}
+          {R.resultados.map((x) => (
+            <li key={x.alvo} className="relative">
+              <span className="linha-viva absolute inset-x-0 top-0 h-0.5 bg-tinta" aria-hidden="true" />
+              <a href={`#${x.alvo}`} className="group grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-6 gap-y-2 py-5 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1fr)_auto] lg:py-7">
+                <span className="reticula text-[clamp(3rem,6.2vw,5.4rem)] leading-[1.02] font-[700] tracking-[-0.045em]">{l(x.numero)}</span>
+                <span className="text-xl leading-snug text-pretty max-lg:col-start-1 max-lg:row-start-2">{l(x.texto)}</span>
+                <ArrowDown className="size-7 shrink-0 transition-transform group-hover:translate-y-1.5 max-lg:row-span-2" aria-hidden="true" />
+              </a>
+            </li>
+          ))}
         </ul>
         <dl className="mt-8 grid gap-x-12 gap-y-6 border-t-2 border-tinta pt-8 sm:grid-cols-2 lg:grid-cols-3">
           {R.fatos.map((f) => (

@@ -1,6 +1,7 @@
 import { Abertura } from "@/components/perfil/abertura";
 import { Campo } from "@/components/perfil/campo";
 import { Clientes } from "@/components/perfil/clientes";
+import { Financeiro } from "@/components/perfil/financeiro";
 import { Moldura } from "@/components/perfil/moldura";
 import { Projetos } from "@/components/perfil/projetos";
 import { Respostas } from "@/components/perfil/respostas";
@@ -14,6 +15,7 @@ export function PaginaInicial({ textos }: { textos: Perfil }) {
     <Moldura textos={textos}>
       <Abertura />
       <Resumo />
+      <Financeiro />
       <Projetos />
       <Clientes />
       <Trajetoria />
