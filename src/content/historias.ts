@@ -7,9 +7,30 @@ export type Cena = "retrato" | "dias" | "ligacao" | "horas";
 export const ABERTURA = {
   frase: p("I develop business software, connect it to existing tools, and train the teams who use it.", "Desenvolvo sistemas para empresas, integro as ferramentas já em uso e treino as equipes."),
   dados: p("Full stack developer · TypeScript, React, PHP, PostgreSQL · Rio de Janeiro (UTC-3) or remote · Fluent English", "Desenvolvedor full stack · TypeScript, React, PHP, PostgreSQL · Rio de Janeiro (UTC-3) ou remoto · Inglês fluente"),
-  historia: p("See the finance case", "Ver o caso do financeiro"),
+  resumo: p("View summary", "Ver o resumo"),
+  curriculo: p("Download CV", "CV em inglês"),
   pontos: p("Portrait of Caio Gomes, drawn with dots that rearrange to illustrate the story", "Retrato de Caio Gomes feito de pontos, que se rearranjam para ilustrar a história"),
 } as const;
+
+/** O essencial para quem tem um minuto. Cada resultado leva à parte da página que o comprova. */
+export const RESUMO = {
+  id: "resumo",
+  titulo: p("One-minute summary", "Resumo em um minuto"),
+  resultados: [
+    { numero: p("3 hours", "3 horas"), texto: p("Approximate duration of the monthly financial close, which used to take 3 to 4 days.", "Duração aproximada do fechamento financeiro mensal, que exigia de 3 a 4 dias."), alvo: "financeiro", seta: "cima" },
+    { numero: p("30 minutes", "30 minutos"), texto: p("Interval between automatic updates of attendance records in INUGG, the people management system I develop.", "Intervalo entre as atualizações automáticas do registro de ponto no INUGG, o sistema de gestão de pessoas que desenvolvo."), alvo: "inugg", seta: "baixo" },
+    { numero: p("7 websites", "7 sites"), texto: p("Client projects published by Mobyze, my web studio.", "Projetos de clientes publicados pela Mobyze, meu estúdio de sites."), alvo: "clientes", seta: "baixo" },
+    { numero: p("11 skills", "11 skills"), texto: p("Sets of instructions for artificial intelligence assistants, public on GitHub.", "Conjuntos de instruções para assistentes de inteligência artificial, públicos no GitHub."), alvo: "skills", seta: "baixo" },
+  ] as { numero: Par; texto: Par; alvo: string; seta: "cima" | "baixo" }[],
+  fatos: [
+    { nome: p("Position sought", "Vaga procurada"), texto: p("Forward Deployed Engineer, implementation, or full stack", "Forward Deployed Engineer, implantação ou full stack") },
+    { nome: p("Current work", "Trabalho atual"), texto: p("Main developer of INUGG at Inumerável Soluções, where I have worked since March 2025", "Principal desenvolvedor do INUGG na Inumerável Soluções, onde trabalho desde março de 2025") },
+    { nome: p("Location", "Local"), texto: p("Rio de Janeiro (UTC-3) or remote", "Rio de Janeiro (UTC-3) ou remoto") },
+    { nome: p("Languages", "Idiomas"), texto: p("Native Portuguese and fluent English", "Português nativo e inglês fluente") },
+    { nome: p("Education", "Formação"), texto: p("BSc in Computer Science, expected to graduate in 2029", "Bacharelado em Ciência da Computação, com conclusão prevista para 2029") },
+  ],
+  curriculo: { nome: p("CV", "Currículo"), texto: p("Download the PDF", "Baixar o PDF, em inglês") },
+};
 
 /** A primeira história: o fechamento financeiro da Inumerável Soluções. */
 export const FINANCEIRO = {
@@ -57,6 +78,8 @@ export type Projeto = {
 export const PROJETOS = {
   titulo: p("Systems I developed and what they solve", "Sistemas que desenvolvi e o que eles resolvem"),
   abrir: p("Open the site", "Abrir o site"),
+  tocar: p("Play the video", "Reproduzir o vídeo"),
+  pausar: p("Pause the video", "Pausar o vídeo"),
   problema: p("Before", "Situação anterior"),
   fiz: p("Solution", "Solução"),
   hoje: p("Today", "Situação atual"),

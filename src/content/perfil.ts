@@ -13,7 +13,7 @@ export type Perfil = {
   outro: { nome: string; href: string; lang: string };
   abreEmOutraAba: string;
   cartao: { menu: string; curriculo: string };
-  secoes: { projetos: string; clientes: string; skills: string; experiencia: string; sobre: string; contato: string };
+  secoes: { resumo: string; projetos: string; clientes: string; skills: string; experiencia: string; sobre: string; contato: string };
   experiencias: readonly Experiencia[];
   sobre: { servicos: string; tecnologias: string; formacao: string; certificados: string };
   tecnologias: { nome: string; itens: string }[];
@@ -30,7 +30,7 @@ export const EN: Perfil = {
     menu: "Main",
     curriculo: "Download CV",
   },
-  secoes: { projetos: "Projects", clientes: "Clients", skills: "AI skills", experiencia: "Experience", sobre: "About", contato: "Contact" },
+  secoes: { resumo: "Summary", projetos: "Projects", clientes: "Clients", skills: "AI skills", experiencia: "Experience", sobre: "About", contato: "Contact" },
   experiencias: [
     {
       funcao: "Main developer of INUGG",
@@ -110,7 +110,7 @@ export const PT: Perfil = {
     menu: "Principal",
     curriculo: "Currículo em inglês",
   },
-  secoes: { projetos: "Projetos", clientes: "Clientes", skills: "Skills de IA", experiencia: "Experiência", sobre: "Sobre", contato: "Contato" },
+  secoes: { resumo: "Resumo", projetos: "Projetos", clientes: "Clientes", skills: "Skills de IA", experiencia: "Experiência", sobre: "Sobre", contato: "Contato" },
   experiencias: EXPERIENCIAS,
   sobre: {
     servicos: "Ver serviços para empresas",
