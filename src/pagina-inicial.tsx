@@ -1,10 +1,19 @@
+import { StrictMode } from "react";
+import { Projetos } from "@/components/perfil/projetos";
+import { Cabecalho, Topo } from "@/components/perfil/topo";
+import { Contato, Experiencia, Sobre } from "@/components/perfil/trajetoria";
+
 export function PaginaInicial() {
   return (
-    <main className="faixa secao">
-      <h1 className="titulo">Caio Gomes</h1>
-      <a href="/servicos" className="elo">
-        Serviços para empresas
-      </a>
-    </main>
+    <StrictMode>
+      <Cabecalho />
+      <main>
+        <Topo />
+        <Projetos />
+        <Experiencia />
+        <Sobre />
+      </main>
+      <Contato />
+    </StrictMode>
   );
 }
