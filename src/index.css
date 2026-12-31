@@ -239,7 +239,7 @@ html.perfil ::selection {
   background: var(--color-rosa);
 }
 .duotom img {
-  filter: grayscale(1) contrast(1.12) brightness(1.08);
+  filter: grayscale(1) contrast(1.12) brightness(var(--luz));
   mix-blend-mode: multiply;
 }
 .duotom::after {

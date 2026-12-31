@@ -156,13 +156,13 @@ export const CAMPO = {
   anterior: p("Previous photo", "Foto anterior"),
   proxima: p("Next photo", "Próxima foto"),
   fotos: [
-    { src: "/img/technip-leitor.jpg", onde: "TechnipFMC", texto: p("Face reader: the door opens only for registered people.", "Leitor facial: a porta é liberada somente para pessoas cadastradas."), alt: p("Face reader and green button connected by metal conduit", "Leitor facial e botoeira verde ligados por eletroduto metálico") },
-    { src: "/img/vibra-cancela.jpg", onde: "Vibra Energia", texto: p("Vehicle barrier operated by a button.", "Cancela de veículos acionada por botão."), alt: p("CAME vehicle barrier with its arm raised and the green LED on", "Cancela CAME com a haste erguida e o LED verde aceso") },
-    { src: "/img/technip-sensor.jpg", onde: "TechnipFMC", texto: p("Sensor that sounds an alert when the door is left open.", "Sensor que emite um aviso sonoro quando a porta permanece aberta."), alt: p("Sound sensor on a column, next to an exit sign", "Sensor sonoro instalado em uma coluna, ao lado da placa de saída") },
+    { src: "/img/technip-leitor.jpg", onde: "TechnipFMC", texto: p("Face reader: the door opens only for registered people.", "Leitor facial: a porta é liberada somente para pessoas cadastradas."), alt: p("Face reader and exit button connected by metal conduit", "Leitor facial e botoeira de saída ligados por eletroduto metálico") },
+    { src: "/img/vibra-cancela.jpg", luz: 1.25, onde: "Vibra Energia", texto: p("Vehicle barrier operated by a button.", "Cancela de veículos acionada por botão."), alt: p("CAME vehicle barrier with its arm raised and its lights on", "Cancela CAME com a haste erguida e as luzes acesas") },
+    { src: "/img/technip-sensor.jpg", luz: 1.75, onde: "TechnipFMC", texto: p("Sensor that sounds an alert when the door is left open.", "Sensor que emite um aviso sonoro quando a porta permanece aberta."), alt: p("Sound sensor on a column, next to an exit sign", "Sensor sonoro instalado em uma coluna, ao lado da placa de saída") },
     { src: "/img/vibra-portao.jpg", onde: "Vibra Energia", texto: p("Automatic gate, with a sensor that protects people passing through.", "Portão automático, com sensor que protege quem está passando."), alt: p("CAME gate motor and control panel on a green fence", "Automatizador de portão CAME e quadro de comando em uma grade verde") },
     { src: "/img/cftv-intelbras.jpg", onde: p("CCTV", "Câmeras"), texto: p("Security camera installed on the ceiling.", "Câmera de segurança instalada no teto."), alt: p("White Intelbras dome camera on the ceiling", "Câmera dome Intelbras branca instalada no teto") },
     { src: "/img/technip-caixa.jpg", onde: "TechnipFMC", texto: p("Connections and power supply protected in a sealed box.", "Conexões e fonte de energia protegidas em uma caixa vedada."), alt: p("Sealed box and power supply on the wall, next to a barred door", "Caixa hermética e fonte na parede, ao lado de uma porta gradeada") },
-  ] as { src: string; onde: string | Par; texto: Par; alt: Par }[],
+  ] as { src: string; /** Clareia a foto escura, para as seis combinarem. */ luz?: number; onde: string | Par; texto: Par; alt: Par }[],
 };
 
 export const FIM = {

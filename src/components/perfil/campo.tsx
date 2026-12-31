@@ -24,7 +24,7 @@ export function Campo() {
         <CarouselContent className="mt-6 -ml-5 [&]:mt-8">
           {CAMPO.fotos.map((f, i) => (
             <CarouselItem key={f.src} className="basis-[78%] pl-5 sm:basis-[44%] lg:basis-[29%]">
-              <figure className="foto-viva" style={vars({ "--lado": `${40 + i * 70}px`, "--baixo": "0px" })}>
+              <figure className="foto-viva" style={vars({ "--lado": `${40 + i * 70}px`, "--baixo": "0px", "--luz": f.luz ?? 1.08 })}>
                 <div className="duotom relative isolate overflow-clip rounded-3xl">
                   <img src={f.src} alt={l(f.alt)} loading="lazy" className="aspect-[3/4] w-full object-cover" />
                 </div>
