@@ -6,6 +6,7 @@ import { FIM } from "@/content/historias";
 import { useLingua } from "@/content/idioma";
 import { CURRICULO, Idioma, type Perfil } from "@/content/perfil";
 import { CONTATO } from "@/content/site";
+import { Titulo } from "./movimento";
 import { Topo, useCopiarEmail } from "./topo";
 
 /** O que toda página do perfil tem: idioma, barra, contato e avisos. */
@@ -14,7 +15,7 @@ export function Moldura({ textos, outro = textos.outro.href, children }: { texto
     <StrictMode>
       <Idioma value={textos}>
         <Topo outro={outro} />
-        <main id="conteudo" className="bg-white text-tinta">
+        <main id="conteudo" className="overflow-x-clip bg-white text-tinta">
           {children}
         </main>
         <Fim textos={textos} />
@@ -35,7 +36,7 @@ function Fim({ textos: t }: { textos: Perfil }) {
   return (
     <footer id="contato" className="bg-rosa text-tinta">
       <div className="faixa secao">
-        <h2 className="text-[clamp(2.8rem,7.4vw,7rem)] leading-[0.95] font-[660] tracking-[-0.05em] text-balance">{l(FIM.titulo)}</h2>
+        <Titulo className="text-[clamp(2.8rem,7.4vw,7rem)] leading-[0.95] font-[660] tracking-[-0.05em] text-balance">{l(FIM.titulo)}</Titulo>
         <p className="mt-6 max-w-[44ch] text-xl leading-relaxed text-pretty">{l(FIM.texto)}</p>
         <div className="mt-9 flex flex-wrap items-center gap-3">
           <Button className="h-14 rounded-full px-7! text-lg" onClick={copiar}>

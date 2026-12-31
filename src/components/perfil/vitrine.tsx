@@ -6,6 +6,7 @@ import { SKILLS_NA_CAPA as V } from "@/content/historias";
 import { useLingua } from "@/content/idioma";
 import { Idioma } from "@/content/perfil";
 import { SKILLS } from "@/content/skills";
+import { Titulo } from "./movimento";
 
 /** As skills na página inicial: a mesma cena em duas versões e três histórias. */
 export function Vitrine() {
@@ -14,13 +15,15 @@ export function Vitrine() {
   return (
     <section id="skills" className="bg-neblina">
       <div className="faixa secao">
-        <h2 className="manchete">{l(V.titulo)}</h2>
+        <Titulo>{l(V.titulo)}</Titulo>
         <p className="mt-5 max-w-[56ch] text-xl leading-relaxed text-pretty">{l(V.texto)}</p>
-        <Comparacao className="mt-8" />
+        <div className="chegar mt-8">
+          <Comparacao />
+        </div>
         <p className="mt-16 max-w-[56ch] text-xl leading-relaxed text-pretty">{l(V.depois)}</p>
         <ul className="mt-4">
           {SKILLS.filter((s) => (V.destaque as readonly string[]).includes(s.pasta)).map((s) => (
-            <li key={s.pasta} className="border-b border-tinta/20">
+            <li key={s.pasta} className="chegar border-b border-tinta/20">
               <a href={`${t.skills}/${s.pasta}`} className="group flex items-center gap-6 py-6">
                 <span className="min-w-0 flex-1">
                   <span className="block text-[clamp(1.4rem,2.6vw,2.2rem)] leading-tight font-[620] tracking-[-0.025em] text-balance">{l(s.promessa)}</span>

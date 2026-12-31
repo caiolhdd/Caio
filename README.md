@@ -6,9 +6,14 @@ My portfolio, in English and Portuguese, live at [caio.app.br](https://www.caio.
 
 - **Readable without JavaScript.** The build writes every page into its HTML, so search engines and slow connections get the content right away.
 - **One page component per route, two languages.** The text of each language has the same TypeScript type: a missing translation fails the build.
-- **One set of 5,019 dots tells the opening story.** The dots of my portrait rearrange on a canvas to show a real concurrency bug, step by step. Nothing is drawn while nothing moves.
+- **One set of 5,019 dots tells the opening story.** The dots of my portrait rearrange on a canvas to show how a month-end close went from days to about 3 hours. Nothing is drawn while nothing moves.
 - **shadcn/ui components, adapted.** Search (Ctrl+K), tabs, accordions, a carousel and a sample conversation with an AI agent.
-- **Scroll-driven scenes** on the services page. Visitors who ask for reduced motion get the page without the automatic animations.
+- **The whole page moves with the scroll, forwards and backwards.** On the profile pages it is plain CSS (`animation-timeline: view()`), one movement per section, and the text stays still in the middle of the screen. Browsers without support and visitors who ask for reduced motion get the finished page.
+- **The client gallery works from the keyboard.** The sites slide sideways as you scroll; pressing Tab takes the page to the site in focus.
+
+## How AI was used
+
+I wrote this site with Claude Code and Codex, and I decided what stayed. I rejected three versions before this one: a green one, one made of colored blocks, and one that opened with a stock test instead of a result.
 
 ## Run
 

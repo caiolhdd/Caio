@@ -17,7 +17,7 @@ export function Comparacao({ className }: { className?: string }) {
     <figure className={className}>
       <ToggleGroup type="single" value={versao} onValueChange={(v) => v && setVersao(v)} className="rounded-full bg-white p-1 shadow-[0_0_0_1px_var(--border)]">
         {VERSOES.map((v) => (
-          <ToggleGroupItem key={v.id} value={v.id} className="h-11 rounded-full! px-5 text-base font-semibold data-[state=on]:bg-tinta data-[state=on]:text-white">
+          <ToggleGroupItem key={v.id} value={v.id} className="h-11 rounded-full! px-3 text-[0.95rem] font-semibold min-[360px]:px-5 min-[360px]:text-base data-[state=on]:bg-tinta data-[state=on]:text-white">
             {l(v.nome)}
           </ToggleGroupItem>
         ))}
