@@ -5,9 +5,9 @@ import { type Par, p } from "@/content/idioma";
 export type Cena = "retrato" | "dias" | "ligacao" | "horas";
 
 export const ABERTURA = {
-  frase: p("I turn manual work into software: I build it, roll it out and train the people who use it.", "Transformo trabalho manual em sistema: programo, implanto e treino quem vai usar."),
-  dados: p("Full stack developer in Rio de Janeiro (UTC-3) or remote. Fluent English.", "Desenvolvedor full stack no Rio de Janeiro ou remoto. Inglês fluente."),
-  historia: p("How days became 3 hours", "Como dias viraram 3 horas"),
+  frase: p("I build software, connect the systems around it, and train the people who use it.", "Programo sistemas, conecto as ferramentas e treino quem vai usar."),
+  dados: p("Full stack developer · TypeScript, React, PHP, PostgreSQL · Rio de Janeiro (UTC-3) or remote · Fluent English", "Desenvolvedor full stack · TypeScript, React, PHP, PostgreSQL · Rio de Janeiro (UTC-3) ou remoto · Inglês fluente"),
+  historia: p("Month-end close in 3 hours", "O mês fechado em 3 horas"),
   pontos: p("Portrait of Caio Gomes, drawn with dots that rearrange to illustrate the story", "Retrato de Caio Gomes feito de pontos, que se rearranjam para ilustrar a história"),
 } as const;
 
@@ -20,17 +20,17 @@ export const FINANCEIRO = {
     {
       cena: "dias",
       titulo: p("Closing the month took 3 to 4 days.", "Fechar o mês levava de 3 a 4 dias."),
-      texto: p("At Inumerável Soluções, where I work, payment slips, settlements and collections were done by hand. Each dot is an hour of that work, in 8-hour days.", "Na Inumerável Soluções, onde trabalho, boletos, baixas e cobranças eram feitos à mão. Cada bolinha é uma hora desse trabalho, em dias de 8 horas."),
+      texto: p("At Inumerável Soluções, where I work, payment slips, settlements, and collections were handled by hand. Each dot is one hour of that work, in 8-hour days.", "Na Inumerável Soluções, onde trabalho, boletos, baixas e cobranças eram feitos à mão. Cada bolinha é uma hora desse trabalho, em dias de 8 horas."),
     },
     {
       cena: "ligacao",
       titulo: p("I connected the systems and automated the work between them.", "Liguei os sistemas e automatizei o trabalho entre eles."),
-      texto: p("Bling and GestãoClick now talk to the company database. Issuing slips, recording payments and collecting are automated.", "O Bling e o GestãoClick agora conversam com o banco de dados da empresa. A emissão do boleto, a baixa e a cobrança são automáticas."),
+      texto: p("Bling and GestãoClick, the company's two ERPs, now talk to its database. Issuing slips, recording payments, and collecting are automated.", "O Bling e o GestãoClick, os dois ERPs da empresa, agora conversam com o banco de dados dela. A emissão do boleto, a baixa e a cobrança são automáticas."),
     },
     {
       cena: "horas",
-      titulo: p("Now it takes about 3 hours.", "Hoje leva cerca de 3 horas."),
-      texto: p("The same month-end close, in less than half a working day.", "O mesmo fechamento, em menos de meio dia de trabalho."),
+      titulo: p("Now the same close takes about 3 hours.", "Hoje, o mesmo fechamento leva cerca de 3 horas."),
+      texto: p("The work that once filled 3 to 4 workdays now fits in less than half a day.", "O trabalho que ocupava de 3 a 4 dias agora cabe em menos de meio dia."),
     },
   ] as { cena: Cena; titulo: Par; texto: Par }[],
   /** O que vai escrito no desenho. */
@@ -64,11 +64,11 @@ export const PROJETOS = {
     {
       id: "inugg",
       nome: "INUGG",
-      tipo: p("People management system. I'm the main developer.", "Sistema de gestão de pessoas. Sou o principal desenvolvedor."),
-      resultado: p("Clock-ins arrive by themselves, every 30 minutes", "O ponto chega sozinho, a cada 30 minutos"),
-      problema: p("Employees, schedules and clock-ins were in another system, Secullum. Typing it all again was extra work.", "Funcionários, horários e batidas ficavam em outro sistema, o da Secullum. Cadastrar tudo de novo dava trabalho."),
-      fiz: p("I connected the two, with a preview before anything is saved, and built the calculation of absences, delays and overtime.", "Liguei os dois, com prévia antes de gravar, e fiz a apuração de faltas, atrasos e horas extras."),
-      hoje: p("The timesheet comes out calculated and signed, ready for payroll.", "O cartão sai apurado e assinado, pronto para a folha."),
+      tipo: p("People management system. I'm its main developer.", "Sistema de gestão de pessoas. Sou o principal desenvolvedor."),
+      resultado: p("Clock-ins arrive on their own, every 30 minutes", "O ponto chega sozinho, a cada 30 minutos"),
+      problema: p("Staff, schedules, and clock-ins were in another system, Secullum. Typing it all again was extra work.", "Funcionários, horários e batidas ficavam em outro sistema, o da Secullum. Cadastrar tudo de novo dava trabalho."),
+      fiz: p("I connected the two, with a preview before anything is saved, and built the calculation of absences, delays, and overtime.", "Liguei os dois, com prévia antes de gravar, e fiz a apuração de faltas, atrasos e horas extras."),
+      hoje: p("Timesheets come out calculated and digitally signed, ready for payroll.", "O cartão sai apurado e assinado digitalmente, pronto para a folha."),
       tecnologias: ["PHP", "TypeScript", "React", "PostgreSQL"],
       href: "https://inugg.com.br",
       cor: "#d5dcff",
@@ -77,11 +77,11 @@ export const PROJETOS = {
     {
       id: "fun",
       nome: "FUN! Turismo",
-      tipo: p("Marketplace for tours and local guides, a client of Mobyze, my web studio.", "Marketplace de passeios e guias locais, cliente da Mobyze, meu estúdio de sites."),
-      resultado: p("Traveller, guide, agency and staff in one system, each seeing only their own data", "Viajante, guia, agência e equipe num sistema só, cada um vendo apenas o que é seu"),
-      problema: p("With everyone in the same database, a mistake on one screen could show someone else's booking.", "Com todos no mesmo banco de dados, um erro numa tela poderia mostrar a reserva de outra pessoa."),
-      fiz: p("I put the access rules inside the database itself: more than 180 of them, across 85 tables.", "Pus as regras de acesso dentro do próprio banco: mais de 180, em 85 tabelas."),
-      hoje: p("The site is online for testing, with simulated payments.", "O site está no ar em teste, com pagamento simulado."),
+      tipo: p("Marketplace for tours and local guides, built for a client of Mobyze, my web studio.", "Marketplace de passeios e guias locais, feito para um cliente da Mobyze, meu estúdio de sites."),
+      resultado: p("One system for tourists, guides, agencies, and staff, each with their own access", "Um sistema só para viajante, guia, agência e equipe, cada um com o seu acesso"),
+      problema: p("Four roles share one database, so an access mistake could expose someone else's booking.", "Quatro perfis usam o mesmo banco de dados. Um erro de acesso poderia mostrar a reserva de outra pessoa."),
+      fiz: p("I put the access rules inside the database itself, so they hold on every screen: more than 130 of them, across 85 tables.", "Pus as regras de acesso dentro do próprio banco de dados, para valerem em qualquer tela: mais de 130, em 85 tabelas."),
+      hoje: p("The site is online for testing, with simulated payments.", "O site está no ar para testes, com pagamentos simulados."),
       tecnologias: ["Next.js", "React", "TypeScript", "Supabase", "PostgreSQL"],
       href: "https://www.funp.com.br",
       cor: "#ffd9b8",
@@ -92,43 +92,44 @@ export const PROJETOS = {
 
 /** Clientes com contrato fechado e site no ar. As telas são as mesmas que o site da Mobyze já mostra. */
 export const CLIENTES = {
-  titulo: p("Seven more clients, seven sites live", "Mais sete clientes, sete sites no ar"),
-  texto: p("At Mobyze, my studio, I design, build and publish each one.", "Na Mobyze, meu estúdio, desenho, programo e publico cada um."),
+  titulo: p("Seven client sites are live", "Sete sites de clientes estão no ar"),
+  texto: p("I design, build, and publish each one at Mobyze, my web studio.", "Desenho, programo e publico cada um na Mobyze, meu estúdio de sites."),
   lista: [
-    { id: "misawa", nome: "ACarlos Misawa", resultado: p("Seven books, each with its price and a buy button", "Sete livros, cada um com preço e botão de compra"), href: "https://www.acarlosmisawa.com.br", alt: p("Website of the writer ACarlos Misawa, with his books fanned out", "Site do escritor ACarlos Misawa, com os livros em leque") },
-    { id: "diana", nome: "Diana Araújo da Silva", resultado: p("Six ways to buy the book, and book fair dates that go to your calendar", "Seis opções de compra e as datas da Bienal direto no calendário"), href: "https://dianaraujodasilva.com.br", alt: p("Website of the writer Diana Araújo da Silva, with her book", "Site da escritora Diana Araújo da Silva, com o livro dela") },
-    { id: "a-forja", nome: "Leandro Sulpino", resultado: p("The postcode fills in the address and shows shipping cost and time", "O CEP preenche o endereço e mostra o frete com o prazo"), href: "https://www.rotadetransformacao.com.br", alt: p("Website of the book A Forja, with the book over sparks", "Site do livro A Forja, com o livro sobre faíscas") },
-    { id: "caroline", nome: "Caroline Alaburda", resultado: p("Two books in one cart, with a single shipping fee", "Dois livros no mesmo carrinho, com um frete só"), href: "https://www.carolinealaburda.com.br", alt: p("Offer with Caroline Alaburda's two books", "Combo com os dois livros de Caroline Alaburda") },
-    { id: "vinicius", nome: "Vinícius Fernandes", resultado: p("Writing, book club, music and invitations at one address", "Textos, clube do livro, música e convites num endereço só"), href: "https://viniciusilva.com.br", alt: p("Shop on Vinícius Fernandes's website", "Lojinha do site de Vinícius Fernandes") },
-    { id: "ela-sabe", nome: "Djorrane Diniz", resultado: p("Readers try day one of the devotional before they buy", "A leitora lê o primeiro dia do devocional antes de comprar"), href: "https://www.djorranediniz.com.br", alt: p("Website of the devotional Ela sabe quem é", "Site do devocional Ela sabe quem é") },
-    { id: "no-passo", nome: "Helen Pires", resultado: p("From meeting the book to paying for it, on one page", "De conhecer o livro a pagar, numa página só"), href: "https://www.helenpires.com.br", alt: p("Purchase section of the book No Passo das Crianças", "Compra do livro No Passo das Crianças") },
+    { id: "misawa", nome: "ACarlos Misawa", resultado: p("Seven books, each with a price and a buy button.", "Sete livros, cada um com preço e botão de compra."), href: "https://www.acarlosmisawa.com.br", alt: p("Website of the writer ACarlos Misawa, with his books fanned out", "Site do escritor ACarlos Misawa, com os livros em leque") },
+    { id: "diana", nome: "Diana Araújo da Silva", resultado: p("Six ways to buy, and book fair dates that go to your calendar.", "Seis opções de compra, e as datas da Bienal vão para o seu calendário."), href: "https://dianaraujodasilva.com.br", alt: p("Website of the writer Diana Araújo da Silva, with her book", "Site da escritora Diana Araújo da Silva, com o livro dela") },
+    { id: "a-forja", nome: "Leandro Sulpino", resultado: p("The postal code fills in the address and shows shipping cost and time.", "O CEP preenche o endereço e mostra o frete com o prazo."), href: "https://www.rotadetransformacao.com.br", alt: p("Website of the book A Forja, with the book over sparks", "Site do livro A Forja, com o livro sobre faíscas") },
+    { id: "caroline", nome: "Caroline Alaburda", resultado: p("Two books in one cart, with one shipping fee.", "Dois livros no mesmo carrinho, com um frete só."), href: "https://www.carolinealaburda.com.br", alt: p("Offer with Caroline Alaburda's two books", "Combo com os dois livros de Caroline Alaburda") },
+    { id: "vinicius", nome: "Vinícius Fernandes", resultado: p("Writing, a book club, music, and speaking invitations in one place.", "Textos, clube do livro, música e convites num lugar só."), href: "https://viniciusilva.com.br", alt: p("Shop on Vinícius Fernandes's website", "Lojinha do site de Vinícius Fernandes") },
+    { id: "ela-sabe", nome: "Djorrane Diniz", resultado: p("A sample of the devotional's day 1, before buying.", "Uma amostra do dia 1 do devocional, antes de comprar."), href: "https://www.djorranediniz.com.br", alt: p("Website of the devotional Ela sabe quem é", "Site do devocional Ela sabe quem é") },
+    { id: "no-passo", nome: "Helen Pires", resultado: p("From the book's story to a Pix or card checkout.", "Da história do livro ao pagamento por Pix ou cartão."), href: "https://www.helenpires.com.br", alt: p("Purchase section of the book No Passo das Crianças", "Compra do livro No Passo das Crianças") },
   ] as { id: string; nome: string; resultado: Par; href: string; alt: Par }[],
 };
 
 /** O que um recrutador perguntaria, só com o que já está comprovado. */
 export const RESPOSTAS = {
-  titulo: p("What a recruiter would ask me", "O que um recrutador me perguntaria"),
+  titulo: p("What I built, for whom, and what's live", "O que fiz, para quem e o que está no ar"),
   lista: [
-    { pergunta: p("Which part of the work was yours?", "Qual parte do trabalho foi sua?"), resposta: p("At INUGG I'm the main developer: interface, business rules, database and server. At Mobyze I design, build and publish the clients' sites.", "No INUGG, sou o principal desenvolvedor: telas, regras, banco de dados e servidor. Na Mobyze, desenho, programo e publico os sites dos clientes.") },
-    { pergunta: p("Have you worked face to face with clients?", "Você já trabalhou dentro do cliente?"), resposta: p("Yes. I visited large industrial sites, rolled out systems, trained the teams and gave sales presentations.", "Sim. Fiz visitas técnicas em grandes indústrias, implantei sistemas, treinei as equipes e fiz apresentações comerciais.") },
-    { pergunta: p("What is in use, and what is still a test?", "O que está em uso e o que ainda é teste?"), resposta: p("The finance automation is in use and the seven client sites are live. FUN! is still in testing, with simulated payments.", "A automação do financeiro está em uso e os sete sites de clientes estão no ar. A FUN! ainda está em teste, com pagamento simulado.") },
-    { pergunta: p("What have you done with AI?", "O que você já fez com IA?"), resposta: p("Eleven skills for AI agents, open on GitHub, with 16 test cases. The quoting one stops when the price is missing instead of making one up.", "Onze skills para agentes de IA, abertas no GitHub, com 16 casos de teste. A de orçamento para quando falta o preço, em vez de inventar um.") },
-    { pergunta: p("How long have you been doing this?", "Há quanto tempo você trabalha com isso?"), resposta: p("At Inumerável Soluções since March 2025. I joined as an intern and today I'm the main developer of the company's system. I finish my Computer Science degree in 2029.", "Na Inumerável Soluções, desde março de 2025. Entrei como estagiário e hoje sou o principal desenvolvedor do sistema da empresa. Termino Ciência da Computação em 2029.") },
-    { pergunta: p("Where can you work, and in which language?", "Onde você pode trabalhar e em que idioma?"), resposta: p("In Rio de Janeiro or remotely, on UTC-3. I speak fluent English.", "No Rio de Janeiro ou remoto, no fuso UTC-3. Falo inglês fluente.") },
+    { pergunta: p("Which parts of the work were yours?", "Que partes do trabalho foram suas?"), resposta: p("I'm the main developer of INUGG: I work on its screens, rules, database, and server. At Mobyze, I design, build, and publish the clients' sites.", "Sou o principal desenvolvedor do INUGG: faço as telas, as regras e o banco de dados, e cuido do servidor. Na Mobyze, desenho, programo e publico os sites dos clientes.") },
+    { pergunta: p("Have you worked directly with clients?", "Você já trabalhou direto com clientes?"), resposta: p("Yes. I've visited large industrial sites, rolled out systems, trained teams, and given sales presentations.", "Sim. Fiz visitas técnicas a grandes indústrias, implantei sistemas, treinei equipes e fiz apresentações comerciais.") },
+    { pergunta: p("What is live, and what is still in testing?", "O que está no ar e o que ainda está em teste?"), resposta: p("The finance automation is in use, and the seven client sites are live. FUN! is in testing, with simulated payments.", "A automação do financeiro está em uso e os sete sites de clientes estão no ar. A FUN! está em teste, com pagamento simulado.") },
+    { pergunta: p("How do you use AI when you code?", "Como você usa IA para programar?"), resposta: p("I write code with Claude Code and Codex, and I decide what stays: I rejected three versions of this site before this one. My public ESTOQUE and MOBYZE projects run automated tests on every push.", "Programo com Claude Code e Codex, e decido o que fica: recusei três versões deste site antes desta. Meus projetos públicos ESTOQUE e MOBYZE rodam testes automáticos a cada envio.") },
+    { pergunta: p("What have you built with AI?", "O que você criou com IA?"), resposta: p("Eleven skills for AI agents, public on GitHub. The quoting one stops and asks when the price is missing, instead of making one up. Others cover contracts, carousels, narration, and video.", "Onze skills para agentes de IA, abertas no GitHub. A de orçamento para e pergunta quando falta o preço, em vez de inventar um. Há também de contrato, carrossel, narração e vídeo.") },
+    { pergunta: p("How long have you worked in software?", "Há quanto tempo você trabalha com software?"), resposta: p("At Inumerável Soluções since March 2025. I started as an intern and am now the main developer of the company's system. I'm also studying Computer Science, to finish in 2029.", "Na Inumerável Soluções, desde março de 2025. Entrei como estagiário e hoje sou o principal desenvolvedor do sistema da empresa. Também curso Ciência da Computação, com previsão de concluir em 2029.") },
+    { pergunta: p("Where can you work, and what role are you seeking?", "Onde você pode trabalhar e qual vaga procura?"), resposta: p("In Rio de Janeiro or remotely, on UTC-3, in fluent English or native Portuguese. I'm looking for Forward Deployed Engineer, implementation, or full stack roles.", "No Rio de Janeiro ou remoto, no fuso UTC-3, em inglês fluente ou português nativo. Procuro vagas de Forward Deployed Engineer, implantação ou full stack.") },
   ] as { pergunta: Par; resposta: Par }[],
 };
 
 export const SKILLS_NA_CAPA = {
   titulo: p("I made AI ask before it makes things up", "Fiz a IA perguntar antes de inventar"),
   texto: p("A bakery wants an Instagram carousel. An AI agent makes it once by itself and once with a skill I wrote. Switch between them.", "Uma padaria quer um carrossel para o Instagram. Um agente de IA faz uma vez sozinho e outra com uma skill que escrevi. Troque para comparar."),
-  depois: p("I wrote eleven of these skills. They make an agent ask for what is missing before it creates a post, a quote or a contract. Each one has a story:", "Escrevi onze dessas skills. Elas fazem o agente perguntar o que falta antes de criar um post, um orçamento ou um contrato. Cada uma tem uma história:"),
-  todas: p("Read the eleven stories", "Ler as onze histórias"),
+  depois: p("I wrote eleven of these skills. They make an agent ask for what is missing before it creates a post, a quote, or a contract. Each one has a story:", "Escrevi onze dessas skills. Elas fazem o agente perguntar o que falta antes de criar um post, um orçamento ou um contrato. Cada uma tem uma história:"),
+  todas: p("Read all 11 stories", "Leia as 11 histórias"),
   destaque: ["criar-orcamento", "criar-narracao", "gravar-site"],
 } as const;
 
 export const CAMPO = {
-  titulo: p("Doors, gates and cameras I left working", "Portas, cancelas e câmeras que deixei funcionando"),
-  texto: p("I have rolled out systems, trained teams and visited large industrial sites. I also led CCTV, access control and vehicle barrier installations, and tested each point.", "Já implantei sistemas, treinei equipes e visitei grandes indústrias. Também liderei instalações de câmeras, controle de acesso e cancelas, e testei cada ponto."),
+  titulo: p("Doors, gates, and cameras I left working", "Portas, cancelas e câmeras que deixei funcionando"),
+  texto: p("I have rolled out systems, trained teams, and visited large industrial sites. I also led CCTV, access control, and vehicle barrier installations, and tested each point.", "Já implantei sistemas, treinei equipes e visitei grandes indústrias. Também liderei instalações de câmeras, controle de acesso e cancelas, e testei cada ponto."),
   anterior: p("Previous photo", "Foto anterior"),
   proxima: p("Next photo", "Próxima foto"),
   fotos: [
@@ -142,8 +143,8 @@ export const CAMPO = {
 };
 
 export const FIM = {
-  titulo: p("Got a problem like these?", "Tem um problema parecido?"),
-  texto: p("I'm looking for work close to the client: understanding the problem, building the system and staying until it runs.", "Procuro trabalho perto do cliente: entender o problema, fazer o sistema e ficar até ele funcionar."),
+  titulo: p("Looking for Forward Deployed Engineer roles", "Busco vagas de Forward Deployed Engineer"),
+  texto: p("Also implementation and full stack work close to the client: understanding the problem, building the system, and staying until it runs. Rio de Janeiro (UTC-3) or remote, in fluent English.", "Também implantação e full stack perto do cliente: entender o problema, fazer o sistema e ficar até ele funcionar. Rio de Janeiro (UTC-3) ou remoto, com inglês fluente."),
   copiar: p("Copy e-mail", "Copiar e-mail"),
   copiado: p("E-mail copied", "E-mail copiado"),
 } as const;
