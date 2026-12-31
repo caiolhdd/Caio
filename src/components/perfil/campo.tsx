@@ -9,7 +9,7 @@ const SETA = "static size-12 translate-none border-tinta";
 export function Campo() {
   const l = useLingua();
   return (
-    <section id="campo" className="secao-viva faixa secao overflow-x-clip border-t border-border">
+    <section id="campo" className="secao-viva faixa secao overflow-x-clip">
       <Carousel opts={{ align: "start", dragFree: true }} aria-label={l(CAMPO.titulo)}>
         <div className="flex flex-wrap items-end justify-between gap-6">
           <div>
@@ -25,7 +25,7 @@ export function Campo() {
           {CAMPO.fotos.map((f, i) => (
             <CarouselItem key={f.src} className="basis-[78%] pl-5 sm:basis-[44%] lg:basis-[29%]">
               <figure className="foto-viva" style={vars({ "--lado": `${40 + i * 70}px`, "--baixo": "0px" })}>
-                <div className="overflow-clip rounded-3xl">
+                <div className="duotom relative isolate overflow-clip rounded-3xl">
                   <img src={f.src} alt={l(f.alt)} loading="lazy" className="aspect-[3/4] w-full object-cover" />
                 </div>
                 <figcaption className="mt-4 leading-snug text-pretty">
