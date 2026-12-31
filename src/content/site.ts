@@ -241,8 +241,8 @@ export const EXPERIENCIAS = [
     cargo: "Assistente de Manutenção, Inumerável Soluções",
     periodo: "mar. de 2026 até hoje",
     itens: [
-      "Desenvolvo e evoluo o INUGG, do banco de dados à tela",
-      "Liderei a instalação de CFTV e cancelas",
+      "Desenvolvo e mantenho o INUGG, do banco de dados às telas",
+      "Liderei a instalação de câmeras de segurança e cancelas",
       "Coordenei a área técnica, com equipe própria e terceirizados",
       "Estruturei o controle de estoque, com rastreabilidade de peças e materiais",
     ],
@@ -252,7 +252,7 @@ export const EXPERIENCIAS = [
     cargo: "Auxiliar Técnico, Inumerável Soluções",
     periodo: "ago. de 2025 a fev. de 2026",
     itens: [
-      "Fui o principal responsável pela área de software e desenvolvimento",
+      "Fui o principal responsável pelo desenvolvimento de software",
       "Atendi grandes indústrias, com visitas técnicas e manutenções",
       "Conduzi implantações de sistemas, treinamentos e apresentações comerciais",
       "Treinei estagiários",
@@ -263,10 +263,10 @@ export const EXPERIENCIAS = [
     cargo: "Estagiário de TI, Inumerável Soluções",
     periodo: "mar. a jul. de 2025",
     itens: [
-      "Desenvolvi com HTML, CSS, JavaScript e Vue.js no front-end e PHP no back-end",
-      "Fiz o fechamento da folha de ponto de clientes",
-      "Dei suporte técnico remoto",
-      "Usei inteligência artificial para automatizar tarefas",
+      "Desenvolvi telas e funcionalidades de sistemas web com HTML, CSS, JavaScript, Vue.js e PHP",
+      "Realizei o fechamento mensal da folha de ponto de clientes",
+      "Prestei suporte técnico remoto",
+      "Utilizei inteligência artificial para automatizar tarefas",
     ],
   },
   {
@@ -274,8 +274,8 @@ export const EXPERIENCIAS = [
     cargo: "Estágio na ETESC / FAETEC",
     periodo: "abr. a out. de 2024",
     itens: [
-      "Criei uma página com servidor web para facilitar o acesso aos diários escolares digitalizados",
-      "Fiz manutenção de computadores e formatação de sistemas",
+      "Desenvolvi uma página que facilitou o acesso aos diários escolares digitalizados",
+      "Realizei manutenção de computadores e formatação de sistemas",
       "Produzi vídeos institucionais e apresentações",
       "Atualizei o inventário de equipamentos",
     ],
