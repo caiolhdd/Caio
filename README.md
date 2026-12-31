@@ -11,6 +11,10 @@ My portfolio, in English and Portuguese, live at [caio.app.br](https://www.caio.
 - **The whole page moves with the scroll, forwards and backwards.** On the profile pages it is plain CSS (`animation-timeline: view()`), one movement per section, and the text stays still in the middle of the screen. Browsers without support and visitors who ask for reduced motion get the finished page.
 - **The client gallery works from the keyboard.** The sites slide sideways as you scroll; pressing Tab takes the page to the site in focus.
 
+## How AI was used
+
+I wrote this site with Claude Code and Codex, and I decided what stayed. I rejected three versions before this one: a green one, one made of colored blocks, and one that opened with a stock test instead of a result.
+
 ## Run
 
 ```sh
