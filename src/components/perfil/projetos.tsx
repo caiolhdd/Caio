@@ -1,83 +1,86 @@
-import { Bloco, Tecnologias, Tela, Titulo } from "@/components/perfil/bloco";
-import { ARMAZEM, FINANCEIRO, FUN, INUGG, SITES, SKILLS_IA } from "@/content/perfil";
+import { ArrowRight } from "lucide-react";
+import { use } from "react";
+import { Bloco, Codigo, Tecnologias, Tela, Texto, Titulo } from "@/components/perfil/bloco";
+import { CODIGO_ARMAZEM, Idioma } from "@/content/perfil";
 
 export function Projetos() {
+  const t = use(Idioma);
+  const { fun, skillsIa, inugg, financeiro, sites, armazem } = t;
   return (
     <section id="projetos" aria-labelledby="t-projetos" className="grid scroll-mt-5 gap-4 lg:gap-5 xl:grid-cols-2">
       <h2 id="t-projetos" className="sr-only">
-        Projetos
+        {t.secoes.projetos}
       </h2>
 
       <Bloco largo className="bg-[#ffd9c7]">
-        <Titulo {...FUN} />
+        <Titulo nome={fun.nome} tipo={fun.tipo} href={fun.href} />
         <div className="relative mt-6 pb-8 sm:pr-[9%]">
-          <img src="/img/telas/fun.webp" alt="Página inicial do FUN! no computador, com a frase Viva o Brasil com quem mora lá" width={1440} height={900} fetchPriority="high" className="h-auto w-full rounded-xl" />
-          <img src="/img/telas/fun-m.webp" alt="A mesma página no celular, com a busca de passeios" width={390} height={844} className="absolute right-0 bottom-0 h-auto w-[23%] rounded-[clamp(0.6rem,1.6vw,1.4rem)] border-[clamp(3px,0.5vw,7px)] border-tinta" />
+          <img src="/img/telas/fun.webp" alt={fun.altComputador} width={1440} height={900} fetchPriority="high" className="h-auto w-full rounded-xl" />
+          <img src="/img/telas/fun-m.webp" alt={fun.altCelular} width={390} height={844} className="absolute right-0 bottom-0 h-auto w-[23%] rounded-[clamp(0.6rem,1.6vw,1.4rem)] border-[clamp(3px,0.5vw,7px)] border-tinta" />
         </div>
         <dl className="mt-6 grid gap-x-10 gap-y-4 leading-snug sm:grid-cols-2">
-          {FUN.textos.map(([titulo, texto]) => (
-            <div key={titulo}>
-              <dt className="font-semibold">{titulo}</dt>
-              <dd className="mt-1 text-pretty">{texto}</dd>
+          {fun.textos.map((x) => (
+            <div key={x.titulo}>
+              <dt className="font-semibold">{x.titulo}</dt>
+              <dd className="mt-1 text-pretty">{x.texto}</dd>
             </div>
           ))}
         </dl>
-        <Tecnologias>{FUN.tecnologias}</Tecnologias>
+        <Tecnologias>{fun.tecnologias}</Tecnologias>
       </Bloco>
 
       <Bloco largo className="bg-[#ffb8d2]">
         <div className="grid items-center gap-x-10 gap-y-6 md:grid-cols-[1fr_1.25fr]">
           <div>
-            <Titulo {...SKILLS_IA} />
-            {SKILLS_IA.textos.map((t) => (
-              <p key={t} className="mt-4 leading-snug text-pretty">
-                {t}
-              </p>
+            <Titulo nome={skillsIa.nome} tipo={skillsIa.tipo} />
+            {skillsIa.textos.map((x) => (
+              <Texto key={x}>{x}</Texto>
             ))}
-            <Tecnologias>{SKILLS_IA.tecnologias}</Tecnologias>
+            <Tecnologias>{skillsIa.tecnologias}</Tecnologias>
+            <a href={t.skills} className="mt-5 inline-flex min-h-12 items-center gap-2 rounded-xl bg-tinta px-5 py-2 text-base leading-tight font-semibold text-white transition-colors hover:bg-[#3a3049]">
+              {skillsIa.ver} <ArrowRight className="size-5 shrink-0" aria-hidden="true" />
+            </a>
           </div>
           <figure>
-            <img src="/img/telas/skills.webp" alt="Dois carrosséis de uma padaria: o de cima feito sem a skill, o de baixo com ela" width={1320} height={648} loading="lazy" className="h-auto w-full rounded-xl bg-white p-2.5" />
-            <figcaption className="mt-2 text-base leading-snug">O mesmo pedido, sem a skill (em cima) e com ela (embaixo). A padaria é fictícia.</figcaption>
+            <img src="/img/telas/skills.webp" alt={skillsIa.alt} width={1320} height={648} loading="lazy" className="h-auto w-full rounded-xl bg-white p-2.5" />
+            <figcaption className="mt-2 text-base leading-snug">{skillsIa.legenda}</figcaption>
           </figure>
         </div>
       </Bloco>
 
       <Bloco className="bg-[#bcd4ff]">
-        <Titulo {...INUGG} />
-        <Tela src="/img/telas/inugg.webp" alt="Página inicial do INUGG" className="mt-6" />
-        <p className="mt-6 leading-snug text-pretty">{INUGG.texto}</p>
-        <Tecnologias>{INUGG.tecnologias}</Tecnologias>
+        <Titulo nome={inugg.nome} tipo={inugg.tipo} href={inugg.href} />
+        <Tela src="/img/telas/inugg.webp" alt={inugg.alt} className="mt-6" />
+        <p className="mt-6 leading-snug text-pretty">{inugg.texto}</p>
+        <Tecnologias>{inugg.tecnologias}</Tecnologias>
       </Bloco>
 
       <Bloco className="bg-[#ffe07a]">
-        <Titulo {...FINANCEIRO} />
+        <Titulo nome={financeiro.nome} tipo={financeiro.tipo} />
         <p className="my-auto py-10 font-[700] tracking-[-0.05em]">
-          <span className="block text-[clamp(1.6rem,2.6vw,2.2rem)] leading-tight tracking-[-0.03em]">De 3 a 4 dias para cerca de</span>
-          <span className="block text-[clamp(4.4rem,7.6vw,8rem)] leading-[0.9] whitespace-nowrap">3 horas</span>
+          <span className="block text-[clamp(1.6rem,2.6vw,2.2rem)] leading-tight tracking-[-0.03em]">{financeiro.antes}</span>
+          <span className="block text-[clamp(4.2rem,7.2vw,7.6rem)] leading-[0.95] whitespace-nowrap">{financeiro.depois}</span>
         </p>
-        <p className="leading-snug text-pretty">{FINANCEIRO.texto}</p>
-        <Tecnologias>{FINANCEIRO.tecnologias}</Tecnologias>
+        <p className="leading-snug text-pretty">{financeiro.texto}</p>
+        <Tecnologias>{financeiro.tecnologias}</Tecnologias>
       </Bloco>
 
-      {SITES.map((s) => (
+      {sites.map((s) => (
         <Bloco key={s.nome} className={s.cor}>
-          <Titulo {...s} />
-          <Tela src={s.imagem} alt={`Página inicial do site ${s.nome}`} className="mt-6" />
+          <Titulo nome={s.nome} tipo={s.tipo} href={s.href} />
+          <Tela src={s.imagem} alt={s.alt} className="mt-6" />
           <Tecnologias>{s.tecnologias}</Tecnologias>
         </Bloco>
       ))}
 
       <Bloco largo className="bg-[#d9ccff]">
         <div className="grid items-center gap-x-10 gap-y-6 md:grid-cols-2">
-          <div>
-            <Titulo {...ARMAZEM} />
-            <p className="mt-4 leading-snug text-pretty">{ARMAZEM.texto}</p>
-            <Tecnologias>{ARMAZEM.tecnologias}</Tecnologias>
+          <div className="min-w-0">
+            <Titulo nome={armazem.nome} tipo={armazem.tipo} href={armazem.href} />
+            <Texto>{armazem.texto}</Texto>
+            <Tecnologias>{armazem.tecnologias}</Tecnologias>
           </div>
-          <pre tabIndex={0} aria-label="Trecho do teste de saídas simultâneas" className="overflow-x-auto rounded-xl bg-tinta p-5 font-mono text-[0.95rem] leading-relaxed text-white sm:p-7">
-            <code>{ARMAZEM.codigo}</code>
-          </pre>
+          <Codigo rotulo={armazem.rotulo}>{CODIGO_ARMAZEM}</Codigo>
         </div>
       </Bloco>
     </section>
