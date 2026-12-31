@@ -1,88 +1,100 @@
-import { ArrowRight } from "lucide-react";
-import { use } from "react";
-import { Bloco, Codigo, Tecnologias, Tela, Texto, Titulo } from "@/components/perfil/bloco";
-import { CODIGO_ARMAZEM, Idioma } from "@/content/perfil";
+import { ArrowUpRight } from "lucide-react";
+import { useEffect, useState } from "react";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { PROJETOS, type Projeto } from "@/content/historias";
+import { useLingua } from "@/content/idioma";
 
+/** Um problema por aba: o que havia, o que o Caio fez e como ficou. */
 export function Projetos() {
-  const t = use(Idioma);
-  const { fun, skillsIa, inugg, financeiro, sites, armazem } = t;
+  const l = useLingua();
+  const [aberto, setAberto] = useState<string>(PROJETOS.lista[0].id);
+
+  // A busca e links antigos abrem um projeto pelo endereço (#inugg)
+  useEffect(() => {
+    const pelaUrl = () => {
+      const id = location.hash.slice(1);
+      if (!PROJETOS.lista.some((x) => x.id === id)) return;
+      setAberto(id);
+      document.getElementById("projetos")?.scrollIntoView();
+    };
+    pelaUrl();
+    addEventListener("hashchange", pelaUrl);
+    return () => removeEventListener("hashchange", pelaUrl);
+  }, []);
+
   return (
-    <section id="projetos" aria-labelledby="t-projetos" className="grid scroll-mt-5 gap-4 lg:gap-5 xl:grid-cols-2">
-      <h2 id="t-projetos" className="sr-only">
-        {t.secoes.projetos}
-      </h2>
-
-      <Bloco largo className="bg-[#ffd9c7]">
-        <Titulo nome={fun.nome} tipo={fun.tipo} href={fun.href} />
-        <div className="relative mt-6 pb-8 sm:pr-[9%]">
-          <img src="/img/telas/fun.webp" alt={fun.altComputador} width={1440} height={900} fetchPriority="high" className="h-auto w-full rounded-xl" />
-          <img src="/img/telas/fun-m.webp" alt={fun.altCelular} width={390} height={844} className="absolute right-0 bottom-0 h-auto w-[23%] rounded-[clamp(0.6rem,1.6vw,1.4rem)] border-[clamp(3px,0.5vw,7px)] border-tinta" />
-        </div>
-        <dl className="mt-6 grid gap-x-10 gap-y-4 leading-snug sm:grid-cols-2">
-          {fun.textos.map((x) => (
-            <div key={x.titulo}>
-              <dt className="font-semibold">{x.titulo}</dt>
-              <dd className="mt-1 text-pretty">{x.texto}</dd>
-            </div>
+    <section id="projetos" className="faixa secao">
+      <h2 className="manchete">{l(PROJETOS.titulo)}</h2>
+      <Tabs value={aberto} onValueChange={setAberto} className="mt-10 grid grid-cols-[minmax(0,1fr)] gap-6">
+        <TabsList className="-mx-5 flex h-auto! w-[calc(100%+2.5rem)] justify-start gap-2 overflow-x-auto rounded-none bg-transparent p-0 px-5 [scrollbar-width:none] sm:mx-0 sm:w-full sm:px-0">
+          {PROJETOS.lista.map((x) => (
+            <TabsTrigger
+              key={x.id}
+              value={x.id}
+              className="h-12 flex-none rounded-full border-border px-5 text-base font-semibold text-tinta hover:bg-neblina data-[state=active]:border-tinta data-[state=active]:bg-tinta data-[state=active]:text-white"
+            >
+              {l(x.nome)}
+            </TabsTrigger>
           ))}
-        </dl>
-        <Tecnologias>{fun.tecnologias}</Tecnologias>
-      </Bloco>
-
-      <Bloco largo className="bg-[#ffb8d2]">
-        <div className="grid items-center gap-x-10 gap-y-6 md:grid-cols-[1fr_1.25fr]">
-          <div>
-            <Titulo nome={skillsIa.nome} tipo={skillsIa.tipo} />
-            {skillsIa.textos.map((x) => (
-              <Texto key={x}>{x}</Texto>
-            ))}
-            <Tecnologias>{skillsIa.tecnologias}</Tecnologias>
-            <a href={t.skills} className="mt-5 inline-flex min-h-12 items-center gap-2 rounded-xl bg-tinta px-5 py-2 text-base leading-tight font-semibold text-white transition-colors hover:bg-[#3a3049]">
-              {skillsIa.ver} <ArrowRight className="size-5 shrink-0" aria-hidden="true" />
-            </a>
-          </div>
-          <figure>
-            <img src="/img/telas/skills.webp" alt={skillsIa.alt} width={1320} height={648} loading="lazy" className="h-auto w-full rounded-xl bg-white p-2.5" />
-            <figcaption className="mt-2 text-base leading-snug">{skillsIa.legenda}</figcaption>
-          </figure>
-        </div>
-      </Bloco>
-
-      <Bloco className="bg-[#bcd4ff]">
-        <Titulo nome={inugg.nome} tipo={inugg.tipo} href={inugg.href} />
-        <Tela src="/img/telas/inugg.webp" alt={inugg.alt} className="mt-6" />
-        <p className="mt-6 leading-snug text-pretty">{inugg.texto}</p>
-        <Tecnologias>{inugg.tecnologias}</Tecnologias>
-      </Bloco>
-
-      <Bloco className="bg-[#ffe07a]">
-        <Titulo nome={financeiro.nome} tipo={financeiro.tipo} />
-        <p className="my-auto py-10 font-[700] tracking-[-0.05em]">
-          <span className="block text-[clamp(1.6rem,2.6vw,2.2rem)] leading-tight tracking-[-0.03em]">{financeiro.antes}</span>
-          <span className="block text-[clamp(4.2rem,7.2vw,7.6rem)] leading-[0.95] whitespace-nowrap">{financeiro.depois}</span>
-        </p>
-        <p className="leading-snug text-pretty">{financeiro.texto}</p>
-        <Tecnologias>{financeiro.tecnologias}</Tecnologias>
-      </Bloco>
-
-      {sites.map((s) => (
-        <Bloco key={s.nome} className={s.cor}>
-          <Titulo nome={s.nome} tipo={s.tipo} href={s.href} />
-          <Tela src={s.imagem} alt={s.alt} className="mt-6" />
-          <Tecnologias>{s.tecnologias}</Tecnologias>
-        </Bloco>
-      ))}
-
-      <Bloco largo className="bg-[#d9ccff]">
-        <div className="grid items-center gap-x-10 gap-y-6 md:grid-cols-2">
-          <div className="min-w-0">
-            <Titulo nome={armazem.nome} tipo={armazem.tipo} href={armazem.href} />
-            <Texto>{armazem.texto}</Texto>
-            <Tecnologias>{armazem.tecnologias}</Tecnologias>
-          </div>
-          <Codigo rotulo={armazem.rotulo}>{CODIGO_ARMAZEM}</Codigo>
-        </div>
-      </Bloco>
+        </TabsList>
+        {PROJETOS.lista.map((x) => (
+          <TabsContent key={x.id} value={x.id} forceMount className="data-[state=active]:animate-in data-[state=active]:fade-in data-[state=active]:slide-in-from-bottom-3 data-[state=active]:duration-500 data-[state=inactive]:hidden motion-reduce:animate-none!">
+            <Painel projeto={x} />
+          </TabsContent>
+        ))}
+      </Tabs>
     </section>
+  );
+}
+
+function Painel({ projeto: x }: { projeto: Projeto }) {
+  const l = useLingua();
+  return (
+    <article className="grid overflow-hidden rounded-[2rem]" style={{ background: x.cor }}>
+      <div className="grid gap-x-16 gap-y-8 p-6 sm:p-10 lg:grid-cols-[1.1fr_1fr] lg:p-14">
+        <h3 className="text-[clamp(1.8rem,3.2vw,2.9rem)] leading-[1.08] font-[620] tracking-[-0.03em] text-balance">{l(x.problema)}</h3>
+        <div className="grid content-start gap-4 text-pretty">
+          <p>{l(x.fiz)}</p>
+          <p className="font-semibold">{l(x.resultado)}</p>
+          <ul className="mt-1 flex flex-wrap gap-2">
+            {x.tecnologias.map((n) => (
+              <li key={n}>
+                <Badge className="bg-white/65 px-3 py-1 text-base font-medium text-tinta">{n}</Badge>
+              </li>
+            ))}
+          </ul>
+          <div className="mt-1 flex flex-wrap items-center gap-x-5 gap-y-2">
+            {x.href && (
+              <Button asChild className="h-11 rounded-full px-5!">
+                <a href={x.href} target="_blank" rel="noopener">
+                  {l(PROJETOS.abrir)} <ArrowUpRight aria-hidden="true" />
+                </a>
+              </Button>
+            )}
+            <p className="basis-60 grow text-base leading-snug">{l(x.tipo)}</p>
+          </div>
+        </div>
+      </div>
+      <Midia midia={x.midia} />
+    </article>
+  );
+}
+
+function Midia({ midia: m }: { midia: Projeto["midia"] }) {
+  const l = useLingua();
+  if (m.tipo === "tempo")
+    return (
+      <div className="px-6 pb-8 sm:px-10 lg:px-14 lg:pb-14">
+        <p className="text-[clamp(2.4rem,8vw,7.5rem)] leading-none font-[660] tracking-[-0.05em] text-tinta/45 line-through decoration-[0.05em]">{l(m.antes)}</p>
+        <p className="mt-3 text-[clamp(4rem,15vw,14rem)] leading-[0.9] font-[700] tracking-[-0.06em]">{l(m.depois)}</p>
+      </div>
+    );
+  const quadro = "mx-6 block h-auto w-[calc(100%-3rem)] rounded-t-2xl shadow-[0_-10px_60px_#1c162626] sm:mx-10 sm:w-[calc(100%-5rem)] lg:mx-14 lg:w-[calc(100%-7rem)]";
+  return m.tipo === "video" ? (
+    <video src={m.src} poster={m.capa} controls muted playsInline preload="none" aria-label={l(m.alt)} width={1280} height={800} className={quadro} />
+  ) : (
+    <img src={m.src} alt={l(m.alt)} width={1200} height={750} loading="lazy" className={quadro} />
   );
 }

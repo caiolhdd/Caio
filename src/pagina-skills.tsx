@@ -1,125 +1,149 @@
-import { ArrowUpRight } from "lucide-react";
-import { StrictMode } from "react";
-import { Bloco, Codigo, SUBTITULO, TITULO, Texto, Titulo } from "@/components/perfil/bloco";
-import { Contato } from "@/components/perfil/trajetoria";
-import { EN, Idioma, type Perfil, PT } from "@/content/perfil";
-import { INSTALAR, REPO_SKILLS, type TextosSkills } from "@/content/skills";
+import { cn } from "cn";
+import { ArrowUpRight, Copy } from "lucide-react";
+import { use, useState } from "react";
+import { toast } from "sonner";
+import { Moldura } from "@/components/perfil/moldura";
+import { Conversa } from "@/components/skills/conversa";
+import { Button } from "@/components/ui/button";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
+import { useLingua } from "@/content/idioma";
+import { Idioma, type Perfil } from "@/content/perfil";
+import { GRUPOS, INSTALAR, PAGINA as P, REPO_SKILLS, type Skill, SKILLS } from "@/content/skills";
 
-const ELO = "flex min-h-11 items-center rounded-lg px-2.5 text-base font-semibold hover:bg-neblina";
-const FORA = { target: "_blank", rel: "noopener" };
-const NOTA = "mt-2 text-base leading-snug text-pretty";
-
-export function PaginaSkills({ textos: t, skills: s }: { textos: Perfil; skills: TextosSkills }) {
+export function PaginaSkills({ textos }: { textos: Perfil }) {
   return (
-    <StrictMode>
-      <Idioma value={t}>
-        <div className="min-h-svh bg-neblina text-tinta">
-          <div className="mx-auto grid max-w-[1320px] grid-cols-[minmax(0,1fr)] gap-4 p-3 sm:p-5 lg:gap-5">
-            <header className="flex flex-wrap items-center justify-between gap-x-4 rounded-[1.6rem] bg-white px-3 py-2 sm:px-6">
-              <a href={t.inicio} className="flex min-h-11 items-center px-2 text-xl font-bold tracking-[-0.03em] sm:-ml-2">
-                Caio Gomes
+    <Moldura textos={textos} outro={textos.outro.lang === "en" ? "/skills" : "/pt/skills"}>
+      <Abertura />
+      <Catalogo />
+      <Metodo />
+    </Moldura>
+  );
+}
+
+function Abertura() {
+  const l = useLingua();
+  return (
+    <section className="bg-rosa">
+      <div className="faixa grid gap-x-16 gap-y-10 pt-28 pb-16 lg:grid-cols-[1fr_minmax(0,560px)] lg:pt-36 lg:pb-24">
+        <div className="lg:sticky lg:top-36 lg:self-start">
+          <h1 className="text-[clamp(2.7rem,5.8vw,5.4rem)] leading-[0.96] font-[660] tracking-[-0.05em] text-balance">{l(P.titulo)}</h1>
+          <p className="mt-6 max-w-[34ch] text-[clamp(1.3rem,1.8vw,1.6rem)] leading-snug font-medium text-pretty">{l(P.resumo)}</p>
+          <p className="mt-5 max-w-[48ch] text-pretty">{l(P.oQueE)}</p>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <Button asChild className="h-12 rounded-full px-6!">
+              <a href="#historias">{l(P.ver)}</a>
+            </Button>
+            <Button asChild variant="outline" className="h-12 rounded-full border-tinta bg-transparent px-6! hover:bg-white/50">
+              <a href={REPO_SKILLS} target="_blank" rel="noopener">
+                {l(P.codigo)} <ArrowUpRight aria-hidden="true" />
               </a>
-              <nav aria-label={t.cartao.menu} className="flex flex-wrap">
-                <a href={`${t.inicio}#projetos`} className={ELO}>{t.secoes.projetos}</a>
-                <a href="#contato" className={ELO}>{t.secoes.contato}</a>
-                <a href={t.outro.href === "/" ? EN.skills : PT.skills} lang={t.outro.lang} hrefLang={t.outro.lang} className={ELO}>{t.outro.nome}</a>
-              </nav>
-            </header>
-
-            <main className="grid min-w-0 gap-4 lg:gap-5">
-              <section className="grid items-end gap-x-12 gap-y-6 rounded-[1.6rem] bg-[#ffb8d2] p-5 sm:p-8 lg:grid-cols-[1.25fr_1fr] lg:py-14">
-                <h1 className="text-[clamp(2.5rem,6vw,5rem)] leading-[0.98] font-[700] tracking-[-0.05em] text-balance">{s.titulo}</h1>
-                <div>
-                  <p className="text-xl leading-snug font-semibold text-pretty">{s.resumo}</p>
-                  <Texto>{s.oQueE}</Texto>
-                  <a href={REPO_SKILLS} {...FORA} className="mt-6 inline-flex min-h-12 items-center gap-2 rounded-xl bg-tinta px-5 text-base font-semibold text-white transition-colors hover:bg-[#3a3049]">
-                    {s.codigo} <ArrowUpRight className="size-5" aria-label={t.abreEmOutraAba} />
-                  </a>
-                </div>
-              </section>
-
-              <section aria-labelledby="t-casos" className="grid gap-4 lg:gap-5">
-                <h2 id="t-casos" className={`${TITULO} px-2 pt-8 pb-2`}>{s.casos}</h2>
-                <Bloco className="bg-[#ffd9c7]">
-                  <div className="grid items-center gap-x-10 gap-y-6 lg:grid-cols-[1fr_1.5fr]">
-                    <div>
-                      <Titulo nome={s.tour.nome} />
-                      {s.tour.textos.map((x) => <Texto key={x}>{x}</Texto>)}
-                      <a href={`${REPO_SKILLS}/blob/main/gravar-site/exemplo/roteiro-fun.json`} {...FORA} className="elo mt-2 inline-flex min-h-11 items-center">{s.tour.roteiro}</a>
-                    </div>
-                    <figure className="min-w-0">
-                      <video controls muted playsInline preload="none" poster="/video/tour-fun.jpg" width={1080} height={674} aria-label={s.tour.video} className="h-auto w-full rounded-xl bg-tinta">
-                        <source src="/video/tour-fun.mp4" type="video/mp4" />
-                      </video>
-                      <figcaption className={NOTA}>{s.tour.legenda}</figcaption>
-                    </figure>
-                  </div>
-                </Bloco>
-                <Bloco className="bg-[#bcd4ff]">
-                  <div className="grid items-center gap-x-10 gap-y-6 lg:grid-cols-[1fr_1.2fr]">
-                    <figure className="min-w-0 max-lg:order-last">
-                      <img src="/img/telas/orcamento.webp" alt={s.orcamento.alt} width={1148} height={1020} loading="lazy" className="h-auto w-full rounded-xl bg-white" />
-                      <figcaption className={NOTA}>{s.orcamento.legenda}</figcaption>
-                    </figure>
-                    <div>
-                      <Titulo nome={s.orcamento.nome} />
-                      {s.orcamento.textos.map((x) => <Texto key={x}>{x}</Texto>)}
-                    </div>
-                  </div>
-                </Bloco>
-              </section>
-
-              <div className="grid gap-4 pt-6 lg:grid-cols-2 lg:gap-5">
-                <Bloco className="bg-[#ffe07a]">
-                  <h2 className={SUBTITULO}>{s.comparacao.nome}</h2>
-                  <img src="/img/telas/skills.webp" alt={t.skillsIa.alt} width={1320} height={648} loading="lazy" className="mt-5 h-auto w-full rounded-xl bg-white p-2.5" />
-                  <Texto>{s.comparacao.texto}</Texto>
-                  <a href={`${REPO_SKILLS}/tree/main/criar-carrossel#o-mesmo-pedido-sem-e-com-a-skill`} {...FORA} className="elo mt-2 inline-flex min-h-11 items-center self-start">{s.comparacao.ver}</a>
-                </Bloco>
-                <Bloco className="bg-[#d9ccff]">
-                  <h2 className={SUBTITULO}>{s.provas.nome}</h2>
-                  {s.provas.textos.map((x) => <Texto key={x}>{x}</Texto>)}
-                  <dl className="mt-5 grid gap-4 rounded-xl bg-tinta p-5 leading-snug text-white sm:p-6">
-                    {s.provas.exemplo.map((x) => (
-                      <div key={x.nome}>
-                        <dt className="text-base font-semibold text-[#d9ccff]">{x.nome}</dt>
-                        <dd className="mt-0.5 text-pretty">{x.texto}</dd>
-                      </div>
-                    ))}
-                  </dl>
-                  <a href={`${REPO_SKILLS}/tree/main/evals`} {...FORA} className="elo mt-2 inline-flex min-h-11 items-center self-start">{s.provas.ver}</a>
-                </Bloco>
-              </div>
-
-              <Bloco className="bg-white">
-                <h2 className={TITULO}>{s.todas}</h2>
-                <p className="mt-2 leading-snug text-pretty">{s.idioma}</p>
-                {s.grupos.map((g) => (
-                  <section key={g.nome} className="mt-8 border-t border-tinta/15 pt-6">
-                    <h3 className={SUBTITULO}>{g.nome}</h3>
-                    <ul className="mt-4 grid gap-x-12 gap-y-6 leading-snug md:grid-cols-2">
-                      {g.itens.map((i) => (
-                        <li key={i.pasta}>
-                          <a href={`${REPO_SKILLS}/tree/main/${i.pasta}`} {...FORA} className="elo inline-flex min-h-8 items-center">{i.nome}</a>
-                          <p className="text-pretty">{i.uso}</p>
-                          <p className="mt-1 text-pretty text-tinta/75">{i.cuidado}</p>
-                        </li>
-                      ))}
-                    </ul>
-                  </section>
-                ))}
-              </Bloco>
-
-              <Bloco className="bg-[#d3e4db]">
-                <h2 className={TITULO}>{s.instalar}</h2>
-                <div className="mt-5 grid"><Codigo rotulo={s.instalar}>{INSTALAR}</Codigo></div>
-                <Texto>{s.outros}</Texto>
-              </Bloco>
-            </main>
-            <Contato />
+            </Button>
           </div>
         </div>
-      </Idioma>
-    </StrictMode>
+        <Conversa />
+      </div>
+    </section>
+  );
+}
+
+/** Cada skill entra pelo pedido que abre a história dela. */
+function Catalogo() {
+  const t = use(Idioma);
+  const l = useLingua();
+  const [grupo, setGrupo] = useState("todas");
+  return (
+    <section id="historias" className="faixa secao">
+      <h2 className="manchete">{l(P.catalogo)}</h2>
+      <p className="mt-5 max-w-[56ch] text-xl leading-relaxed text-pretty">{l(P.catalogoTexto)}</p>
+      <ToggleGroup type="single" value={grupo} onValueChange={(g) => setGrupo(g || "todas")} spacing={2} className="mt-8 flex-wrap">
+        {[{ id: "todas", nome: P.todas }, ...GRUPOS].map((g) => (
+          <ToggleGroupItem key={g.id} value={g.id} className="h-11 rounded-full border border-border px-5 text-base font-semibold data-[state=on]:border-tinta data-[state=on]:bg-tinta data-[state=on]:text-white">
+            {l(g.nome)}
+          </ToggleGroupItem>
+        ))}
+      </ToggleGroup>
+      <ul className="mt-6 grid gap-5 md:grid-cols-2">
+        {SKILLS.filter((s) => grupo === "todas" || s.grupo === grupo).map((s) => (
+          <li key={s.pasta} className="md:last:odd:col-span-2">
+            <a href={`${t.skills}/${s.pasta}`} className="group flex h-full flex-col rounded-[2rem] bg-neblina p-6 transition-colors hover:bg-rosa sm:p-8">
+              <Capa skill={s} />
+              <span className="relative self-start rounded-2xl rounded-bl-sm bg-tinta px-4 py-3 leading-snug text-white ring-6 ring-neblina transition-shadow group-hover:ring-rosa text-pretty">{l(s.pedido)}</span>
+              <h3 className="mt-6 text-[clamp(1.6rem,2.4vw,2.1rem)] leading-[1.1] font-[620] tracking-[-0.03em] text-balance">{l(s.promessa)}</h3>
+              <p className="mt-3 mb-6 text-pretty">{l(s.resumo)}</p>
+              <span className="elo mt-auto group-hover:decoration-2">
+                {l(P.ler)}: {l(s.nome)}
+              </span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
+/** Um pedaço do que a skill produziu. O pedido entra por cima da borda, como numa conversa. */
+function Capa({ skill: s }: { skill: Skill }) {
+  const m = s.midia;
+  const src = m.tipo === "video" ? `/video/skills/${s.pasta}.jpg` : m.tipo === "imagem" ? m.src : m.tipo === "comparacao" ? "/img/skills/carrossel-com.webp" : undefined;
+  if (!src) return null;
+  return <img src={src} alt="" loading="lazy" className={cn("-mb-5 aspect-[16/9] w-full rounded-2xl bg-white object-cover", m.tipo === "video" && !m.alto ? "object-center" : m.tipo === "comparacao" ? "object-left" : "object-top")} />;
+}
+
+function Metodo() {
+  const l = useLingua();
+  return (
+    <section className="bg-tinta text-white">
+      <div className="faixa secao">
+        <h2 className="manchete">{l(P.metodo)}</h2>
+        <ul className="mt-10 grid gap-x-12 gap-y-9 sm:grid-cols-2 lg:grid-cols-3">
+          {P.regras.map((r) => (
+            <li key={r.nome[0]}>
+              <h3 className="subtitulo text-rosa">{l(r.nome)}</h3>
+              <p className="mt-2 text-white/85 text-pretty">{l(r.texto)}</p>
+            </li>
+          ))}
+        </ul>
+        <div className="mt-20 grid grid-cols-[minmax(0,1fr)] gap-14 lg:grid-cols-2 lg:gap-20">
+          <div>
+            <h2 className="manchete">{l(P.provas)}</h2>
+            <p className="mt-5 text-xl leading-relaxed text-white/85 text-pretty">{l(P.provasTexto)}</p>
+          </div>
+          <Instalar />
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Instalar() {
+  const l = useLingua();
+  return (
+    <div>
+      <h2 className="manchete">{l(P.instalar)}</h2>
+      <Tabs defaultValue="0" className="mt-6 gap-4">
+        <TabsList className="h-auto! flex-wrap justify-start gap-1 bg-white/10">
+          {INSTALAR.map((i, n) => (
+            <TabsTrigger key={i.codigo} value={String(n)} className="h-11 flex-none rounded-xl px-4 text-base text-white/85 hover:text-white data-[state=active]:bg-white data-[state=active]:text-tinta">
+              {l(i.nome)}
+            </TabsTrigger>
+          ))}
+        </TabsList>
+        {INSTALAR.map((i, n) => (
+          <TabsContent key={i.codigo} value={String(n)}>
+            <div className="flex items-start gap-3 rounded-2xl bg-white/10 p-4">
+              <pre className="min-w-0 flex-1 overflow-x-auto py-2 font-mono text-base leading-relaxed" tabIndex={0}>
+                <code>{i.codigo}</code>
+              </pre>
+              <Button variant="ghost" className="size-11 shrink-0 rounded-full hover:bg-white/15 hover:text-white" aria-label={l(P.copiar)} onClick={() => navigator.clipboard.writeText(i.codigo).then(() => toast.success(l(P.copiado)))}>
+                <Copy className="size-5" />
+              </Button>
+            </div>
+            <p className="mt-3 text-white/85 text-pretty">{l(i.texto)}</p>
+          </TabsContent>
+        ))}
+      </Tabs>
+      <p className="mt-3 text-white/85 text-pretty">{l(P.idioma)}</p>
+    </div>
   );
 }

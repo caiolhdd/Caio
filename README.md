@@ -6,7 +6,9 @@ My portfolio, in English and Portuguese, live at [caio.app.br](https://www.caio.
 
 - **Readable without JavaScript.** The build writes every page into its HTML, so search engines and slow connections get the content right away.
 - **One page component per route, two languages.** The text of each language has the same TypeScript type: a missing translation fails the build.
-- **Scroll-driven scenes on a canvas** on the services page. Visitors who ask for reduced motion get the page without the automatic animations.
+- **One set of 5,019 dots tells the opening story.** The dots of my portrait rearrange on a canvas to show a real concurrency bug, step by step. Nothing is drawn while nothing moves.
+- **shadcn/ui components, adapted.** Search (Ctrl+K), tabs, accordions, a carousel and a sample conversation with an AI agent.
+- **Scroll-driven scenes** on the services page. Visitors who ask for reduced motion get the page without the automatic animations.
 
 ## Run
 
@@ -21,19 +23,22 @@ npm run build   # checks types and writes dist/
 | Address | What it is | Language |
 | --- | --- | --- |
 | `/` and `/pt` | Projects, experience and contact, for recruiters | English and Portuguese |
-| `/skills` and `/pt/skills` | [My AI skills](https://github.com/caiolhdd/skills): what they do and where I used them | English and Portuguese |
+| `/skills` and `/pt/skills` | [My AI skills](https://github.com/caiolhdd/skills): a sample conversation, how I test them and how to install | English and Portuguese |
+| `/skills/<name>` and `/pt/skills/<name>` | The story of each of the eleven skills: scene, clue, test and answer | English and Portuguese |
 | `/servicos` | Services for companies in Brazil | Portuguese |
 
 ## Structure
 
 The code and its comments are in Portuguese.
 
-- `src/content/`: all the text. `perfil.ts` and `skills.ts` hold both languages; `site.ts` and `servicos.ts` belong to the services page
-- `src/components/perfil/`: the home page sections
+- `src/content/`: all the text. `perfil.ts`, `historias.ts` and `skills.ts` hold both languages; `site.ts` and `servicos.ts` belong to the services page
+- `src/components/perfil/`: the home page sections; `pontos.tsx` draws the dots and `moldura.tsx` holds what every page shares
+- `src/components/skills/`: the conversation, the comparison and each skill's sample
+- `skill.html` and `pt/skill.html`: the template of the skill stories
 - `src/components/`: the services page, one section per file
 - `src/portaria/`: plays the scene frames on a canvas as you scroll
 - `src/entradas/`: the script each HTML page loads
-- `scripts/pre-renderizar.mjs`: writes the pages into the build's HTML
+- `scripts/pre-renderizar.mjs`: writes the pages, the skill stories and the sitemap into the build
 - `cenas/`: how the scene frames are made
 - `public/curriculo/`: the CV offered for download
 
