@@ -1,6 +1,7 @@
 import { ArrowLeft, ArrowRight, ArrowUpRight, Check, Hand, X } from "lucide-react";
 import { type ReactNode, use } from "react";
 import { Moldura } from "@/components/perfil/moldura";
+import { Titulo } from "@/components/perfil/movimento";
 import { Midia } from "@/components/skills/midia";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Bubble, BubbleContent } from "@/components/ui/bubble";
@@ -68,7 +69,7 @@ function Enredo({ skill: s }: { skill: Skill }) {
           <p className="mt-3 text-base text-muted-foreground">{l(s.origem)}</p>
           <div className="mt-14 grid gap-14">
             {partes.map((x) => (
-              <div key={x.nome[0]}>
+              <div key={x.nome[0]} className="chegar [--baixo:60px]">
                 <h2 className="text-lg font-semibold text-[#a8174f]">{l(x.nome)}</h2>
                 <p className="mt-2 text-[clamp(1.35rem,2vw,1.75rem)] leading-[1.38] font-[450] tracking-[-0.012em] text-pretty">{l(x.texto)}</p>
               </div>
@@ -92,7 +93,7 @@ function Oficio({ skill: s }: { skill: Skill }) {
       <div className="faixa secao grid gap-20">
         <div className="grid gap-x-20 gap-y-14 lg:grid-cols-2">
           <div>
-            <h2 className="manchete">{l(H.pergunta)}</h2>
+            <Titulo>{l(H.pergunta)}</Titulo>
             <ul className="mt-8">
               {s.pergunta.map((q) => (
                 <li key={q[0]} className="border-t border-tinta/20 py-4 text-xl leading-snug text-pretty">
@@ -102,7 +103,7 @@ function Oficio({ skill: s }: { skill: Skill }) {
             </ul>
           </div>
           <div>
-            <h2 className="manchete">{l(H.passos)}</h2>
+            <Titulo>{l(H.passos)}</Titulo>
             <ol className="mt-8 grid">
               {s.passos.map((x, i) => (
                 <li key={x.nome[0]} className="relative grid grid-cols-[2.75rem_1fr] gap-x-4 pb-8 last:pb-0">
@@ -123,10 +124,10 @@ function Oficio({ skill: s }: { skill: Skill }) {
           </div>
         </div>
         <div>
-          <h2 className="manchete">{l(H.regras)}</h2>
+          <Titulo>{l(H.regras)}</Titulo>
           <ul className="mt-8 grid gap-5 md:grid-cols-3">
             {s.regras.map((r) => (
-              <li key={r.regra[0]} className="rounded-[1.75rem] bg-white p-7">
+              <li key={r.regra[0]} className="chegar rounded-[1.75rem] bg-white p-7">
                 <h3 className="subtitulo">{l(r.regra)}</h3>
                 <p className="mt-3 text-pretty">{l(r.porque)}</p>
               </li>
@@ -151,7 +152,7 @@ function Provas({ skill: s }: { skill: Skill }) {
     <section className="faixa secao grid gap-x-20 gap-y-14 lg:grid-cols-[1.4fr_1fr]">
       {s.casos.length > 0 && (
         <div>
-          <h2 className="manchete">{l(H.casos)}</h2>
+          <Titulo>{l(H.casos)}</Titulo>
           <Accordion type="single" collapsible defaultValue="0" className="mt-6">
             {s.casos.map((c, i) => (
               <AccordionItem key={c.pasta} value={String(i)}>

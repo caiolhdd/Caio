@@ -1,30 +1,20 @@
 import { cn } from "cn";
 import { ArrowDown, Download } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { ABERTURA, type Cena, FINANCEIRO as F } from "@/content/historias";
 import { useLingua } from "@/content/idioma";
 import { CURRICULO } from "@/content/perfil";
 import { Pontos } from "./pontos";
 
-const PASSO = "flex min-h-[74svh] flex-col justify-center py-14 lg:min-h-svh lg:py-24";
+const PASSO = "flex min-h-[72svh] flex-col justify-center py-12 lg:min-h-[92svh] lg:py-20";
+const CENAS: Cena[] = ["retrato", ...F.cenas.map((c) => c.cena)];
 
 /** Quem é o Caio e, ao rolar, a primeira história. O desenho fica parado; os pontos dele mudam a cada cena. */
 export function Abertura() {
   const l = useLingua();
   const passos = useRef<HTMLDivElement>(null);
   const [cena, setCena] = useState<Cena>("retrato");
-
-  useEffect(() => {
-    const ver = new IntersectionObserver(
-      (vistos) => {
-        for (const v of vistos) if (v.isIntersecting) setCena((v.target as HTMLElement).dataset.cena as Cena);
-      },
-      { rootMargin: "-55% 0px -44% 0px" },
-    );
-    for (const passo of passos.current!.children) ver.observe(passo);
-    return () => ver.disconnect();
-  }, []);
 
   const escuro = cena !== "retrato";
   return (
@@ -34,7 +24,7 @@ export function Abertura() {
     >
       <div className="faixa lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,0.95fr)] lg:gap-16">
         <div className={cn("sticky top-0 z-10 -mx-5 h-[46svh] px-5 pt-20 pb-3 after:absolute after:inset-x-0 after:top-full after:h-8 after:bg-gradient-to-b after:from-[var(--fundo)] after:to-transparent lg:after:hidden transition-colors duration-700 lg:order-2 lg:mx-0 lg:h-svh lg:px-0 lg:pt-24 lg:pb-10", escuro ? "bg-tinta" : "bg-rosa", !escuro && "lg:pb-0")}>
-          <Pontos forma={cena} nomes={{ dias: l(F.nomes.dias).split("|"), ligacao: l(F.nomes.ligacao).split("|") }} rotulo={l(ABERTURA.pontos)} className="size-full" />
+          <Pontos cenas={CENAS} passos={passos} aoMudar={setCena} nomes={{ dias: l(F.nomes.dias).split("|"), ligacao: l(F.nomes.ligacao).split("|") }} rotulo={l(ABERTURA.pontos)} className="size-full" />
         </div>
         <div ref={passos}>
           <div data-cena="retrato" className="flex min-h-[54svh] flex-col justify-center py-8 lg:min-h-svh lg:pt-28">
@@ -58,9 +48,11 @@ export function Abertura() {
           </div>
           {F.cenas.map((passo, i) => (
             <div key={passo.cena} data-cena={passo.cena} id={i === 0 ? F.id : undefined} className={PASSO}>
-              <h2 className="manchete max-w-[17ch]">{l(passo.titulo)}</h2>
-              <p className="mt-6 max-w-[44ch] text-xl leading-relaxed text-white/85 text-pretty">{l(passo.texto)}</p>
-              {passo.cena === "horas" && <p className="mt-6 text-white/75">{F.tecnologias}</p>}
+              <div className="cena-texto">
+                <h2 className="manchete max-w-[17ch]">{l(passo.titulo)}</h2>
+                <p className="mt-6 max-w-[44ch] text-xl leading-relaxed text-white/85 text-pretty">{l(passo.texto)}</p>
+                {passo.cena === "horas" && <p className="mt-6 text-white/75">{F.tecnologias}</p>}
+              </div>
             </div>
           ))}
         </div>

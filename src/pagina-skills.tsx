@@ -3,6 +3,7 @@ import { ArrowUpRight, Copy } from "lucide-react";
 import { use, useState } from "react";
 import { toast } from "sonner";
 import { Moldura } from "@/components/perfil/moldura";
+import { Titulo } from "@/components/perfil/movimento";
 import { Conversa } from "@/components/skills/conversa";
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
@@ -54,7 +55,7 @@ function Catalogo() {
   const [grupo, setGrupo] = useState("todas");
   return (
     <section id="historias" className="faixa secao">
-      <h2 className="manchete">{l(P.catalogo)}</h2>
+      <Titulo>{l(P.catalogo)}</Titulo>
       <p className="mt-5 max-w-[56ch] text-xl leading-relaxed text-pretty">{l(P.catalogoTexto)}</p>
       <ToggleGroup type="single" value={grupo} onValueChange={(g) => setGrupo(g || "todas")} spacing={2} className="mt-8 flex-wrap">
         {[{ id: "todas", nome: P.todas }, ...GRUPOS].map((g) => (
@@ -65,7 +66,7 @@ function Catalogo() {
       </ToggleGroup>
       <ul className="mt-6 grid gap-5 md:grid-cols-2">
         {SKILLS.filter((s) => grupo === "todas" || s.grupo === grupo).map((s) => (
-          <li key={s.pasta} className="md:last:odd:col-span-2">
+          <li key={s.pasta} className="chegar md:last:odd:col-span-2 md:even:[--baixo:170px]">
             <a href={`${t.skills}/${s.pasta}`} className="group flex h-full flex-col rounded-[2rem] bg-neblina p-6 transition-colors hover:bg-rosa sm:p-8">
               <Capa skill={s} />
               <span className="relative self-start rounded-2xl rounded-bl-sm bg-tinta px-4 py-3 leading-snug text-white ring-6 ring-neblina transition-shadow group-hover:ring-rosa text-pretty">{l(s.pedido)}</span>
@@ -95,10 +96,10 @@ function Metodo() {
   return (
     <section className="bg-tinta text-white">
       <div className="faixa secao">
-        <h2 className="manchete">{l(P.metodo)}</h2>
+        <Titulo>{l(P.metodo)}</Titulo>
         <ul className="mt-10 grid gap-x-12 gap-y-9 sm:grid-cols-2 lg:grid-cols-3">
           {P.regras.map((r) => (
-            <li key={r.nome[0]}>
+            <li key={r.nome[0]} className="chegar">
               <h3 className="subtitulo text-rosa">{l(r.nome)}</h3>
               <p className="mt-2 text-white/85 text-pretty">{l(r.texto)}</p>
             </li>
@@ -106,7 +107,7 @@ function Metodo() {
         </ul>
         <div className="mt-20 grid grid-cols-[minmax(0,1fr)] gap-14 lg:grid-cols-2 lg:gap-20">
           <div>
-            <h2 className="manchete">{l(P.provas)}</h2>
+            <Titulo>{l(P.provas)}</Titulo>
             <p className="mt-5 text-xl leading-relaxed text-white/85 text-pretty">{l(P.provasTexto)}</p>
           </div>
           <Instalar />
@@ -120,7 +121,7 @@ function Instalar() {
   const l = useLingua();
   return (
     <div>
-      <h2 className="manchete">{l(P.instalar)}</h2>
+      <Titulo>{l(P.instalar)}</Titulo>
       <Tabs defaultValue="0" className="mt-6 gap-4">
         <TabsList className="h-auto! flex-wrap justify-start gap-1 bg-white/10">
           {INSTALAR.map((i, n) => (

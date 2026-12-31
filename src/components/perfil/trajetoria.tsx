@@ -2,6 +2,7 @@ import { use } from "react";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Badge } from "@/components/ui/badge";
 import { Idioma } from "@/content/perfil";
+import { Titulo, vars } from "./movimento";
 
 const TITULO = "text-[1.35rem] leading-tight font-[620] tracking-[-0.02em]";
 
@@ -9,10 +10,11 @@ export function Trajetoria() {
   const t = use(Idioma);
   return (
     <section id="experiencia" className="faixa secao border-t border-border">
-      <h2 className="manchete">{t.secoes.experiencia}</h2>
+      <Titulo>{t.secoes.experiencia}</Titulo>
       <Accordion type="multiple" defaultValue={["0"]} className="mt-8">
         {t.experiencias.map((e, i) => (
-          <AccordionItem key={e.periodo} value={String(i)}>
+          <AccordionItem key={e.periodo} value={String(i)} className="relative border-b-0">
+            <span className="linha-viva absolute inset-x-0 top-0 h-0.5 bg-tinta" aria-hidden="true" />
             <AccordionTrigger className="items-center py-6 hover:no-underline [&>svg]:size-6">
               <span className="grid flex-1 gap-x-10 gap-y-1 md:grid-cols-[1.2fr_1fr_auto] md:items-baseline">
                 <span className="text-[clamp(1.4rem,2.2vw,1.9rem)] leading-tight font-[620] tracking-[-0.025em]">{e.funcao}</span>
@@ -36,8 +38,8 @@ export function Trajetoria() {
         <div>
           <h3 className="subtitulo">{t.sobre.tecnologias}</h3>
           <dl className="mt-6 grid gap-6">
-            {t.tecnologias.map((g) => (
-              <div key={g.nome} className="grid gap-2 sm:grid-cols-[11rem_1fr] sm:gap-6">
+            {t.tecnologias.map((g, i) => (
+              <div key={g.nome} style={vars({ "--lado": i % 2 ? "min(90px, 6vw)" : "max(-90px, -6vw)", "--baixo": "0px" })} className="chegar grid gap-2 sm:grid-cols-[11rem_1fr] sm:gap-6">
                 <dt className="font-semibold sm:pt-1">{g.nome}</dt>
                 <dd className="flex flex-wrap gap-2">
                   {g.itens.split(", ").map((n) => (

@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { type RefObject, useEffect, useRef } from "react";
 import type { Cena } from "@/content/historias";
 import { COLUNAS, RETRATO } from "./retrato";
 
@@ -8,8 +8,8 @@ type Rotulo = { texto: string; x: number; y: number; lado: CanvasTextAlign };
 
 const TINTA = [28, 22, 38];
 const ROSA = [255, 184, 210];
-const DURACAO = 1000;
-const ATRASO = 420;
+/** Quanto os pontos se espalham no tempo: uns saem antes, outros depois. */
+const ATRASO = 0.45;
 const AUREO = Math.PI * (3 - Math.sqrt(5));
 
 /** O retrato: um ponto por dígito, do topo para a base. */
@@ -148,75 +148,110 @@ function alvos(forma: Cena, l: number, a: number): Alvo[] {
   }
 }
 
-/** Os mesmos pontos desenham o retrato e cada cena da história. Só gasta processamento enquanto algo se move. */
-export function Pontos({ forma, nomes, rotulo, className }: { forma: Cena; nomes: Nomes; rotulo: string; className?: string }) {
+const entre = (v: number) => Math.min(1, Math.max(0, v));
+
+/**
+ * Os mesmos pontos desenham o retrato e cada cena da história. Quem manda é a rolagem: eles param onde a
+ * pessoa para e voltam quando ela sobe. Só gasta processamento enquanto algo se move.
+ */
+export function Pontos({ cenas, passos, aoMudar, nomes, rotulo, className }: { cenas: Cena[]; passos: RefObject<HTMLElement | null>; aoMudar: (c: Cena) => void; nomes: Nomes; rotulo: string; className?: string }) {
   const tela = useRef<HTMLCanvasElement>(null);
-  const mudar = useRef<(f: Cena) => void>(undefined);
-  const escritos = useRef(nomes);
+  const props = useRef({ cenas, aoMudar, nomes });
 
   useEffect(() => {
+    const { cenas, aoMudar, nomes } = props.current;
     const el = tela.current!;
     const c = el.getContext("2d")!;
     const calmo = matchMedia("(prefers-reduced-motion: reduce)");
     const mouse = { x: -999, y: -999 };
     let l = 0;
     let a = 0;
-    let atual: Cena = "retrato";
-    let de: Alvo[] = [];
-    let para: Alvo[] = [];
-    let agora: Alvo[] = [];
-    let [corDe, corPara] = [0, 0];
-    let textosDe: Rotulo[] = [];
-    let textosPara: Rotulo[] = [];
-    let inicio = -1e9;
+    let formas: Alvo[][] = [];
+    let textos: Rotulo[][] = [];
+    let meta = 0; // onde a rolagem está: 0 é o retrato, 1 a primeira cena, 1.5 o meio do caminho para a segunda
+    let lugar = -1; // onde o desenho está, sempre alcançando a rolagem
+    let cor = 0;
+    let atual = 0;
     let quadro = 0;
+    let antes = 0;
 
-    const desenhar = (t: number) => {
+    const pedir = () => {
+      quadro ||= requestAnimationFrame(desenhar);
+    };
+
+    const desenhar = (agora: number) => {
       quadro = 0;
-      const passado = t - inicio;
-      const geral = Math.min(1, Math.max(0, passado / (DURACAO + ATRASO)));
-      const cor = corDe + (corPara - corDe) * geral;
-      const rgb = TINTA.map((v, i) => Math.round(v + (ROSA[i] - v) * cor)).join(" ");
+      const dt = Math.min(50, agora - antes || 16);
+      antes = agora;
+      const falta = meta - lugar;
+      lugar = Math.abs(falta) < 0.001 ? meta : lugar + falta * (1 - Math.exp(-dt / 110));
+      const alvoCor = atual > 0 ? 1 : 0;
+      cor = Math.abs(alvoCor - cor) < 0.01 ? alvoCor : cor + (alvoCor - cor) * (1 - Math.exp(-dt / 160));
+
       c.clearRect(0, 0, l, a);
-      c.fillStyle = `rgb(${rgb})`;
+      c.fillStyle = `rgb(${TINTA.map((v, i) => Math.round(v + (ROSA[i] - v) * cor)).join(" ")})`;
       c.font = '600 17px "Host Grotesk Variable", "Segoe UI", sans-serif';
       c.textBaseline = "middle";
-      for (const [textos, forca] of [[textosDe, 1 - geral * 3], [textosPara, geral * 3 - 2]] as const) {
-        if (forca <= 0) continue;
-        c.globalAlpha = forca;
-        for (const x of textos) {
+      textos.forEach((grupo, i) => {
+        c.globalAlpha = entre(1 - Math.abs(lugar - i) * 6);
+        if (!c.globalAlpha) return;
+        for (const x of grupo) {
           c.textAlign = x.lado;
           c.fillText(x.texto, x.x, x.y);
         }
-      }
+      });
       c.globalAlpha = 1;
+
+      const n = Math.min(formas.length - 2, Math.floor(lugar));
+      const [de, para] = [formas[n], formas[n + 1]];
+      const f = lugar - n;
       c.beginPath();
       for (let i = 0; i < TOTAL; i++) {
-        const k = Math.min(1, Math.max(0, (passado - ((i * 7919) % ATRASO)) / DURACAO));
-        const e = k < 0.5 ? 4 * k * k * k : 1 - (-2 * k + 2) ** 3 / 2;
-        const p = agora[i];
-        p.x = de[i].x + (para[i].x - de[i].x) * e;
-        p.y = de[i].y + (para[i].y - de[i].y) * e;
-        p.r = de[i].r + (para[i].r - de[i].r) * e;
-        let { x, y } = p;
+        const k = entre(f * (1 + ATRASO) - (((i * 7919) % 997) / 997) * ATRASO);
+        const e = k * k * (3 - 2 * k);
+        const raio = de[i].r + (para[i].r - de[i].r) * e;
+        if (raio < 0.15) continue;
+        // No meio do caminho os pontos fazem uma curva, em vez de cortar em linha reta
+        const curva = Math.sin(e * Math.PI) * 26 * ((i % 2) * 2 - 1);
+        let x = de[i].x + (para[i].x - de[i].x) * e + curva;
+        let y = de[i].y + (para[i].y - de[i].y) * e - Math.abs(curva) * 0.6;
         const dx = x - mouse.x;
         const dy = y - mouse.y;
         const d2 = dx * dx + dy * dy;
         if (d2 < 8100 && d2 > 0) {
           const d = Math.sqrt(d2);
-          const f = ((90 - d) / 90) ** 2 * 34;
-          x += (dx / d) * f;
-          y += (dy / d) * f;
+          const forca = ((90 - d) / 90) ** 2 * 34;
+          x += (dx / d) * forca;
+          y += (dy / d) * forca;
         }
-        if (p.r < 0.15) continue;
-        c.moveTo(x + p.r, y);
-        c.arc(x, y, p.r, 0, 7);
+        // Ponto miúdo vira quadradinho: ninguém nota, e custa bem menos para desenhar
+        if (raio < 1.25) c.rect(x - raio * 0.89, y - raio * 0.89, raio * 1.78, raio * 1.78);
+        else {
+          c.moveTo(x + raio, y);
+          c.arc(x, y, raio, 0, 7);
+        }
       }
       c.fill();
-      if (geral < 1) pedir();
+      if (lugar !== meta || cor !== alvoCor) pedir();
     };
-    const pedir = () => {
-      quadro ||= requestAnimationFrame(desenhar);
+
+    /** Em que ponto da história a tela está, pelos centros dos textos. Perto de cada texto o desenho espera. */
+    const ler = () => {
+      if (!l) return;
+      const linha = innerHeight * (innerWidth < 1024 ? 0.7 : 0.5);
+      const centros = [...passos.current!.children].map((p) => {
+        const b = p.getBoundingClientRect();
+        return b.top + b.height / 2 - linha;
+      });
+      let onde = centros[0] > 0 ? 0 : centros.length - 1;
+      for (let i = 0; i < centros.length - 1; i++) {
+        if (centros[i] <= 0 && centros[i + 1] > 0) onde = i + entre((-centros[i] / (centros[i + 1] - centros[i]) - 0.22) / 0.56);
+      }
+      meta = calmo.matches ? Math.round(onde) : onde;
+      if (lugar < 0 || calmo.matches) lugar = meta;
+      const cena = Math.round(onde);
+      if (cena !== atual) aoMudar(cenas[(atual = cena)]);
+      if (el.getBoundingClientRect().bottom > 0) pedir();
     };
 
     const medir = () => {
@@ -228,28 +263,9 @@ export function Pontos({ forma, nomes, rotulo, className }: { forma: Cena; nomes
       el.width = Math.round(l * dpr);
       el.height = Math.round(a * dpr);
       c.setTransform(dpr, 0, 0, dpr, 0, 0);
-      para = alvos(atual, l, a);
-      de = para;
-      textosDe = [];
-      textosPara = rotulos(atual, escritos.current, l, a);
-      agora = para.map((p) => ({ ...p }));
-      inicio = -1e9;
-      desenhar(performance.now());
-    };
-
-    mudar.current = (f) => {
-      if (f === atual || !l) return;
-      const t = performance.now();
-      const geral = Math.min(1, (t - inicio) / (DURACAO + ATRASO));
-      atual = f;
-      de = agora.map((p) => ({ ...p }));
-      para = alvos(f, l, a);
-      corDe += (corPara - corDe) * geral;
-      corPara = f === "retrato" ? 0 : 1;
-      textosDe = textosPara;
-      textosPara = rotulos(f, escritos.current, l, a);
-      inicio = calmo.matches ? -1e9 : t;
-      pedir();
+      formas = cenas.map((f) => alvos(f, l, a));
+      textos = cenas.map((f) => rotulos(f, nomes, l, a));
+      ler();
     };
 
     const mover = (e: PointerEvent) => {
@@ -265,17 +281,18 @@ export function Pontos({ forma, nomes, rotulo, className }: { forma: Cena; nomes
     };
     const observador = new ResizeObserver(medir);
     observador.observe(el);
+    document.fonts.ready.then(medir);
+    addEventListener("scroll", ler, { passive: true });
     el.addEventListener("pointermove", mover);
     el.addEventListener("pointerleave", sair);
     return () => {
       observador.disconnect();
       cancelAnimationFrame(quadro);
+      removeEventListener("scroll", ler);
       el.removeEventListener("pointermove", mover);
       el.removeEventListener("pointerleave", sair);
     };
-  }, []);
-
-  useEffect(() => mudar.current?.(forma), [forma]);
+  }, [passos]);
 
   return <canvas ref={tela} role="img" aria-label={rotulo} className={className} />;
 }
