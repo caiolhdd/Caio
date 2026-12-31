@@ -25,12 +25,12 @@ export const FINANCEIRO = {
     {
       cena: "ligacao",
       titulo: p("I connected the systems and automated the work between them.", "Liguei os sistemas e automatizei o trabalho entre eles."),
-      texto: p("Bling and GestãoClick now talk to the company database. Slips are issued, payments are recorded and collections go out without anyone doing them one by one.", "O Bling e o GestãoClick agora conversam com o banco de dados da empresa. O boleto sai, o pagamento é baixado e a cobrança é feita sem ninguém repetir um por um."),
+      texto: p("Bling and GestãoClick now talk to the company database. Issuing slips, recording payments and collecting are automated.", "O Bling e o GestãoClick agora conversam com o banco de dados da empresa. A emissão do boleto, a baixa e a cobrança são automáticas."),
     },
     {
       cena: "horas",
       titulo: p("Now it takes about 3 hours.", "Hoje leva cerca de 3 horas."),
-      texto: p("Same company, same month-end close. The days that went into it are free for other work.", "A mesma empresa, o mesmo fechamento. Os dias que ele tomava ficaram livres para outro trabalho."),
+      texto: p("The same month-end close, in less than half a working day.", "O mesmo fechamento, em menos de meio dia de trabalho."),
     },
   ] as { cena: Cena; titulo: Par; texto: Par }[],
   /** O que vai escrito no desenho. */
