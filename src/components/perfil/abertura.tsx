@@ -75,7 +75,7 @@ export function Abertura() {
               )}
               {passo.cena === "zero" && (
                 <p className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2">
-                  <a href="https://github.com/caiolhdd/ESTOQUE" target="_blank" rel="noopener" className="elo inline-flex min-h-11 items-center gap-1.5 text-rosa">
+                  <a href={TRAVA.teste} target="_blank" rel="noopener" className="elo inline-flex min-h-11 items-center gap-1.5 text-rosa">
                     {l(TRAVA.codigo)} <ArrowUpRight className="size-5" aria-hidden="true" />
                   </a>
                   <span className="text-white/75">{TRAVA.tecnologias}</span>

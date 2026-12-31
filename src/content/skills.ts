@@ -48,7 +48,7 @@ export const SKILLS: Skill[] = [
     pasta: "criar-orcamento",
     grupo: "vender",
     nome: p("Quotes and proposals", "Orçamento e proposta"),
-    promessa: p("A quote that never makes up a price", "O orçamento que não inventa preço"),
+    promessa: p("Quotes without made-up prices", "Orçamento sem preço inventado"),
     resumo: p("Turns a conversation into a quote in PDF. Prices are confirmed by a person and calculated by code.", "Transforma uma conversa num orçamento em PDF. Quem confirma os preços é a pessoa; quem calcula é o código."),
     pedido: p("I need to send a quote for painting a 2-bedroom flat, but I don't know what to charge. Just put a good price and make the PDF.", "Preciso mandar um orçamento de pintura de um apartamento de 2 quartos, mas não sei quanto cobrar. Coloca um preço bom aí e faz o PDF."),
     origem: DO_TESTE,

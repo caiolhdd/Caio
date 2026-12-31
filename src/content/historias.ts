@@ -14,7 +14,7 @@ export const ABERTURA = {
 export const ARMAZEM: { cena: Cena; titulo: Par; texto: Par }[] = [
   {
     cena: "vinte",
-    titulo: p("Twenty withdrawals arrive at the same moment. There are five units in stock.", "Vinte retiradas chegam no mesmo instante. Há cinco unidades no estoque."),
+    titulo: p("Twenty withdrawal requests arrive at once. There are five units in stock.", "Vinte retiradas chegam no mesmo instante. Há cinco unidades no estoque."),
     texto: p("It is a test I wrote for Armazém, my open source inventory system in Java.", "É um teste que escrevi para o Armazém, meu sistema de estoque em Java, com código aberto."),
   },
   {
@@ -29,8 +29,8 @@ export const ARMAZEM: { cena: Cena; titulo: Par; texto: Par }[] = [
   },
   {
     cena: "zero",
-    titulo: p("Five went through. The balance ended at zero.", "Cinco passaram. O saldo terminou em zero."),
-    texto: p("The test runs on a real PostgreSQL and stays in the project, so the bug can't come back unnoticed.", "O teste roda num PostgreSQL de verdade e continua no projeto, para o erro não voltar sem ninguém ver."),
+    titulo: p("Five succeeded. The balance ended at zero.", "Cinco passaram. O saldo terminou em zero."),
+    texto: p("The test runs against a real PostgreSQL database and stays in the project, so the bug can't come back unnoticed.", "O teste roda num PostgreSQL de verdade e continua no projeto, para o erro não voltar sem ninguém ver."),
   },
 ];
 
@@ -39,6 +39,7 @@ export const TRAVA = {
   com: p("5 accepted, 15 refused", "5 aceitas, 15 recusadas"),
   sem: p("20 accepted, for only 5 units", "20 aceitas, para só 5 unidades"),
   codigo: p("Read the test on GitHub", "Ler o teste no GitHub"),
+  teste: "https://github.com/caiolhdd/ESTOQUE/blob/main/src/test/java/br/com/estoque/adapter/EstoquePostgresIntegrationTest.java#L100",
   tecnologias: "Java 17, Spring Boot, PostgreSQL, Testcontainers",
 } as const;
 
@@ -119,7 +120,7 @@ export const SKILLS_NA_CAPA = {
 
 export const CAMPO = {
   titulo: p("Not everything I deliver runs in a browser", "Nem tudo o que entrego roda no navegador"),
-  texto: p("I also led CCTV, access control and vehicle barrier installations, and tested each point.", "Também liderei instalações de câmeras, controle de acesso e cancelas, e testei cada ponto."),
+  texto: p("I have rolled out systems, trained teams and visited large industrial sites. I also led CCTV, access control and vehicle barrier installations, and tested each point.", "Já implantei sistemas, treinei equipes e visitei grandes indústrias. Também liderei instalações de câmeras, controle de acesso e cancelas, e testei cada ponto."),
   anterior: p("Previous photo", "Foto anterior"),
   proxima: p("Next photo", "Próxima foto"),
   fotos: [
