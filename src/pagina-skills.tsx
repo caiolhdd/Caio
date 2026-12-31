@@ -1,4 +1,3 @@
-import { cn } from "cn";
 import { ArrowUpRight, Copy } from "lucide-react";
 import { use, useState } from "react";
 import { toast } from "sonner";
@@ -83,12 +82,17 @@ function Catalogo() {
   );
 }
 
-/** Um pedaço do que a skill produziu. O pedido entra por cima da borda, como numa conversa. */
+/** O que a skill produziu, sempre inteiro: o que não tem a forma do quadro flutua sobre a própria imagem desfocada. */
 function Capa({ skill: s }: { skill: Skill }) {
   const m = s.midia;
-  const src = m.tipo === "video" ? `/video/skills/${s.pasta}.jpg` : m.tipo === "imagem" ? m.src : m.tipo === "comparacao" ? "/img/skills/carrossel-com.webp" : undefined;
+  const src = m.tipo === "video" ? `/video/skills/${s.pasta}.jpg` : m.tipo === "imagem" ? m.src : m.tipo === "comparacao" ? "/img/skills/carrossel-capa.webp" : undefined;
   if (!src) return null;
-  return <img src={src} alt="" loading="lazy" className={cn("-mb-5 aspect-[16/9] w-full rounded-2xl bg-white object-cover", m.tipo === "video" && !m.alto ? "object-center" : m.tipo === "comparacao" ? "object-left" : "object-top")} />;
+  return (
+    <span className="relative isolate mb-5 block aspect-[16/9] w-full overflow-clip rounded-2xl bg-white">
+      {m.tipo === "video" && <img src={src} alt="" loading="lazy" className="absolute inset-0 -z-10 size-full scale-125 object-cover opacity-60 blur-2xl" />}
+      <img src={src} alt="" loading="lazy" className="absolute inset-0 m-auto max-h-[calc(100%-1.75rem)] max-w-[calc(100%-1.75rem)] rounded-lg shadow-[0_6px_24px_#1c162633]" />
+    </span>
+  );
 }
 
 function Metodo() {
