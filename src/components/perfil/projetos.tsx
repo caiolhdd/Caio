@@ -1,3 +1,4 @@
+import { cn } from "cn";
 import { ArrowUpRight } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Badge } from "@/components/ui/badge";
@@ -86,9 +87,10 @@ function Midia({ midia: m }: { midia: Projeto["midia"] }) {
   const l = useLingua();
   if (m.tipo === "tempo")
     return (
-      <div className="px-6 pb-8 sm:px-10 lg:px-14 lg:pb-14">
-        <p className="text-[clamp(2.4rem,8vw,7.5rem)] leading-none font-[660] tracking-[-0.05em] text-tinta/45 line-through decoration-[0.05em]">{l(m.antes)}</p>
-        <p className="mt-3 text-[clamp(4rem,15vw,14rem)] leading-[0.9] font-[700] tracking-[-0.06em]">{l(m.depois)}</p>
+      <div className="grid gap-x-16 gap-y-10 px-6 pb-8 sm:px-10 lg:grid-cols-[1.1fr_1fr] lg:px-14 lg:pb-14">
+        <Horas titulo={l(m.antes)} total={32} certas={24} />
+        <Horas titulo={l(m.depois)} total={3} certas={3} />
+        <p className="text-base lg:col-span-2">{l(m.nota)}</p>
       </div>
     );
   const quadro = "mx-6 block h-auto w-[calc(100%-3rem)] rounded-t-2xl shadow-[0_-10px_60px_#1c162626] sm:mx-10 sm:w-[calc(100%-5rem)] lg:mx-14 lg:w-[calc(100%-7rem)]";
@@ -96,5 +98,19 @@ function Midia({ midia: m }: { midia: Projeto["midia"] }) {
     <video src={m.src} poster={m.capa} controls muted playsInline preload="none" aria-label={l(m.alt)} width={1280} height={800} className={quadro} />
   ) : (
     <img src={m.src} alt={l(m.alt)} width={1200} height={750} loading="lazy" className={quadro} />
+  );
+}
+
+/** Um ponto por hora de trabalho, oito por linha: um dia em cada linha. */
+function Horas({ titulo, total, certas }: { titulo: string; total: number; certas: number }) {
+  return (
+    <div>
+      <p className="text-[clamp(1.8rem,3.2vw,2.9rem)] leading-tight font-[660] tracking-[-0.03em]">{titulo}</p>
+      <div className="mt-5 grid max-w-[34rem] grid-cols-8 gap-2 sm:gap-3" aria-hidden="true">
+        {Array.from({ length: total }, (_, i) => (
+          <span key={i} className={cn("aspect-square rounded-full bg-tinta", i >= certas && "opacity-30")} />
+        ))}
+      </div>
+    </div>
   );
 }

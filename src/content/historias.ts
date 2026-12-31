@@ -53,13 +53,29 @@ export type Projeto = {
   tecnologias: string[];
   href?: string;
   cor: string;
-  midia: { tipo: "video"; src: string; capa: string; alt: Par } | { tipo: "imagem"; src: string; alt: Par } | { tipo: "tempo"; antes: Par; depois: Par };
+  midia: { tipo: "video"; src: string; capa: string; alt: Par } | { tipo: "imagem"; src: string; alt: Par } | { tipo: "tempo"; antes: Par; depois: Par; nota: Par };
 };
 
 export const PROJETOS = {
   titulo: p("Four problems I took on", "Quatro problemas que assumi"),
   abrir: p("Open the site", "Abrir o site"),
   lista: [
+    {
+      id: "financeiro",
+      nome: p("Finance automation", "Automação do financeiro"),
+      tipo: p("Inumerável Soluções, the company I work for", "Inumerável Soluções, a empresa em que trabalho"),
+      problema: p("Every month, closing the books took 3 to 4 days.", "Todo mês, fechar o financeiro levava de 3 a 4 dias."),
+      fiz: p("Issuing payment slips, recording what was paid and collecting what wasn't: all by hand, across two ERPs, Bling and GestãoClick. I connected both to the company database and automated the three steps.", "Emitir boleto, dar baixa no que foi pago e cobrar o que não foi: tudo à mão, em dois ERPs, o Bling e o GestãoClick. Liguei os dois ao banco de dados da empresa e automatizei as três etapas."),
+      resultado: p("The company now closes the same month in about 3 hours.", "Hoje a empresa fecha o mesmo mês em cerca de 3 horas."),
+      tecnologias: ["PHP", "TypeScript", "React", "PostgreSQL"],
+      cor: "#cdebd8",
+      midia: {
+        tipo: "tempo",
+        antes: p("Before: 3 to 4 days", "Antes: de 3 a 4 dias"),
+        depois: p("Now: 3 hours", "Agora: 3 horas"),
+        nota: p("Each dot is one hour of work, counting 8 hours a day. The lighter dots are the fourth day.", "Cada ponto é uma hora de trabalho, contando 8 horas por dia. Os mais claros são o quarto dia."),
+      },
+    },
     {
       id: "fun",
       nome: "FUN! Turismo",
@@ -83,17 +99,6 @@ export const PROJETOS = {
       href: "https://inugg.com.br",
       cor: "#d5dcff",
       midia: { tipo: "imagem", src: "/img/telas/inugg.webp", alt: p("INUGG home page", "Página inicial do INUGG") },
-    },
-    {
-      id: "financeiro",
-      nome: p("Finance automation", "Automação do financeiro"),
-      tipo: p("Integration between two ERPs and the company database", "Integração entre dois ERPs e o banco da empresa"),
-      problema: p("Closing the month took 3 to 4 days, by hand.", "Fechar o mês levava de 3 a 4 dias, à mão."),
-      fiz: p("Payment slips, settlements and collections were done one by one. I connected Bling and GestãoClick to the database and automated all three.", "Boletos, baixas e cobranças eram feitos um a um. Liguei o Bling e o GestãoClick ao banco e automatizei as três etapas."),
-      resultado: p("The same closing now takes about 3 hours.", "O mesmo fechamento passou a levar cerca de 3 horas."),
-      tecnologias: ["PHP", "TypeScript", "React", "PostgreSQL"],
-      cor: "#cdebd8",
-      midia: { tipo: "tempo", antes: p("3 to 4 days", "3 a 4 dias"), depois: p("3 hours", "3 horas") },
     },
     {
       id: "mobyze",
