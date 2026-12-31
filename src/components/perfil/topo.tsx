@@ -4,7 +4,7 @@ import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { CommandDialog, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList } from "@/components/ui/command";
 import { Sheet, SheetClose, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
-import { FIM, FINANCEIRO, MENU, PROJETOS } from "@/content/historias";
+import { CLIENTES, FIM, FINANCEIRO, MENU, PROJETOS } from "@/content/historias";
 import { useLingua } from "@/content/idioma";
 import { CURRICULO, Idioma } from "@/content/perfil";
 import { CONTATO } from "@/content/site";
@@ -46,8 +46,9 @@ export function Topo({ outro }: { outro: string }) {
 
   const secoes = [
     { nome: t.secoes.projetos, href: `${t.inicio}#projetos` },
-    { nome: t.secoes.skills, href: t.skills },
+    { nome: t.secoes.clientes, href: `${t.inicio}#clientes` },
     { nome: t.secoes.experiencia, href: `${t.inicio}#experiencia` },
+    { nome: t.secoes.skills, href: t.skills },
     { nome: t.secoes.contato, href: `${t.inicio}#contato` },
   ];
   const ir = (href: string) => () => {
@@ -60,12 +61,13 @@ export function Topo({ outro }: { outro: string }) {
       <a href="#conteudo" className="fixed top-3 left-3 z-50 -translate-y-24 rounded-full bg-white px-5 py-3 font-semibold focus:translate-y-0">
         {l(MENU.pular)}
       </a>
+      <div className="progresso pointer-events-none fixed inset-x-0 top-0 z-50 h-1 origin-left scale-x-0 bg-[#a8174f]" aria-hidden="true" />
       <header className="faixa pointer-events-none fixed inset-x-0 top-3 z-40">
         <div className="pointer-events-auto flex h-14 items-center gap-1 rounded-full bg-white/92 pr-2 pl-5 text-tinta shadow-[0_1px_0_#1c162614,0_8px_30px_#1c162614] backdrop-blur-md">
           <a href={t.inicio} className="mr-auto flex min-h-11 items-center text-lg font-[680] tracking-[-0.03em]">
             Caio Gomes
           </a>
-          <nav aria-label={t.cartao.menu} className="hidden items-center md:flex">
+          <nav aria-label={t.cartao.menu} className="hidden items-center lg:flex">
             {secoes.map((s) => (
               <a key={s.href} href={s.href} className="flex min-h-11 items-center rounded-full px-3 text-base font-medium hover:bg-neblina">
                 {s.nome}
@@ -85,7 +87,7 @@ export function Topo({ outro }: { outro: string }) {
           </Button>
           <Sheet>
             <SheetTrigger asChild>
-              <Button variant="ghost" className="size-11 rounded-full md:hidden" aria-label={l(MENU.menu)}>
+              <Button variant="ghost" className="size-11 rounded-full lg:hidden" aria-label={l(MENU.menu)}>
                 <Menu className="size-6" />
               </Button>
             </SheetTrigger>
@@ -129,6 +131,11 @@ export function Topo({ outro }: { outro: string }) {
             </CommandItem>
             {PROJETOS.lista.map((x) => (
               <CommandItem key={x.id} value={`${x.nome} ${l(x.tipo)} ${x.tecnologias.join(" ")}`} onSelect={ir(`${t.inicio}#${x.id}`)}>
+                {x.nome}
+              </CommandItem>
+            ))}
+            {CLIENTES.lista.map((x) => (
+              <CommandItem key={x.id} value={`${x.nome} ${l(x.alt)} Mobyze`} onSelect={ir(x.href)}>
                 {x.nome}
               </CommandItem>
             ))}

@@ -1,4 +1,4 @@
-// As histórias da página inicial. Fontes: site.ts, o README do FUN- e os sites no ar.
+// As histórias da página inicial. Fontes: site.ts, o README do FUN-, os sites no ar e o registro de sites entregues do SITE-MOBYZE.
 // Cada uma abre pelo resultado; o texto conta como ele aconteceu.
 import { type Par, p } from "@/content/idioma";
 
@@ -75,22 +75,9 @@ export const PROJETOS = {
       midia: { tipo: "imagem", src: "/img/telas/inugg.webp", largura: 1440, altura: 900, alt: p("INUGG home page", "Página inicial do INUGG") },
     },
     {
-      id: "mobyze",
-      nome: "Diana Araújo da Silva",
-      tipo: p("Client of Mobyze, my web studio.", "Cliente da Mobyze, meu estúdio de sites."),
-      resultado: p("One address to meet the author and buy her book", "Um endereço só para conhecer a autora e comprar o livro"),
-      problema: p("Diana is a writer and a psychoanalyst, and her book is sold in several stores. Readers needed one place for all of it.", "Diana é escritora e psicanalista, e o livro está à venda em várias lojas. Faltava um lugar que juntasse tudo."),
-      fiz: p("I designed, built and published the website, for phones and computers.", "Desenhei, programei e publiquei o site, para celular e computador."),
-      hoje: p("It is live on her own domain, with six ways to buy the book on the first screen.", "Está no ar, no domínio dela, com seis opções de compra do livro logo na primeira tela."),
-      tecnologias: ["React", "TanStack Start"],
-      href: "https://dianaraujodasilva.com.br",
-      cor: "#ffd0de",
-      midia: { tipo: "imagem", src: "/img/telas/diana.webp", largura: 1440, altura: 853, alt: p("Home page of Diana Araújo da Silva's website", "Página inicial do site de Diana Araújo da Silva") },
-    },
-    {
       id: "fun",
       nome: "FUN! Turismo",
-      tipo: p("Marketplace for tours and local guides.", "Marketplace de passeios e guias locais."),
+      tipo: p("Marketplace for tours and local guides, a client of Mobyze, my web studio.", "Marketplace de passeios e guias locais, cliente da Mobyze, meu estúdio de sites."),
       resultado: p("Traveller, guide, agency and staff in one system, each seeing only their own data", "Viajante, guia, agência e equipe num sistema só, cada um vendo apenas o que é seu"),
       problema: p("With everyone in the same database, a mistake on one screen could show someone else's booking.", "Com todos no mesmo banco de dados, um erro numa tela poderia mostrar a reserva de outra pessoa."),
       fiz: p("I put the access rules inside the database itself: more than 180 of them, across 85 tables.", "Pus as regras de acesso dentro do próprio banco: mais de 180, em 85 tabelas."),
@@ -101,6 +88,21 @@ export const PROJETOS = {
       midia: { tipo: "video", src: "/video/skills/gravar-site.mp4", capa: "/video/skills/gravar-site.jpg", largura: 1280, altura: 800, alt: p("Tour of FUN!, from the home page to a tour's itinerary", "Tour do FUN!, da página inicial ao roteiro de um passeio") },
     },
   ] satisfies Projeto[],
+};
+
+/** Clientes com contrato fechado e site no ar. As telas são as mesmas que o site da Mobyze já mostra. */
+export const CLIENTES = {
+  titulo: p("Seven more clients, seven sites live", "Mais sete clientes, sete sites no ar"),
+  texto: p("At Mobyze, my studio, I design, build and publish each one.", "Na Mobyze, meu estúdio, desenho, programo e publico cada um."),
+  lista: [
+    { id: "misawa", nome: "ACarlos Misawa", resultado: p("Seven books, each with its price and a buy button", "Sete livros, cada um com preço e botão de compra"), href: "https://www.acarlosmisawa.com.br", alt: p("Website of the writer ACarlos Misawa, with his books fanned out", "Site do escritor ACarlos Misawa, com os livros em leque") },
+    { id: "diana", nome: "Diana Araújo da Silva", resultado: p("Six ways to buy the book, and book fair dates that go to your calendar", "Seis opções de compra e as datas da Bienal direto no calendário"), href: "https://dianaraujodasilva.com.br", alt: p("Website of the writer Diana Araújo da Silva, with her book", "Site da escritora Diana Araújo da Silva, com o livro dela") },
+    { id: "a-forja", nome: "Leandro Sulpino", resultado: p("The postcode fills in the address and shows shipping cost and time", "O CEP preenche o endereço e mostra o frete com o prazo"), href: "https://www.rotadetransformacao.com.br", alt: p("Website of the book A Forja, with the book over sparks", "Site do livro A Forja, com o livro sobre faíscas") },
+    { id: "caroline", nome: "Caroline Alaburda", resultado: p("Two books in one cart, with a single shipping fee", "Dois livros no mesmo carrinho, com um frete só"), href: "https://www.carolinealaburda.com.br", alt: p("Offer with Caroline Alaburda's two books", "Combo com os dois livros de Caroline Alaburda") },
+    { id: "vinicius", nome: "Vinicius Fernandes", resultado: p("Writing, book club, music and invitations at one address", "Textos, clube do livro, música e convites num endereço só"), href: "https://viniciusilva.com.br", alt: p("Shop on Vinicius Fernandes's website", "Lojinha do site de Vinicius Fernandes") },
+    { id: "ela-sabe", nome: "Djorrane Diniz", resultado: p("Readers try day one of the devotional before they buy", "A leitora lê o primeiro dia do devocional antes de comprar"), href: "https://www.djorranediniz.com.br", alt: p("Website of the devotional Ela sabe quem é", "Site do devocional Ela sabe quem é") },
+    { id: "no-passo", nome: "Helen Pires", resultado: p("From meeting the book to paying for it, on one page", "De conhecer o livro a pagar, numa página só"), href: "https://www.helenpires.com.br", alt: p("Purchase section of the book No Passo das Crianças", "Compra do livro No Passo das Crianças") },
+  ] as { id: string; nome: string; resultado: Par; href: string; alt: Par }[],
 };
 
 export const SKILLS_NA_CAPA = {
