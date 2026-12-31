@@ -37,10 +37,10 @@ export const EN: Perfil = {
       cargo: "Technical Assistant, Inumerável Soluções",
       periodo: "Mar 2026 to present",
       itens: [
-        "Build and maintain INUGG, from the database to the interface",
-        "Led CCTV and vehicle barrier installations",
-        "Coordinated the technical team, both staff and contractors",
-        "Set up inventory control, with every part traced to its destination",
+        "Develop and maintain INUGG, from the database to the screens",
+        "Led the installation of security cameras and vehicle barriers",
+        "Coordinated the technical team, including contractors",
+        "Organized inventory control, with parts and materials traced to their destination",
       ],
     },
     {
@@ -48,9 +48,9 @@ export const EN: Perfil = {
       cargo: "Junior Technical Assistant, Inumerável Soluções",
       periodo: "Aug 2025 to Feb 2026",
       itens: [
-        "Main person responsible for software development",
+        "Held main responsibility for software development",
         "Served large industrial clients, with technical visits and maintenance",
-        "Ran system rollouts, training sessions and sales presentations",
+        "Conducted system rollouts, training sessions, and sales presentations",
         "Trained interns",
       ],
     },
@@ -59,10 +59,10 @@ export const EN: Perfil = {
       cargo: "IT Intern, Inumerável Soluções",
       periodo: "Mar to Jul 2025",
       itens: [
-        "Built features with HTML, CSS, JavaScript and Vue.js on the front end and PHP on the back end",
-        "Closed payroll timesheets for clients",
-        "Gave remote technical support",
-        "Used AI to automate tasks",
+        "Developed screens and features for web systems with HTML, CSS, JavaScript, Vue.js, and PHP",
+        "Prepared the monthly timesheet close for clients",
+        "Provided remote technical support",
+        "Used artificial intelligence to automate tasks",
       ],
     },
     {
@@ -86,7 +86,7 @@ export const EN: Perfil = {
   tecnologias: [
     { nome: "Front end", itens: "TypeScript, JavaScript, React, Next.js, Vue.js, Astro, Tailwind CSS" },
     { nome: "Back end and integrations", itens: "PHP, Java, Spring Boot, Python, REST APIs, n8n" },
-    { nome: "AI", itens: "Agent skills, evals, Claude Code, Codex" },
+    { nome: "Artificial intelligence", itens: "Agent skills, evals, Claude Code, Codex" },
     { nome: "Data", itens: "PostgreSQL, MySQL, Supabase, Flyway" },
     { nome: "Testing and delivery", itens: "Playwright, Vitest, JUnit 5, Testcontainers, GitHub Actions, Linux, Git" },
   ],
@@ -119,9 +119,9 @@ export const PT: Perfil = {
     certificados: "Certificados",
   },
   tecnologias: [
-    { nome: "Telas", itens: "TypeScript, JavaScript, React, Next.js, Vue.js, Astro, Tailwind CSS" },
-    { nome: "Regras e integrações", itens: "PHP, Java, Spring Boot, Python, APIs REST, n8n" },
-    { nome: "IA", itens: "Skills para agentes, evals, Claude Code, Codex" },
+    { nome: "Telas (front-end)", itens: "TypeScript, JavaScript, React, Next.js, Vue.js, Astro, Tailwind CSS" },
+    { nome: "Servidor e integrações (back-end)", itens: "PHP, Java, Spring Boot, Python, APIs REST, n8n" },
+    { nome: "Inteligência artificial", itens: "Skills para agentes, avaliações (evals), Claude Code, Codex" },
     { nome: "Dados", itens: "PostgreSQL, MySQL, Supabase, Flyway" },
     { nome: "Testes e entrega", itens: "Playwright, Vitest, JUnit 5, Testcontainers, GitHub Actions, Linux, Git" },
   ],
