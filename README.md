@@ -8,6 +8,9 @@ npm run dev     # desenvolvimento
 npm run build   # confere os tipos e gera dist/
 ```
 
+- `index.html` e `servicos.html`: as duas páginas, o perfil em `/` (para quem recruta) e os serviços em `/servicos` (para empresas)
+- `src/components/perfil/`: as seções do perfil; o texto fica em `src/content/perfil.ts`
+- `public/curriculo/`: o PDF que o site oferece para baixar
 - `src/content/`: todo o texto, os serviços e os contatos
 - `src/components/`: uma seção por arquivo; `portaria` tem as cenas dos sistemas (topo) e da instalação
 - `src/portaria/filme.ts`: passa os quadros das cenas num canvas, conforme a rolagem; `use-portaria` liga isso à página
